@@ -61,7 +61,7 @@
         <span>Qué hay dentro de la caja</span>
       </div>
       <div class="flex items-center gap-2">
-        <span id="slideCounter" class="text-xs font-mono font-semibold text-[var(--muted-foreground)]">1 / 13</span>
+        <span id="slideCounter" class="text-xs font-mono font-semibold text-[var(--muted-foreground)]">1 / 14</span>
         <button id="fsBtn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">
           Pantalla completa
         </button>
@@ -426,8 +426,36 @@
         </div>
       </section>
 
-      <!-- SLIDE 12: CLUSTERING JERÁRQUICO REAL -->
-      <section class="slide flex-col justify-center gap-6" data-slide="11">
+      <!-- SLIDE 12: POR ETAPAS — EL TODÓLOGO (LLAMA) VS EL COMITÉ (DEEPSEEK) -->
+      <section class="slide flex-col justify-center gap-5" data-slide="11">
+        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Por etapas · Qué pasa adentro</div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          El todólogo (Llama) vs. el comité de expertos (DeepSeek)
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2.5">
+            <div class="text-sm font-bold" style="color:#34d399">Llama 3.1 · El todólogo (denso)</div>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--muted-foreground)] leading-snug">
+              <li><strong class="text-[var(--foreground)]">Capa 0:</strong> convierte palabras en números (<strong>48.8%</strong>).</li>
+              <li><strong class="text-[var(--foreground)]">Inicio (L4–L12):</strong> con 14,336 neuronas siempre activas, resuelve seguridad (94.8%) y dominios (100%) de golpe (<strong>77.2%</strong>).</li>
+              <li><strong class="text-[var(--foreground)]">Medias:</strong> empieza a perder señal discriminativa (<strong>74.5%</strong>).</li>
+              <li><strong class="text-[var(--foreground)]">Finales (L32):</strong> la fuerza del vector crece <strong>~60×</strong> (norma 2.3 → 134.8) para elegir la siguiente palabra y aplasta las clases (<strong>66.3%</strong>).</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2.5">
+            <div class="text-sm font-bold" style="color:#f97316">DeepSeek V2 · El comité (MoE 64+2)</div>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--muted-foreground)] leading-snug">
+              <li><strong class="text-[var(--foreground)]">Capa 0–1:</strong> única capa densa que acomoda la entrada (<strong>48.9%</strong>).</li>
+              <li><strong class="text-[var(--foreground)]">Inicio:</strong> cada palabra consulta solo 6 de 64 especialistas chicos; avanza despacio (<strong>60.8%</strong>).</li>
+              <li><strong class="text-[var(--foreground)]">Medias:</strong> distintos equipos de expertos van afinando la señal en secuencia (<strong>67.8%</strong>).</li>
+              <li><strong class="text-[var(--foreground)]">Finales (L27):</strong> termina de sumar todas las opiniones y alcanza su pico (<strong>72.2%</strong>).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: CLUSTERING JERÁRQUICO REAL -->
+      <section class="slide flex-col justify-center gap-6" data-slide="12">
         <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Quién se parece a quién</div>
         <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
           El mapa de parecido entre las 4 familias
@@ -456,8 +484,8 @@
         </p>
       </section>
 
-      <!-- SLIDE 13: CIERRE -->
-      <section class="slide flex-col justify-center gap-6 text-center items-center" data-slide="12">
+      <!-- SLIDE 14: CIERRE -->
+      <section class="slide flex-col justify-center gap-6 text-center items-center" data-slide="13">
         <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Conclusión</div>
         <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-2xl leading-tight">
           Mezcla. Decide. Gira. Responde.
