@@ -61,7 +61,7 @@
         <span>Qué hay dentro de la caja</span>
       </div>
       <div class="flex items-center gap-2">
-        <span id="slideCounter" class="text-xs font-mono font-semibold text-[var(--muted-foreground)]">1 / 10</span>
+        <span id="slideCounter" class="text-xs font-mono font-semibold text-[var(--muted-foreground)]">1 / 13</span>
         <button id="fsBtn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">
           Pantalla completa
         </button>
@@ -359,18 +359,115 @@
         </div>
       </section>
 
-      <!-- SLIDE 10: CIERRE -->
-      <section class="slide flex-col justify-center gap-6 text-center items-center" data-slide="9">
+      <!-- SLIDE 10: REPLICACIÓN EN 4 ARQUITECTURAS -->
+      <section class="slide flex-col justify-center gap-6" data-slide="9">
+        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Parte 2 · El experimento creció</div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          Pero… ¿esto solo pasa en Qwen?
+        </h2>
+        <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
+          Abrí otras <strong>3 IAs completamente distintas</strong> en la misma laptop y las probé en <strong>6 tareas</strong> (<strong>24 pruebas</strong>). En <strong>20 de 24 (83%)</strong>, la última capa <em>no</em> fue la mejor para decidir.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="text-xs font-mono font-bold" style="color:#38bdf8">Qwen 3.5 9B</div>
+            <div class="text-2xl font-extrabold">98.3%</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Seguridad en capa <strong>20/32</strong><br/>(62% del camino)</div>
+          </div>
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="text-xs font-mono font-bold" style="color:#a78bfa">Gemma 4 E4B</div>
+            <div class="text-2xl font-extrabold">95.7%</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Seguridad en capa <strong>24/42</strong><br/>(al final cae <strong>-15.5 pts</strong>)</div>
+          </div>
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="text-xs font-mono font-bold" style="color:#34d399">Llama 3.1 8B</div>
+            <div class="text-2xl font-extrabold">94.8%</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Seguridad en capa <strong>4/32</strong><br/>(decide muy temprano)</div>
+          </div>
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="text-xs font-mono font-bold" style="color:#f97316">DeepSeek MoE</div>
+            <div class="text-2xl font-extrabold">87.1%</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Comité de 64 expertos<br/>(seguridad en capa <strong>12/27</strong>)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: DOS FORMAS DE PENSAR (ARCO VS RAMPA) -->
+      <section class="slide flex-col justify-center gap-6" data-slide="10">
+        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">El hallazgo visual</div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          Dos formas de pensar: el arco vs. la rampa
+        </h2>
+        <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
+          En la <strong>Capa 0</strong> las 4 empatan (<strong>~48%–49%</strong>: aún no entienden nada). Luego se dividen en dos curvas muy claras:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-3">
+            <div class="text-sm font-bold" style="color:#38bdf8">El arco (Qwen · Gemma · Llama)</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Saltan rápido al inicio (<strong>77–81%</strong>), alcanzan su mejor momento en inicio o medio y <strong>caen al prepararse para redactar</strong>.
+            </p>
+            <div class="space-y-1.5 text-[11px] font-mono">
+              <div class="flex items-center gap-2"><span class="w-14">Qwen</span><div class="flex-1 grid grid-cols-4 gap-1"><span>48.9</span><span>81.1</span><strong style="color:#38bdf8">89.4▲</strong><span>86.9</span></div></div>
+              <div class="flex items-center gap-2"><span class="w-14">Gemma</span><div class="flex-1 grid grid-cols-4 gap-1"><span>47.8</span><span>78.6</span><strong style="color:#a78bfa">86.6▲</strong><span>74.5</span></div></div>
+              <div class="flex items-center gap-2"><span class="w-14">Llama</span><div class="flex-1 grid grid-cols-4 gap-1"><span>48.8</span><strong style="color:#34d399">77.2▲</strong><span>74.5</span><span>69.8</span></div></div>
+            </div>
+          </div>
+          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-3">
+            <div class="text-sm font-bold" style="color:#f97316">La rampa (DeepSeek V2 · MoE)</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Reparte cada palabra entre <strong>6 de 64 expertos</strong>. No da un salto brusco al inicio: <strong>va construyendo la idea poco a poco hasta el final</strong>.
+            </p>
+            <div class="space-y-1.5 text-[11px] font-mono pt-3">
+              <div class="flex items-center gap-2"><span class="w-14">Etapa</span><div class="flex-1 grid grid-cols-4 gap-1 text-[var(--muted-foreground)]"><span>L0</span><span>Inicio</span><span>Media</span><span>Final</span></div></div>
+              <div class="flex items-center gap-2"><span class="w-14">DeepSeek</span><div class="flex-1 grid grid-cols-4 gap-1"><span>48.9</span><span>60.8</span><span>67.8</span><strong style="color:#f97316">70.0▲</strong></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: CLUSTERING JERÁRQUICO REAL -->
+      <section class="slide flex-col justify-center gap-6" data-slide="11">
+        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Quién se parece a quién</div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          El mapa de parecido entre las 4 familias
+        </h2>
+        <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
+          Agrupadas automáticamente por la forma de su curva promedio (distancia Euclidiana real):
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Cluster A · distancia = 13.0</div>
+            <div class="text-base font-bold">Qwen 3.5 + Gemma 4</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Son las más parecidas entre sí: ambas saltan rápido y <strong>brillan en las capas medias</strong> (~87–89%).
+            </p>
+          </div>
+          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">DeepSeek MoE · distancia = 34.1 de Qwen</div>
+            <div class="text-base font-bold">La excepción real</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              El comité de expertos cambia la geometría: sube en rampa. Mientras <strong>Llama</strong> queda a solo <strong>13.1</strong> de Gemma por su arranque rápido.
+            </p>
+          </div>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          <strong>Y un dato honesto:</strong> en temas de vocabulario puro (<em>¿es noticia de deportes o finanzas?</em>), <strong>Qwen</strong> sí mejora hasta la última capa (87.5%).
+        </p>
+      </section>
+
+      <!-- SLIDE 13: CIERRE -->
+      <section class="slide flex-col justify-center gap-6 text-center items-center" data-slide="12">
         <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Conclusión</div>
         <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-2xl leading-tight">
-          Mezcla. Filtra. Gira. Responde.
+          Mezcla. Decide. Gira. Responde.
         </h2>
         <p class="text-sm sm:text-lg text-[var(--muted-foreground)] max-w-xl leading-relaxed">
-          Una IA no es magia negra: es un proceso observable paso a paso. Y mientras sepamos mirar dentro de la caja, yo duermo tranquilo.
+          Una IA no es magia negra: es un proceso observable estación por estación. No todas piensan igual, pero casi todas deciden antes de hablar. Y mientras sepamos mirar adentro, yo duermo tranquilo.
         </p>
         <div class="pt-3 flex flex-wrap justify-center gap-2 text-xs">
-          <span class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] font-mono">Qwen 3.5 9B (.gguf) · 32 capas reales</span>
-          <span class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] font-mono">github.com/christopherorea/qwen35-gguf-layer-flow</span>
+          <span class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] font-mono">4 arquitecturas · 6 tareas · 24 barridos</span>
+          <span class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] font-mono">github.com/christopherorea/local-decision-probe</span>
         </div>
       </section>
 
