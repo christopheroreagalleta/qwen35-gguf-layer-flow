@@ -26,6 +26,7 @@ El vector residual **nunca encoge** (siempre `4,096` dimensiones). Lo que cambia
 
 | Archivo | Descripción |
 |---|---|
+| `presentacion_ia_por_dentro.html` | Presentación interactiva de 10 diapositivas (*«Destripé una IA y esto fue lo que encontré»*) pensada para público no técnico (`←`/`→`, `Espacio`, `F`). |
 | `explorador_interactivo_gguf.html` | Visualizador interactivo horizontal (`L1 → L32`) con datos embebidos. Ábrelo directo en cualquier navegador (`?layer=8` o `?layer=24` soportados). |
 | `gguf_reader.py` | Parser binario GGUF v3 con `mmap` y des-cuantizadores vectorizados en NumPy (`F32`, `F16`, `BF16`, `Q4_K`, `Q6_K`). |
 | `analisis_multivariante.py` | *Forward pass* de las 32 capas sobre `36` frases (`12` código Python, `12` diálogo español, `12` matemáticas) + auditoría estadística (`OLS`, `GroupKFold`, `VIF`, Friedman/Wilcoxon, Welch/Mann-Whitney, Kruskal-Wallis). |
