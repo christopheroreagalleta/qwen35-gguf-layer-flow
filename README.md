@@ -37,7 +37,7 @@ El vector residual **nunca encoge** (siempre `4,096` dimensiones). Lo que cambia
 | `datos/` | CSVs, JSONs de resultados y capturas PNG (el caché `gguf_qwen35_internal_states.npz` se ignora en git por tamaño y se regenera al correr `src/analisis_multivariante.py`). |
 
 ### Transparencia metodológica (nota importante)
-- `extract_explorer_data.py` calcula las activaciones mostradas en el HTML usando `states[layer_number - 1]` (antes del sub-bloque de Atención de esa capa) porque `analisis_multivariante.py` solo cachea el residual de salida por bloque (`states`). Las curvas principales de `gguf_qwen35_layer_summary.csv` sí salen del *forward pass* exacto completo.
+- `src/extract_explorer_data.py` calcula las activaciones mostradas en el HTML usando `states[layer_number - 1]` (antes del sub-bloque de Atención de esa capa) porque `src/analisis_multivariante.py` solo cachea el residual de salida por bloque (`states`). Las curvas principales de `datos/gguf_qwen35_layer_summary.csv` sí salen del *forward pass* exacto completo.
 
 ---
 
@@ -57,10 +57,14 @@ Para solo explorar los resultados sin volver a correr el modelo, abre `docs/expl
 
 ---
 
-## Proyecto hermano (aplicación práctica en GPU y replicación en Gemma 4)
+## Proyecto hermano (suite multi-modelo y benchmarks públicos)
 
-- **[`local-decision-probe`](https://github.com/christopherorea/local-decision-probe)** — toma este hallazgo y lo pone a prueba como un clasificador tipado estilo *mini-Jev* en **RTX 5050 (PyTorch CUDA)**, comparando `L0..L32` en `Qwen 3.5 9B` (`L20`: **`98.3%`** en `deepset/prompt-injections`, `95.8%` en `routing`; `L16`: mejor OOD `AUROC 0.954`).
-- **Replicación cruzada en otra arquitectura (`Gemma 4 E4B`, 42 capas, SWA/Global Attn + GeGLU + `PLE`):** el mismo fenómeno se repite en **`L24` (`57.1%` de profundidad)** con **`95.7%`** en `deepset/prompt-injections` (frente a `80.2%` en `L42`, **`-15.5 pts`** al final), ahorrando **`42.9%`** de cómputo.
+- **[`local-decision-probe`](https://github.com/christopherorea/local-decision-probe)** — suite reproducible (`n` arquitecturas × `m` benchmarks públicos e internos) en **RTX 5050 (PyTorch CUDA)**. Ver el **[Leaderboard completo (`6` tareas × `2` arquitecturas)](https://github.com/christopherorea/local-decision-probe/blob/main/results/comparison/LEADERBOARD.md)**.
+- **Resultados destacados en `Qwen 3.5 9B` (`32L`) vs `Gemma 4 E4B` (`42L`):**
+  - `deepset/prompt-injections`: Qwen **`L20` `98.3%`** (`L32`: `95.7%`) · Gemma **`L24` `95.7%`** (`L42`: `80.2%`, **`-15.5 pts`**)
+  - `sst2` (sentimiento): Qwen **`L16` `89.5%`** (`L32`: `85.0%`) · Gemma **`L24` `87.0%`** (`L42`: `56.5%`, **`-30.5 pts`**)
+  - `ag_news` (4 temas — *contraejemplo*): Qwen **`L32` `87.5%`** *(no cae)* · Gemma `L6` `66.8%` (`L42`: `56.8%`)
+  - `routing` (4 clases): Qwen **`L20` `95.8%`** (`L32`: `75.1%`) · Gemma **`L24` `91.6%`** (`L42`: `75.1%`)
 - **Modelos publicados en Hugging Face:**
   - `Qwen 3.5 9B` (`L20`/`L16`): **[`GalletaFeliz/qwen35-9b-decision-heads-l20`](https://huggingface.co/GalletaFeliz/qwen35-9b-decision-heads-l20)**
   - `Gemma 4 E4B` (`L24`): **[`GalletaFeliz/gemma4-e4b-decision-heads-l24`](https://huggingface.co/GalletaFeliz/gemma4-e4b-decision-heads-l24)**
