@@ -160,23 +160,35 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-          <div class="md:col-span-7 bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-4">
-            <svg viewBox="0 0 520 180" class="w-full h-auto block" role="img" aria-label="Curva de concentración con foco en etapas 1 a 8">
-              <rect x="28" y="18" width="118" height="132" fill="var(--chart-1)" fill-opacity="0.14" rx="6" />
-              <line x1="28" y1="150" x2="495" y2="150" stroke="var(--border)" stroke-width="1" />
-              <path d="M28,66 L75,90 L110,110 L146,115 L195,112 L250,104 L305,78 L360,38 L420,38 L490,34" fill="none" stroke="var(--chart-1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="146" cy="115" r="7" fill="var(--chart-1)" stroke="var(--card)" stroke-width="2.5" />
-              <text x="87" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-1)">Etapas 1–8</text>
-              <text x="146" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">35% (punto más mezclado)</text>
-              <text x="490" y="168" text-anchor="end" font-size="12" fill="var(--muted-foreground)">Etapa 32 →</text>
-              <text x="28" y="168" text-anchor="start" font-size="12" fill="var(--muted-foreground)">Etapa 1</text>
+          <div class="md:col-span-7 bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] font-bold text-[var(--muted-foreground)]">Concentración de energía en pocas neuronas (Qwen 3.5)</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(56,189,248,0.14);color:var(--chart-1)">↓ Más bajo = más mezclado</span>
+            </div>
+            <svg viewBox="0 0 520 192" class="w-full h-auto block" role="img" aria-label="Curva de concentración de energía con foco en etapas 1 a 8">
+              <rect x="64" y="20" width="112" height="130" fill="var(--chart-1)" fill-opacity="0.14" rx="6" />
+              <!-- Eje Y guía -->
+              <line x1="64" y1="20" x2="64" y2="150" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
+              <text x="58" y="29" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Enfocado</text>
+              <text x="58" y="39" text-anchor="end" font-size="9" fill="var(--muted-foreground)">↑</text>
+              <text x="58" y="139" text-anchor="end" font-size="9" fill="var(--muted-foreground)">↓</text>
+              <text x="58" y="149" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Mezclado</text>
+              <!-- Eje X -->
+              <line x1="64" y1="150" x2="496" y2="150" stroke="var(--border)" stroke-width="1" />
+              <path d="M64,66 L108,90 L142,110 L176,115 L222,112 L274,104 L326,78 L376,38 L432,38 L492,34" fill="none" stroke="var(--chart-1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="176" cy="115" r="7" fill="var(--chart-1)" stroke="var(--card)" stroke-width="2.5" />
+              <text x="120" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--chart-1)">Etapas 1–8</text>
+              <text x="176" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--foreground)">35% (todo revuelto)</text>
+              <text x="64" y="169" text-anchor="start" font-size="11" fill="var(--muted-foreground)">Etapa 1</text>
+              <text x="280" y="184" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">Recorrido dentro del modelo (entrada → respuesta)</text>
+              <text x="496" y="169" text-anchor="end" font-size="11" fill="var(--muted-foreground)">Etapa 32 →</text>
             </svg>
           </div>
           <div class="md:col-span-5 rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
             <div class="text-4xl font-extrabold font-mono" style="color:var(--chart-1)">35%</div>
             <div class="text-sm font-bold">Mínima concentración</div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Es como vaciar todas las piezas de un rompecabezas sobre la mesa antes de empezar a armarlo.
+              Esta gráfica mide <strong>qué tanto se reparte la señal</strong> entre neuronas. En la etapa 8 baja al 35%: como vaciar todas las piezas del rompecabezas sobre la mesa antes de armarlo.
             </p>
           </div>
         </div>
@@ -193,23 +205,35 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-          <div class="md:col-span-7 bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-4">
-            <svg viewBox="0 0 520 180" class="w-full h-auto block" role="img" aria-label="Curva de concentración subiendo al 85% entre etapas 16 y 24">
-              <rect x="250" y="18" width="120" height="132" fill="var(--primary)" fill-opacity="0.14" rx="6" />
-              <line x1="28" y1="150" x2="495" y2="150" stroke="var(--border)" stroke-width="1" />
-              <path d="M28,66 L75,90 L110,110 L146,115 L195,112 L250,104 L305,78 L360,38 L420,38 L490,34" fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="360" cy="38" r="7" fill="var(--primary)" stroke="var(--card)" stroke-width="2.5" />
-              <text x="310" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">Etapas 16–24</text>
-              <text x="360" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">85% de la energía</text>
-              <text x="490" y="168" text-anchor="end" font-size="12" fill="var(--muted-foreground)">Etapa 32 →</text>
-              <text x="28" y="168" text-anchor="start" font-size="12" fill="var(--muted-foreground)">Etapa 1</text>
+          <div class="md:col-span-7 bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] font-bold text-[var(--muted-foreground)]">Concentración de energía en pocas neuronas (Qwen 3.5)</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(56,189,248,0.14);color:var(--primary)">↑ Más alto = más enfocado</span>
+            </div>
+            <svg viewBox="0 0 520 192" class="w-full h-auto block" role="img" aria-label="Curva de concentración subiendo al 85% entre etapas 16 y 24">
+              <rect x="274" y="20" width="114" height="130" fill="var(--primary)" fill-opacity="0.14" rx="6" />
+              <!-- Eje Y guía -->
+              <line x1="64" y1="20" x2="64" y2="150" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
+              <text x="58" y="29" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Enfocado</text>
+              <text x="58" y="39" text-anchor="end" font-size="9" fill="var(--muted-foreground)">↑</text>
+              <text x="58" y="139" text-anchor="end" font-size="9" fill="var(--muted-foreground)">↓</text>
+              <text x="58" y="149" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Mezclado</text>
+              <!-- Eje X -->
+              <line x1="64" y1="150" x2="496" y2="150" stroke="var(--border)" stroke-width="1" />
+              <path d="M64,66 L108,90 L142,110 L176,115 L222,112 L274,104 L326,78 L376,38 L432,38 L492,34" fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="376" cy="38" r="7" fill="var(--primary)" stroke="var(--card)" stroke-width="2.5" />
+              <text x="331" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">Etapas 16–24</text>
+              <text x="376" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--foreground)">85% (pico enfocado)</text>
+              <text x="64" y="169" text-anchor="start" font-size="11" fill="var(--muted-foreground)">Etapa 1</text>
+              <text x="280" y="184" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">Recorrido dentro del modelo (entrada → respuesta)</text>
+              <text x="496" y="169" text-anchor="end" font-size="11" fill="var(--muted-foreground)">Etapa 32 →</text>
             </svg>
           </div>
           <div class="md:col-span-5 rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
             <div class="text-4xl font-extrabold font-mono" style="color:var(--primary)">1% → 85%</div>
             <div class="text-sm font-bold">Filtro ultraselectivo</div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              De las <strong>12,288</strong> neuronas de la etapa 24, solo <strong>123</strong> cargan casi todo el significado y separan los tres temas con claridad.
+              De las <strong>12,288</strong> neuronas de la etapa 24, solo <strong>123</strong> cargan casi todo el significado (85% de la energía) y separan los tres temas con claridad.
             </p>
           </div>
         </div>
