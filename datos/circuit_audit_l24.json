@@ -1,0 +1,193 @@
+{
+  "python_code": {
+    "top_selective_swiglu_neurons_1based": [
+      {
+        "neuron_id": 7471,
+        "mean_abs_activation": 6.438,
+        "selectivity_delta": 6.0107,
+        "fold_over_others": 15.06
+      },
+      {
+        "neuron_id": 1316,
+        "mean_abs_activation": 5.9889,
+        "selectivity_delta": 5.905,
+        "fold_over_others": 71.42
+      },
+      {
+        "neuron_id": 3007,
+        "mean_abs_activation": 5.8724,
+        "selectivity_delta": 5.8197,
+        "fold_over_others": 111.48
+      },
+      {
+        "neuron_id": 5033,
+        "mean_abs_activation": 5.5757,
+        "selectivity_delta": 5.4894,
+        "fold_over_others": 64.66
+      },
+      {
+        "neuron_id": 11008,
+        "mean_abs_activation": 5.2065,
+        "selectivity_delta": 4.9084,
+        "fold_over_others": 17.47
+      },
+      {
+        "neuron_id": 3110,
+        "mean_abs_activation": 4.8368,
+        "selectivity_delta": 4.7923,
+        "fold_over_others": 108.84
+      }
+    ],
+    "top_euler_phi_residual_dims_1based": [
+      {
+        "dim_id": 3222,
+        "signed_sin_force": -1.1163
+      },
+      {
+        "dim_id": 4085,
+        "signed_sin_force": 1.1002
+      },
+      {
+        "dim_id": 3275,
+        "signed_sin_force": -1.099
+      },
+      {
+        "dim_id": 837,
+        "signed_sin_force": -1.026
+      }
+    ]
+  },
+  "spanish_dialog": {
+    "top_selective_swiglu_neurons_1based": [
+      {
+        "neuron_id": 8530,
+        "mean_abs_activation": 37.5656,
+        "selectivity_delta": 9.8155,
+        "fold_over_others": 1.35
+      },
+      {
+        "neuron_id": 854,
+        "mean_abs_activation": 8.825,
+        "selectivity_delta": 2.7384,
+        "fold_over_others": 1.45
+      },
+      {
+        "neuron_id": 8473,
+        "mean_abs_activation": 7.5433,
+        "selectivity_delta": 2.6207,
+        "fold_over_others": 1.53
+      },
+      {
+        "neuron_id": 9733,
+        "mean_abs_activation": 6.9099,
+        "selectivity_delta": 2.3095,
+        "fold_over_others": 1.5
+      },
+      {
+        "neuron_id": 4568,
+        "mean_abs_activation": 1.6558,
+        "selectivity_delta": 1.5928,
+        "fold_over_others": 26.26
+      },
+      {
+        "neuron_id": 3024,
+        "mean_abs_activation": 1.4982,
+        "selectivity_delta": 1.0345,
+        "fold_over_others": 3.23
+      }
+    ],
+    "top_euler_phi_residual_dims_1based": [
+      {
+        "dim_id": 1090,
+        "signed_sin_force": 0.8783
+      },
+      {
+        "dim_id": 2419,
+        "signed_sin_force": 0.7935
+      },
+      {
+        "dim_id": 2485,
+        "signed_sin_force": 0.7584
+      },
+      {
+        "dim_id": 1505,
+        "signed_sin_force": -0.7394
+      }
+    ]
+  },
+  "math_stats": {
+    "top_selective_swiglu_neurons_1based": [
+      {
+        "neuron_id": 8530,
+        "mean_abs_activation": 46.7031,
+        "selectivity_delta": 23.5217,
+        "fold_over_others": 2.01
+      },
+      {
+        "neuron_id": 11728,
+        "mean_abs_activation": 6.7411,
+        "selectivity_delta": 5.9023,
+        "fold_over_others": 8.04
+      },
+      {
+        "neuron_id": 854,
+        "mean_abs_activation": 10.9119,
+        "selectivity_delta": 5.8687,
+        "fold_over_others": 2.16
+      },
+      {
+        "neuron_id": 9733,
+        "mean_abs_activation": 8.2846,
+        "selectivity_delta": 4.3715,
+        "fold_over_others": 2.12
+      },
+      {
+        "neuron_id": 5154,
+        "mean_abs_activation": 7.2227,
+        "selectivity_delta": 4.1828,
+        "fold_over_others": 2.38
+      },
+      {
+        "neuron_id": 8473,
+        "mean_abs_activation": 8.2247,
+        "selectivity_delta": 3.6427,
+        "fold_over_others": 1.8
+      }
+    ],
+    "top_euler_phi_residual_dims_1based": [
+      {
+        "dim_id": 2724,
+        "signed_sin_force": -0.9435
+      },
+      {
+        "dim_id": 2861,
+        "signed_sin_force": 0.8861
+      },
+      {
+        "dim_id": 2893,
+        "signed_sin_force": 0.7749
+      },
+      {
+        "dim_id": 2714,
+        "signed_sin_force": -0.7634
+      }
+    ]
+  },
+  "shared_backbone_neurons_1based": [
+    6616,
+    8530,
+    12064
+  ],
+  "human_prose_mirror_neurons_es_vs_math_1based": [
+    87,
+    203,
+    658,
+    745,
+    774,
+    848,
+    854,
+    1345,
+    1579,
+    3213
+  ]
+}

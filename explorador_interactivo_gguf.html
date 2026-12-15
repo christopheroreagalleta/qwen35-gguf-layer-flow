@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cómo procesa Qwen 3.5 9B una oración (32 capas reales)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #FAF8F3;
+      --content: #F2EFE7;
+      --card: #FFFFFF;
+      --border: #DDD7C8;
+      --card-border: #E8E3D7;
+      --foreground: #1C1B17;
+      --muted-foreground: #666154;
+      --primary: #1F4FD6;
+      --primary-foreground: #FFFFFF;
+      --secondary: #EAE5D9;
+      --secondary-foreground: #1C1B17;
+      --chart-1: #D9483B;
+      --chart-2: #2E5CE6;
+      --chart-3: #218358;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #141413;
+        --content: #1D1D1A;
+        --card: #22221E;
+        --border: #383730;
+        --card-border: #2E2D27;
+        --foreground: #F3F0E8;
+        --muted-foreground: #A6A092;
+        --primary: #5B8AF8;
+        --primary-foreground: #0F1420;
+        --secondary: #2D2C26;
+        --secondary-foreground: #F3F0E8;
+        --chart-1: #F06A5D;
+        --chart-2: #638BFF;
+        --chart-3: #3CC084;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-6">
+  <div class="max-w-6xl mx-auto space-y-4 min-w-0">
+
+    <!-- ENCABEZADO LIMPIO Y COMPARTIBLE -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-wrap items-end justify-between gap-4">
+      <div class="space-y-1.5 min-w-0">
+        <div class="inline-flex items-center gap-2 text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+          <span>Qwen 3.5 9B (.gguf) · 32 capas reales · d_model = 4,096 · MLP = 12,288</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+          De mezcla densa a decisión: así viaja una idea por 32 capas
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
+          El vector residual <strong>nunca encoge</strong> (siempre 4,096 dims). Lo que cambia es la <strong>concentración efectiva</strong>: primero mezcla y desarma (<strong>L1–L8</strong>), luego concentra en pocas neuronas y separa temas (<strong>L16–L24</strong>), y al final rota hacia el vocabulario (<strong>L28–L32</strong>).
+        </p>
+      </div>
+      <!-- Leyenda de dominios -->
+      <div class="flex flex-wrap items-center gap-3 text-xs font-medium shrink-0">
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-1)"></span>Código Python</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-2)"></span>Español</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-3)"></span>Matemáticas</span>
+      </div>
+    </header>
+
+    <!-- BARRA DE CONTROLES COMPACTA (1 FILA) -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:px-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="playBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity">
+          ▶ Animar L1 → L32
+        </button>
+        <button type="button" data-jump="8" class="jump-btn text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">
+          L8 · Mezcla
+        </button>
+        <button type="button" data-jump="24" class="jump-btn text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">
+          L24 · Sparse
+        </button>
+        <button type="button" data-jump="32" class="jump-btn text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">
+          L32 · Salida
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3 flex-1 min-w-[200px] max-w-sm">
+        <span class="text-xs font-mono font-bold whitespace-nowrap" id="layerSliderLabel">Capa 24 / 32</span>
+        <input id="layerSlider" type="range" min="1" max="32" value="24" class="w-full accent-[var(--primary)] cursor-pointer" />
+      </div>
+
+      <div class="flex items-center gap-1 text-xs" id="domainToggle">
+        <button type="button" data-dom="all" class="dom-btn px-2.5 py-1 rounded-md border font-medium">Todos</button>
+        <button type="button" data-dom="py" class="dom-btn px-2.5 py-1 rounded-md border font-medium">Código</button>
+        <button type="button" data-dom="es" class="dom-btn px-2.5 py-1 rounded-md border font-medium">Español</button>
+        <button type="button" data-dom="ma" class="dom-btn px-2.5 py-1 rounded-md border font-medium">Mate</button>
+      </div>
+    </section>
+
+    <!-- DIAGRAMA PRINCIPAL HORIZONTAL: IZQUIERDA -> DERECHA (ESTILO TENSORFLOW PLAYGROUND) -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-2.5 overflow-x-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="font-bold text-sm">Flujo horizontal del vector residual (x ∈ ℝ⁴⁰⁹⁶) → MLP SwiGLU (12,288) → Vocabulario (248k)</div>
+        <span id="stageBadge" class="font-medium px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]"></span>
+      </div>
+      <div class="min-w-[680px]">
+        <svg id="flowSvg" viewBox="0 0 980 240" class="w-full h-auto block" role="img" aria-label="Flujo horizontal de izquierda a derecha de las 32 capas de Qwen 3.5 9B"></svg>
+      </div>
+    </section>
+
+    <!-- GRÁFICA REAL DE LAS 32 CAPAS (CURVA EN U) -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 overflow-x-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold">La firma real de las 32 capas (haz clic en cualquier capa para mover el cursor)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Valores exactos promedio sobre 36 oraciones (12 código, 12 español, 12 matemáticas).</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs font-medium">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 inline-block rounded" style="background:var(--chart-1)"></span>Energía Top-1% MLP (%)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 inline-block rounded" style="background:var(--chart-2)"></span>Separabilidad Fisher</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 inline-block rounded" style="background:var(--chart-3)"></span>Giro angular (1 − cos)</span>
+        </div>
+      </div>
+      <div class="min-w-[640px]">
+        <svg id="chartSvg" viewBox="0 0 980 245" class="w-full h-auto block cursor-pointer" role="img" aria-label="Curvas reales por capa de concentración energética, separabilidad Fisher y giro angular"></svg>
+      </div>
+    </section>
+
+    <!-- TARJETAS INFERIORES: LECTURA DE LA CAPA ACTIVA + NEURONAS REALES -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+      <!-- MÉTRICAS DE LA CAPA ACTUAL -->
+      <section class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col justify-start gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="kpiTitle" class="text-base font-bold font-mono">Capa 24 · Attn</h2>
+            <span id="kpiRegime" class="text-xs font-semibold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]"></span>
+          </div>
+          <p id="kpiNote" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">Energía en Top-1% MLP</div>
+            <div id="kpiTop1" class="text-xl font-bold font-mono mt-0.5" style="color:var(--chart-1)"></div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">123 de 12,288 neuronas</div>
+          </div>
+          <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">Separación Fisher</div>
+            <div id="kpiFisher" class="text-xl font-bold font-mono mt-0.5" style="color:var(--chart-2)"></div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">Más alto = menos mezcla</div>
+          </div>
+          <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">Persistencia angular (cos)</div>
+            <div id="kpiCos" class="text-xl font-bold font-mono mt-0.5" style="color:var(--chart-3)"></div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">Más bajo = rotación fuerte</div>
+          </div>
+          <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">PC1 / Norma residual</div>
+            <div id="kpiPc1Norm" class="text-xl font-bold font-mono mt-0.5"></div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">Siempre en d = 4,096</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEURONAS REALES DEL MLP EN EL CHECKPOINT MÁS CERCANO -->
+      <section class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="neuronTitle" class="text-sm sm:text-base font-bold">Neuronas representativas del MLP (Capa 24)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Activación media real en Código vs. Español vs. Matemáticas. Nota cómo en L24 aparecen especialistas puros y neuronas compartidas.</p>
+          </div>
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">12,288 neuronas/capa</span>
+        </div>
+        <div id="neuronBars" class="space-y-2.5"></div>
+      </section>
+
+    </div>
+
+    <footer class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2 px-1">
+      <span>Fuente: lectura directa con <code class="font-mono">mmap</code> del binario <code class="font-mono">Qwen 3.5 9B (.gguf)</code> · 36 frases · 3 dominios · Sin datos simulados.</span>
+      <span>Archivo: <code class="font-mono">gguf_qwen35_layer_summary.csv</code> + <code class="font-mono">interactive_explorer_data.json</code></span>
+    </footer>
+  </div>
+
+  <script>
+    const LAYERS = [{"l":1,"type":"SSM","alignY":0.039,"cos":0.131,"top1":63.4,"pc1":25.1,"fisher":0.661,"norm":4.8},{"l":2,"type":"SSM","alignY":0.056,"cos":0.982,"top1":47.0,"pc1":22.3,"fisher":0.612,"norm":6.5},{"l":3,"type":"SSM","alignY":0.068,"cos":0.94,"top1":70.3,"pc1":18.4,"fisher":0.479,"norm":6.3},{"l":4,"type":"Attn","alignY":0.077,"cos":0.948,"top1":42.1,"pc1":17.3,"fisher":0.463,"norm":11.0},{"l":5,"type":"SSM","alignY":0.083,"cos":0.972,"top1":35.8,"pc1":16.9,"fisher":0.455,"norm":12.5},{"l":6,"type":"SSM","alignY":0.09,"cos":0.959,"top1":36.7,"pc1":13.9,"fisher":0.372,"norm":15.7},{"l":7,"type":"SSM","alignY":0.101,"cos":0.918,"top1":44.8,"pc1":10.6,"fisher":0.279,"norm":20.2},{"l":8,"type":"Attn","alignY":0.107,"cos":0.942,"top1":35.2,"pc1":10.3,"fisher":0.285,"norm":20.2},{"l":9,"type":"SSM","alignY":0.107,"cos":0.944,"top1":35.8,"pc1":10.4,"fisher":0.289,"norm":21.3},{"l":10,"type":"SSM","alignY":0.114,"cos":0.944,"top1":37.3,"pc1":9.9,"fisher":0.285,"norm":24.6},{"l":11,"type":"SSM","alignY":0.123,"cos":0.951,"top1":38.5,"pc1":9.9,"fisher":0.284,"norm":28.5},{"l":12,"type":"Attn","alignY":0.128,"cos":0.956,"top1":32.6,"pc1":10.1,"fisher":0.301,"norm":28.0},{"l":13,"type":"SSM","alignY":0.133,"cos":0.957,"top1":35.1,"pc1":10.3,"fisher":0.319,"norm":29.2},{"l":14,"type":"SSM","alignY":0.134,"cos":0.959,"top1":34.5,"pc1":10.5,"fisher":0.319,"norm":31.4},{"l":15,"type":"SSM","alignY":0.141,"cos":0.953,"top1":40.0,"pc1":10.7,"fisher":0.323,"norm":35.8},{"l":16,"type":"Attn","alignY":0.146,"cos":0.959,"top1":40.4,"pc1":11.1,"fisher":0.339,"norm":35.4},{"l":17,"type":"SSM","alignY":0.164,"cos":0.948,"top1":41.8,"pc1":12.2,"fisher":0.38,"norm":38.0},{"l":18,"type":"SSM","alignY":0.183,"cos":0.939,"top1":43.3,"pc1":14.1,"fisher":0.411,"norm":39.4},{"l":19,"type":"SSM","alignY":0.212,"cos":0.901,"top1":50.8,"pc1":16.9,"fisher":0.5,"norm":45.4},{"l":20,"type":"Attn","alignY":0.235,"cos":0.903,"top1":60.8,"pc1":17.4,"fisher":0.555,"norm":50.6},{"l":21,"type":"SSM","alignY":0.27,"cos":0.923,"top1":56.1,"pc1":18.9,"fisher":0.64,"norm":58.6},{"l":22,"type":"SSM","alignY":0.304,"cos":0.897,"top1":53.5,"pc1":23.1,"fisher":0.781,"norm":73.2},{"l":23,"type":"SSM","alignY":0.3,"cos":0.828,"top1":86.4,"pc1":27.5,"fisher":1.057,"norm":135.7},{"l":24,"type":"Attn","alignY":0.327,"cos":0.871,"top1":84.9,"pc1":26.1,"fisher":0.959,"norm":104.0},{"l":25,"type":"SSM","alignY":0.36,"cos":0.968,"top1":54.6,"pc1":25.8,"fisher":0.953,"norm":111.2},{"l":26,"type":"SSM","alignY":0.373,"cos":0.969,"top1":76.1,"pc1":27.1,"fisher":0.991,"norm":126.3},{"l":27,"type":"SSM","alignY":0.321,"cos":0.763,"top1":90.0,"pc1":29.6,"fisher":1.097,"norm":303.1},{"l":28,"type":"Attn","alignY":0.443,"cos":0.866,"top1":86.0,"pc1":23.4,"fisher":0.82,"norm":140.2},{"l":29,"type":"SSM","alignY":0.506,"cos":0.942,"top1":68.6,"pc1":24.5,"fisher":0.882,"norm":153.1},{"l":30,"type":"SSM","alignY":0.568,"cos":0.947,"top1":72.8,"pc1":25.4,"fisher":0.919,"norm":163.0},{"l":31,"type":"SSM","alignY":0.677,"cos":0.92,"top1":75.0,"pc1":27.3,"fisher":1.058,"norm":203.1},{"l":32,"type":"Attn","alignY":1.0,"cos":0.626,"top1":88.0,"pc1":29.5,"fisher":1.278,"norm":260.3}];
+
+    const NEURONS = {"1":[{"id":3927,"dom":"py","py":4.77,"es":0.05,"ma":0.05},{"id":8602,"dom":"py","py":4.57,"es":0.03,"ma":0.03},{"id":7620,"dom":"es","py":0.09,"es":2.54,"ma":0.01},{"id":7280,"dom":"es","py":4.5,"es":11.64,"ma":13.0},{"id":4964,"dom":"ma","py":0.01,"es":4.71,"ma":5.66},{"id":7857,"dom":"ma","py":6.28,"es":7.62,"ma":7.85}],"4":[{"id":6691,"dom":"py","py":1.19,"es":0.01,"ma":0.03},{"id":10070,"dom":"py","py":1.02,"es":0.03,"ma":0.01},{"id":8931,"dom":"es","py":0.76,"es":1.3,"ma":1.25},{"id":11012,"dom":"es","py":0.12,"es":0.66,"ma":0.39},{"id":541,"dom":"ma","py":0.02,"es":0.33,"ma":0.67},{"id":3656,"dom":"ma","py":0.01,"es":0.1,"ma":0.43}],"8":[{"id":6877,"dom":"py","py":0.8,"es":0.04,"ma":0.02},{"id":10003,"dom":"py","py":0.72,"es":0.04,"ma":0.04},{"id":5056,"dom":"es","py":0.03,"es":0.76,"ma":0.01},{"id":10215,"dom":"es","py":0.02,"es":0.62,"ma":0.09},{"id":4710,"dom":"ma","py":0.04,"es":0.09,"ma":0.38},{"id":7549,"dom":"ma","py":0.02,"es":0.18,"ma":0.4}],"16":[{"id":5014,"dom":"py","py":1.33,"es":0.09,"ma":0.04},{"id":3214,"dom":"py","py":0.81,"es":0.06,"ma":0.03},{"id":10730,"dom":"es","py":0.1,"es":0.87,"ma":0.07},{"id":9296,"dom":"es","py":0.05,"es":0.68,"ma":0.13},{"id":5405,"dom":"ma","py":0.2,"es":0.58,"ma":1.32},{"id":4244,"dom":"ma","py":0.07,"es":0.03,"ma":0.77}],"20":[{"id":9008,"dom":"py","py":3.29,"es":0.06,"ma":0.12},{"id":9119,"dom":"py","py":3.07,"es":0.08,"ma":0.04},{"id":1253,"dom":"es","py":0.82,"es":4.03,"ma":1.33},{"id":11193,"dom":"es","py":1.0,"es":10.3,"ma":17.26},{"id":7841,"dom":"ma","py":0.09,"es":0.75,"ma":4.43},{"id":370,"dom":"ma","py":0.16,"es":1.31,"ma":4.87}],"24":[{"id":3007,"dom":"py","py":5.7,"es":0.05,"ma":0.02},{"id":1316,"dom":"py","py":5.48,"es":0.07,"ma":0.02},{"id":8530,"dom":"es","py":7.34,"es":31.22,"ma":37.26},{"id":8473,"dom":"es","py":1.32,"es":7.38,"ma":7.81},{"id":11728,"dom":"ma","py":0.6,"es":0.54,"ma":3.76},{"id":854,"dom":"ma","py":1.71,"es":6.6,"ma":7.81}],"28":[{"id":343,"dom":"py","py":4.13,"es":0.04,"ma":0.01},{"id":2499,"dom":"py","py":3.82,"es":0.12,"ma":0.05},{"id":7457,"dom":"es","py":10.0,"es":111.38,"ma":133.46},{"id":5334,"dom":"es","py":8.58,"es":28.37,"ma":30.54},{"id":9773,"dom":"ma","py":5.16,"es":22.36,"ma":26.44},{"id":6657,"dom":"ma","py":10.57,"es":18.07,"ma":20.79}],"32":[{"id":5705,"dom":"py","py":16.91,"es":0.3,"ma":0.18},{"id":10977,"dom":"py","py":45.18,"es":8.45,"ma":8.75},{"id":2702,"dom":"es","py":9.39,"es":59.96,"ma":64.3},{"id":12181,"dom":"es","py":1.52,"es":39.0,"ma":37.38},{"id":10156,"dom":"ma","py":19.56,"es":35.44,"ma":52.7},{"id":5195,"dom":"ma","py":2.57,"es":33.74,"ma":42.8}]};
+
+    const CHECKPOINTS = [1, 4, 8, 16, 20, 24, 28, 32];
+
+    const _params = new URLSearchParams(window.location.search);
+    const _initLayer = Number(_params.get("layer"));
+    const _initDom = _params.get("dom");
+    const state = {
+      layer: (_initLayer >= 1 && _initLayer <= 32) ? _initLayer : 24,
+      domain: ["all", "py", "es", "ma"].includes(_initDom) ? _initDom : "all",
+      playing: false,
+      timer: null
+    };
+
+    function getRegime(l) {
+      if (l <= 8) return {
+        id: "mix",
+        name: "Fase 1 · Mezcla densa (L1–L8)",
+        desc: "Desarma los tokens literales y distribuye la señal en muchas neuronas a la vez. Aquí los temas se enciman (Fisher mínimo)."
+      };
+      if (l <= 15) return {
+        id: "trans",
+        name: "Transición (L9–L15)",
+        desc: "La representación sigue en superposición amplia (PC1 ≈ 10%, energía repartida), preparando el despegue semántico."
+      };
+      if (l <= 26) return {
+        id: "sparse",
+        name: "Fase 2 · Concentración sparse (L16–L24)",
+        desc: "Solo el 1% de las neuronas (123 de 12,288) toma el mando y concentra hasta ~85% de la energía. Ventana ideal para intervenir sin reentrenar."
+      };
+      return {
+        id: "rotate",
+        name: "Fase 3 · Rotación a salida (L27–L32)",
+        desc: "Giro angular brusco (cos cae a 0.63 en L32) y salto de norma residual (140 → 260) para proyectar concepto + formato hacia output.weight."
+      };
+    }
+
+    function nearestCheckpoint(l) {
+      let best = CHECKPOINTS[0];
+      let minD = Math.abs(l - best);
+      for (const c of CHECKPOINTS) {
+        const d = Math.abs(l - c);
+        if (d < minD) { minD = d; best = c; }
+      }
+      return best;
+    }
+
+    function activeStageCol(l) {
+      if (l <= 8) return 1;
+      if (l <= 15) return 2;
+      if (l <= 24) return 3;
+      if (l <= 27) return 4;
+      return 5;
+    }
+
+    function domColor(dom) {
+      if (dom === "py") return "var(--chart-1)";
+      if (dom === "es") return "var(--chart-2)";
+      return "var(--chart-3)";
+    }
+
+    function renderFlowSvg() {
+      const svg = document.getElementById("flowSvg");
+      const activeCol = activeStageCol(state.layer);
+      const showPy = state.domain === "all" || state.domain === "py";
+      const showEs = state.domain === "all" || state.domain === "es";
+      const showMa = state.domain === "all" || state.domain === "ma";
+
+      const cols = [
+        { x: 75,  title: "Entrada",   sub: "Token embd",  nodes: [64, 108, 152], colors: ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)"], doms: ["py","es","ma"] },
+        { x: 230, title: "L1–L8",     sub: "Mezcla densa", nodes: [42, 68, 94, 120, 146, 172], colors: ["var(--muted-foreground)","var(--muted-foreground)","var(--muted-foreground)","var(--muted-foreground)","var(--muted-foreground)","var(--muted-foreground)"], doms: ["all","all","all","all","all","all"] },
+        { x: 385, title: "L9–L15",    sub: "Superposición", nodes: [48, 78, 108, 138, 168], colors: ["var(--muted-foreground)","var(--muted-foreground)","var(--muted-foreground)","var(--muted-foreground)","var(--muted-foreground)"], doms: ["all","all","all","all","all"] },
+        { x: 545, title: "L16–L24",   sub: "Sparse (1%)", nodes: [56, 108, 160], colors: ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)"], doms: ["py","es","ma"] },
+        { x: 705, title: "L25–L27",   sub: "Consolidación", nodes: [56, 108, 160], colors: ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)"], doms: ["py","es","ma"] },
+        { x: 865, title: "L28–L32",   sub: "Rota → 248k", nodes: [66, 108, 150], colors: ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)"], doms: ["py","es","ma"] }
+      ];
+
+      let out = "";
+
+      // Franja de fondo de la columna activa
+      const actX = cols[activeCol].x;
+      out += `<rect x="${actX - 58}" y="12" width="116" height="206" rx="14" fill="var(--primary)" fill-opacity="0.09" stroke="var(--primary)" stroke-opacity="0.55" stroke-width="1.5" />`;
+
+      // Conexiones densas vs sparse estilo TensorFlow Playground
+      for (let c = 0; c < cols.length - 1; c++) {
+        const a = cols[c];
+        const b = cols[c + 1];
+        const isSparseTransition = c >= 3; // L16-L24 en adelante se concentra y separa
+
+        a.nodes.forEach((ay, i) => {
+          b.nodes.forEach((by, j) => {
+            if (isSparseTransition) {
+              // Sparse: fuerte en su propio carril, tenue en espejo Es<->Ma
+              const same = i === j;
+              const mirrorEsMa = (i === 1 && j === 2) || (i === 2 && j === 1);
+              if (!same && !mirrorEsMa) return;
+
+              const d = a.doms[i];
+              const isDomOn = state.domain === "all" || (d === state.domain) || (mirrorEsMa && (state.domain === "es" || state.domain === "ma"));
+              const strokeCol = same ? domColor(d) : "var(--muted-foreground)";
+              const sw = same ? (isDomOn ? 3.2 : 1.0) : 1.2;
+              const op = isDomOn ? (same ? 0.85 : 0.35) : 0.12;
+              const dash = mirrorEsMa ? `stroke-dasharray="4 4"` : "";
+              out += `<path d="M ${a.x + 12} ${ay} C ${(a.x + b.x)/2} ${ay}, ${(a.x + b.x)/2} ${by}, ${b.x - 12} ${by}" fill="none" stroke="${strokeCol}" stroke-width="${sw}" stroke-opacity="${op}" ${dash} />`;
+            } else {
+              // Denso / superposición: muchas conexiones delgadas cruzadas
+              const op = c <= 1 ? 0.24 : 0.18;
+              const strokeCol = (c === 0 && a.doms[i] !== "all") ? domColor(a.doms[i]) : "var(--muted-foreground)";
+              const isDomOn = c !== 0 || state.domain === "all" || a.doms[i] === state.domain;
+              out += `<line x1="${a.x + 11}" y1="${ay}" x2="${b.x - 11}" y2="${by}" stroke="${strokeCol}" stroke-width="${isDomOn && c === 0 ? 1.8 : 1}" stroke-opacity="${isDomOn ? op : 0.05}" />`;
+            }
+          });
+        });
+      }
+
+      // Etiquetas de la transición clave
+      out += `<text x="307" y="226" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">superposición</text>`;
+      out += `<text x="625" y="226" text-anchor="middle" font-size="11.5" fill="var(--foreground)" font-weight="600">sparse + espejo</text>`;
+      out += `<text x="785" y="226" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">rotación final</text>`;
+
+      // Nodos de cada columna
+      cols.forEach((col, cIdx) => {
+        const isAct = cIdx === activeCol;
+        out += `<text x="${col.x}" y="28" text-anchor="middle" font-size="12" font-weight="${isAct ? "700" : "600"}" fill="${isAct ? "var(--primary)" : "var(--foreground)"}">${col.title}</text>`;
+        out += `<text x="${col.x}" y="196" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${col.sub}</text>`;
+
+        col.nodes.forEach((ny, nIdx) => {
+          const dom = col.doms[nIdx];
+          const isDomOn = state.domain === "all" || dom === "all" || dom === state.domain;
+          const r = (cIdx === 3 || cIdx === 4 || cIdx === 5) ? (isAct ? 12 : 10) : (cIdx === 0 ? 9 : 7.5);
+          const fillCol = col.colors[nIdx];
+          const op = isDomOn ? (dom === "all" ? 0.65 : 0.95) : 0.2;
+          out += `<circle cx="${col.x}" cy="${ny}" r="${r}" fill="${fillCol}" fill-opacity="${op}" stroke="var(--card)" stroke-width="2" />`;
+          // Etiqueta directa en la columna L16-L24
+          if (cIdx === 3) {
+            const lbl = nIdx === 0 ? "Py" : (nIdx === 1 ? "Es" : "Ma");
+            out += `<text x="${col.x}" y="${ny + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--card)">${lbl}</text>`;
+          }
+          // Indicador de espejo entre Es y Ma en L24
+          if (cIdx === 0) {
+            const lbl = nIdx === 0 ? "Py" : (nIdx === 1 ? "Es" : "Ma");
+            out += `<text x="${col.x - 16}" y="${ny + 4}" text-anchor="end" font-size="12" font-weight="600" fill="${isDomOn ? fillCol : "var(--muted-foreground)"}">${lbl}</text>`;
+          }
+        });
+      });
+
+      // Output logits pill a la derecha
+      out += `<rect x="912" y="84" width="60" height="48" rx="10" fill="${state.layer >= 28 ? "var(--primary)" : "var(--content)"}" stroke="var(--border)" stroke-width="1.5" />`;
+      out += `<text x="942" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="${state.layer >= 28 ? "var(--primary-foreground)" : "var(--foreground)"}">Logits</text>`;
+      out += `<text x="942" y="121" text-anchor="middle" font-size="12" fill="${state.layer >= 28 ? "var(--primary-foreground)" : "var(--muted-foreground)"}">248k</text>`;
+      out += `<line x1="878" y1="108" x2="910" y2="108" stroke="${state.layer >= 28 ? "var(--primary)" : "var(--muted-foreground)"}" stroke-width="2" />`;
+
+      svg.innerHTML = out;
+    }
+
+    function renderChartSvg() {
+      const svg = document.getElementById("chartSvg");
+      const padL = 46, padR = 24, padT = 24, padB = 34;
+      const W = 980, H = 245;
+      const innerW = W - padL - padR;
+      const innerH = H - padT - padB;
+
+      const xFor = l => padL + ((l - 1) / 31) * innerW;
+      const yTop1 = v => padT + innerH - (v / 100) * innerH;          // 0..100%
+      const yFisher = v => padT + innerH - (v / 1.4) * innerH;        // 0..1.4
+      const yRot = cos => padT + innerH - ((1 - cos) / 0.95) * innerH; // giro 1-cos (0..0.95)
+
+      let out = "";
+
+      // Bandas de las 3 fases
+      const bands = [
+        { from: 1,  to: 8,  lbl: "L1–L8 · Mezcla densa",     col: "var(--muted-foreground)", op: 0.08 },
+        { from: 16, to: 24, lbl: "L16–L24 · Sparse (1%)",    col: "var(--primary)",          op: 0.09 },
+        { from: 28, to: 32, lbl: "L28–L32 · Rotación salida", col: "var(--chart-3)",          op: 0.10 }
+      ];
+      bands.forEach(b => {
+        const bx = xFor(b.from);
+        const bw = xFor(b.to) - bx;
+        out += `<rect x="${bx}" y="${padT}" width="${bw}" height="${innerH}" fill="${b.col}" fill-opacity="${b.op}" />`;
+        out += `<text x="${bx + bw / 2}" y="${padT - 8}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted-foreground)">${b.lbl}</text>`;
+      });
+
+      // Guías horizontales
+      [0, 25, 50, 75, 100].forEach(pct => {
+        const y = yTop1(pct);
+        out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--card-border)" stroke-width="1" />`;
+        out += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${pct}%</text>`;
+      });
+
+      // Eje X (capas clave)
+      [1, 4, 8, 12, 16, 20, 24, 28, 32].forEach(l => {
+        const x = xFor(l);
+        out += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="${l === state.layer ? "700" : "400"}" fill="${l === state.layer ? "var(--primary)" : "var(--muted-foreground)"}">L${l}</text>`;
+      });
+
+      // Curva 1: Energía Top-1%
+      const dTop1 = LAYERS.map((d, i) => `${i === 0 ? "M" : "L"} ${xFor(d.l).toFixed(1)} ${yTop1(d.top1).toFixed(1)}`).join(" ");
+      out += `<path d="${dTop1}" fill="none" stroke="var(--chart-1)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />`;
+
+      // Curva 2: Fisher separability
+      const dFisher = LAYERS.map((d, i) => `${i === 0 ? "M" : "L"} ${xFor(d.l).toFixed(1)} ${yFisher(d.fisher).toFixed(1)}`).join(" ");
+      out += `<path d="${dFisher}" fill="none" stroke="var(--chart-2)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />`;
+
+      // Curva 3: Giro angular (1 - cos)
+      const dRot = LAYERS.map((d, i) => `${i === 0 ? "M" : "L"} ${xFor(d.l).toFixed(1)} ${yRot(d.cos).toFixed(1)}`).join(" ");
+      out += `<path d="${dRot}" fill="none" stroke="var(--chart-3)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linejoin="round" />`;
+
+      // Cursor vertical de capa activa
+      const curr = LAYERS[state.layer - 1];
+      const cx = xFor(curr.l);
+      out += `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${padT + innerH}" stroke="var(--primary)" stroke-width="2" />`;
+      out += `<circle cx="${cx}" cy="${yTop1(curr.top1)}" r="5.5" fill="var(--chart-1)" stroke="var(--card)" stroke-width="2" />`;
+      out += `<circle cx="${cx}" cy="${yFisher(curr.fisher)}" r="5.5" fill="var(--chart-2)" stroke="var(--card)" stroke-width="2" />`;
+      out += `<circle cx="${cx}" cy="${yRot(curr.cos)}" r="5" fill="var(--chart-3)" stroke="var(--card)" stroke-width="2" />`;
+
+      svg.innerHTML = out;
+    }
+
+    function renderKpisAndNeurons() {
+      const curr = LAYERS[state.layer - 1];
+      const reg = getRegime(curr.l);
+
+      document.getElementById("layerSliderLabel").textContent = `Capa ${curr.l} / 32`;
+      document.getElementById("layerSlider").value = String(curr.l);
+      document.getElementById("stageBadge").textContent = reg.name;
+
+      document.getElementById("kpiTitle").textContent = `Capa ${curr.l} · ${curr.type === "SSM" ? "SSM DeltaNet" : "Full Attention"}`;
+      document.getElementById("kpiRegime").textContent = reg.name;
+      document.getElementById("kpiNote").textContent = reg.desc;
+      document.getElementById("kpiTop1").textContent = `${curr.top1.toFixed(1)}%`;
+      document.getElementById("kpiFisher").textContent = curr.fisher.toFixed(2);
+      document.getElementById("kpiCos").textContent = curr.cos.toFixed(2);
+      document.getElementById("kpiPc1Norm").textContent = `${curr.pc1.toFixed(1)}% · ${curr.norm.toFixed(0)}`;
+
+      // Botones de salto activos
+      document.querySelectorAll(".jump-btn").forEach(btn => {
+        const isAct = Number(btn.dataset.jump) === state.layer;
+        btn.style.borderColor = isAct ? "var(--primary)" : "var(--border)";
+        btn.style.fontWeight = isAct ? "700" : "500";
+      });
+
+      // Botones de dominio activos
+      document.querySelectorAll(".dom-btn").forEach(btn => {
+        const isAct = btn.dataset.dom === state.domain;
+        btn.style.background = isAct ? "var(--primary)" : "var(--content)";
+        btn.style.color = isAct ? "var(--primary-foreground)" : "var(--foreground)";
+        btn.style.borderColor = isAct ? "var(--primary)" : "var(--border)";
+      });
+
+      // Neuronas del checkpoint más cercano
+      const cp = nearestCheckpoint(curr.l);
+      document.getElementById("neuronTitle").textContent = `Neuronas representativas del MLP (Capa ${cp}${cp !== curr.l ? `, más cercana a L${curr.l}` : ""})`;
+      const list = NEURONS[String(cp)].filter(n => state.domain === "all" || n.dom === state.domain);
+      const maxV = Math.max(...list.flatMap(n => [n.py, n.es, n.ma]), 0.5);
+
+      document.getElementById("neuronBars").innerHTML = list.map(n => {
+        const sorted = [n.py, n.es, n.ma].sort((a, b) => b - a);
+        const isShared = sorted[1] > sorted[0] * 0.5 && sorted[1] > 2.0;
+        const badge = isShared ? "Compartida (Es+Ma)" : (n.dom === "py" ? "Selectiva Código" : (n.dom === "es" ? "Selectiva Español" : "Selectiva Mate"));
+        return `
+          <div class="rounded-xl p-2.5 bg-[var(--content)] border border-[var(--card-border)] space-y-1.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono font-bold">Neurona #${n.id}</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${badge}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              ${[
+                { k: "Código", v: n.py, c: "var(--chart-1)" },
+                { k: "Español", v: n.es, c: "var(--chart-2)" },
+                { k: "Mate", v: n.ma, c: "var(--chart-3)" }
+              ].map(item => `
+                <div class="space-y-0.5">
+                  <div class="flex justify-between font-mono">
+                    <span class="text-[var(--muted-foreground)]">${item.k}</span>
+                    <span>${item.v.toFixed(1)}</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden">
+                    <div class="h-full rounded-full" style="width:${Math.max(3, Math.round((item.v / maxV) * 100))}%; background:${item.c}"></div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderFlowSvg();
+      renderChartSvg();
+      renderKpisAndNeurons();
+    }
+
+    function stopPlay() {
+      state.playing = false;
+      if (state.timer) { clearInterval(state.timer); state.timer = null; }
+      document.getElementById("playBtn").textContent = "▶ Animar L1 → L32";
+    }
+
+    document.getElementById("playBtn").addEventListener("click", () => {
+      if (state.playing) { stopPlay(); return; }
+      if (state.layer >= 32) state.layer = 1;
+      state.playing = true;
+      document.getElementById("playBtn").textContent = "⏸ Pausar";
+      renderAll();
+      state.timer = setInterval(() => {
+        if (state.layer >= 32) { stopPlay(); return; }
+        state.layer += 1;
+        renderAll();
+      }, 280);
+    });
+
+    document.getElementById("layerSlider").addEventListener("input", e => {
+      stopPlay();
+      state.layer = Number(e.target.value);
+      renderAll();
+    });
+
+    document.querySelectorAll(".jump-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopPlay();
+        state.layer = Number(btn.dataset.jump);
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll(".dom-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.domain = btn.dataset.dom;
+        renderAll();
+      });
+    });
+
+    document.getElementById("chartSvg").addEventListener("click", e => {
+      const svg = e.currentTarget;
+      const rect = svg.getBoundingClientRect();
+      const xSvg = ((e.clientX - rect.left) / rect.width) * 980;
+      const rawL = Math.round(1 + ((xSvg - 46) / (980 - 46 - 24)) * 31);
+      if (rawL >= 1 && rawL <= 32) {
+        stopPlay();
+        state.layer = rawL;
+        renderAll();
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

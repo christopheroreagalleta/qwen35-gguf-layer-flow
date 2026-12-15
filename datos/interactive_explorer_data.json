@@ -1,0 +1,2551 @@
+{
+  "model_name": "Qwen 3.5 9B (.gguf local)",
+  "total_floors": 32,
+  "elevator_cables": 4096,
+  "neurons_per_floor": 12288,
+  "vocab_size": 248320,
+  "sentences": [
+    {
+      "idx": 0,
+      "category": "python_code",
+      "text": "def forward(self, x): return self.linear(x)",
+      "predictions": {
+        "8": [
+          {
+            "token": "↵↵",
+            "logit": 5.3
+          },
+          {
+            "token": " \"",
+            "logit": 4.8
+          },
+          {
+            "token": ",",
+            "logit": 4.8
+          },
+          {
+            "token": " (",
+            "logit": 4.7
+          }
+        ],
+        "20": [
+          {
+            "token": "ışı",
+            "logit": 7.6
+          },
+          {
+            "token": " →",
+            "logit": 7.4
+          },
+          {
+            "token": "↵↵",
+            "logit": 7.3
+          },
+          {
+            "token": "”",
+            "logit": 7.3
+          }
+        ],
+        "24": [
+          {
+            "token": "```",
+            "logit": 11.0
+          },
+          {
+            "token": " def",
+            "logit": 10.2
+          },
+          {
+            "token": "``",
+            "logit": 10.0
+          },
+          {
+            "token": "反向",
+            "logit": 9.0
+          }
+        ],
+        "32": [
+          {
+            "token": "↵",
+            "logit": 17.0
+          },
+          {
+            "token": "↵↵",
+            "logit": 16.3
+          },
+          {
+            "token": " def",
+            "logit": 15.6
+          },
+          {
+            "token": " #",
+            "logit": 14.3
+          }
+        ]
+      }
+    },
+    {
+      "idx": 1,
+      "category": "python_code",
+      "text": "scores = matmul(q, transpose(k)) / math.sqrt(d_k)",
+      "predictions": {
+        "8": [
+          {
+            "token": "↵",
+            "logit": 7.4
+          },
+          {
+            "token": " *",
+            "logit": 5.9
+          },
+          {
+            "token": " (",
+            "logit": 5.2
+          },
+          {
+            "token": "...",
+            "logit": 5.0
+          }
+        ],
+        "20": [
+          {
+            "token": " ranks",
+            "logit": 8.8
+          },
+          {
+            "token": "每一",
+            "logit": 8.6
+          },
+          {
+            "token": ".row",
+            "logit": 8.3
+          },
+          {
+            "token": "rott",
+            "logit": 8.1
+          }
+        ],
+        "24": [
+          {
+            "token": " softmax",
+            "logit": 13.1
+          },
+          {
+            "token": "softmax",
+            "logit": 13.0
+          },
+          {
+            "token": "_attention",
+            "logit": 12.4
+          },
+          {
+            "token": "elai",
+            "logit": 10.9
+          }
+        ],
+        "32": [
+          {
+            "token": "↵",
+            "logit": 19.8
+          },
+          {
+            "token": "↵↵",
+            "logit": 17.5
+          },
+          {
+            "token": " #",
+            "logit": 16.6
+          },
+          {
+            "token": " \\",
+            "logit": 15.2
+          }
+        ]
+      }
+    },
+    {
+      "idx": 2,
+      "category": "spanish_dialog",
+      "text": "Hola amigo, ¿cómo va todo hoy en el proyecto?",
+      "predictions": {
+        "8": [
+          {
+            "token": " progress",
+            "logit": 7.9
+          },
+          {
+            "token": "进展",
+            "logit": 7.0
+          },
+          {
+            "token": "-progress",
+            "logit": 6.5
+          },
+          {
+            "token": "Progress",
+            "logit": 5.8
+          }
+        ],
+        "20": [
+          {
+            "token": "有没有",
+            "logit": 7.8
+          },
+          {
+            "token": "llib",
+            "logit": 7.6
+          },
+          {
+            "token": "acist",
+            "logit": 7.2
+          },
+          {
+            "token": "inform",
+            "logit": 6.9
+          }
+        ],
+        "24": [
+          {
+            "token": "有没有",
+            "logit": 9.2
+          },
+          {
+            "token": "这句话",
+            "logit": 9.0
+          },
+          {
+            "token": "有什么",
+            "logit": 8.3
+          },
+          {
+            "token": "有何",
+            "logit": 8.1
+          }
+        ],
+        "32": [
+          {
+            "token": "↵↵",
+            "logit": 15.7
+          },
+          {
+            "token": "↵",
+            "logit": 12.9
+          },
+          {
+            "token": " ¿",
+            "logit": 11.7
+          },
+          {
+            "token": " Me",
+            "logit": 10.6
+          }
+        ]
+      }
+    },
+    {
+      "idx": 3,
+      "category": "spanish_dialog",
+      "text": "Qué buen detalle ponerle rueditas animadas al pequeño robot.",
+      "predictions": {
+        "8": [
+          {
+            "token": "参考",
+            "logit": 5.1
+          },
+          {
+            "token": "既",
+            "logit": 5.0
+          },
+          {
+            "token": "嘉",
+            "logit": 4.7
+          },
+          {
+            "token": "正",
+            "logit": 4.7
+          }
+        ],
+        "20": [
+          {
+            "token": "不过",
+            "logit": 8.0
+          },
+          {
+            "token": "ikus",
+            "logit": 7.9
+          },
+          {
+            "token": "utes",
+            "logit": 7.6
+          },
+          {
+            "token": "ike",
+            "logit": 7.3
+          }
+        ],
+        "24": [
+          {
+            "token": "udel",
+            "logit": 7.9
+          },
+          {
+            "token": "<|box_end|>",
+            "logit": 7.4
+          },
+          {
+            "token": "andy",
+            "logit": 7.4
+          },
+          {
+            "token": "¨",
+            "logit": 7.3
+          }
+        ],
+        "32": [
+          {
+            "token": "↵",
+            "logit": 12.8
+          },
+          {
+            "token": "↵↵",
+            "logit": 11.5
+          },
+          {
+            "token": " El",
+            "logit": 11.4
+          },
+          {
+            "token": " En",
+            "logit": 10.9
+          }
+        ]
+      }
+    },
+    {
+      "idx": 4,
+      "category": "math_stats",
+      "text": "La primera componente principal maximiza la varianza proyectada de la matriz.",
+      "predictions": {
+        "8": [
+          {
+            "token": "↵",
+            "logit": 6.2
+          },
+          {
+            "token": "↵↵",
+            "logit": 5.1
+          },
+          {
+            "token": " $",
+            "logit": 5.0
+          },
+          {
+            "token": " \\",
+            "logit": 4.4
+          }
+        ],
+        "20": [
+          {
+            "token": "↵",
+            "logit": 8.3
+          },
+          {
+            "token": "和第二",
+            "logit": 8.1
+          },
+          {
+            "token": "^{",
+            "logit": 8.0
+          },
+          {
+            "token": "什么意思",
+            "logit": 7.5
+          }
+        ],
+        "24": [
+          {
+            "token": "orta",
+            "logit": 8.8
+          },
+          {
+            "token": "udel",
+            "logit": 7.9
+          },
+          {
+            "token": "atz",
+            "logit": 7.6
+          },
+          {
+            "token": "лесо",
+            "logit": 7.5
+          }
+        ],
+        "32": [
+          {
+            "token": "↵",
+            "logit": 15.6
+          },
+          {
+            "token": "↵↵",
+            "logit": 14.6
+          },
+          {
+            "token": " La",
+            "logit": 13.9
+          },
+          {
+            "token": " Esto",
+            "logit": 13.5
+          }
+        ]
+      }
+    },
+    {
+      "idx": 5,
+      "category": "math_stats",
+      "text": "Si el valor p es menor al umbral alfa rechazamos la hipótesis nula.",
+      "predictions": {
+        "8": [
+          {
+            "token": "↵",
+            "logit": 5.6
+          },
+          {
+            "token": "↵↵",
+            "logit": 5.0
+          },
+          {
+            "token": "ik",
+            "logit": 4.9
+          },
+          {
+            "token": " ↵",
+            "logit": 4.2
+          }
+        ],
+        "20": [
+          {
+            "token": "↵",
+            "logit": 10.3
+          },
+          {
+            "token": "↵↵",
+            "logit": 9.3
+          },
+          {
+            "token": "这句话",
+            "logit": 8.8
+          },
+          {
+            "token": "什么意思",
+            "logit": 7.4
+          }
+        ],
+        "24": [
+          {
+            "token": "这句话",
+            "logit": 9.7
+          },
+          {
+            "token": " otherwise",
+            "logit": 8.9
+          },
+          {
+            "token": "正确",
+            "logit": 8.5
+          },
+          {
+            "token": "True",
+            "logit": 8.5
+          }
+        ],
+        "32": [
+          {
+            "token": "↵",
+            "logit": 14.2
+          },
+          {
+            "token": "↵↵",
+            "logit": 13.5
+          },
+          {
+            "token": " Si",
+            "logit": 12.7
+          },
+          {
+            "token": " ¿",
+            "logit": 11.9
+          }
+        ]
+      }
+    }
+  ],
+  "floors": [
+    1,
+    4,
+    8,
+    16,
+    20,
+    24,
+    28,
+    32
+  ],
+  "floor_neurons": {
+    "1": [
+      {
+        "id_1based": 3927,
+        "floor": 1,
+        "floor_type": "Memoria Rápida (SSM)",
+        "domain": "python_code",
+        "vals_by_pick": [
+          0.24,
+          0.24,
+          0.04,
+          0.05,
+          0.05,
+          0.05
+        ],
+        "mean_py": 4.77,
+        "mean_es": 0.05,
+        "mean_ma": 0.05,
+        "upstream_floors": {
+          "0": 0.05
+        },
+        "write_norm": 0.705,
+        "top_read_cables": [
+          2275,
+          1273,
+          1598,
+          1374
+        ],
+        "top_write_cables": [
+          389,
+          948,
+          3995,
+          1321
+        ],
+        "pushed_words": [
+          "idth",
+          " MÁ",
+          "aget",
+          "主導"
+        ]
+      },
+      {
+        "id_1based": 8602,
+        "floor": 1,
+        "floor_type": "Memoria Rápida (SSM)",
+        "domain": "python_code",
+        "vals_by_pick": [
+          6.62,
+          6.62,
+          0.05,
+          0.03,
+          0.03,
+          0.03
+        ],
+        "mean_py": 4.57,
+        "mean_es": 0.03,
+        "mean_ma": 0.03,
+        "upstream_floors": {
+          "0": 0.068
+        },
+        "write_norm": 0.699,
+        "top_read_cables": [
+          3561,
+          1190,
+          3997,
+          2952
+        ],
+        "top_write_cables": [
+          294,
+          3002,
+          3059,
+          3270
+        ],
+        "pushed_words": [
+          "蔻",
+          "PARSE",
+          "nge",
+          "就见"
+        ]
+      },
+      {
+        "id_1based": 7620,
+        "floor": 1,
+        "floor_type": "Memoria Rápida (SSM)",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          0.08,
+          0.08,
+          15.19,
+          0.01,
+          0.01,
+          0.01
+        ],
+        "mean_py": 0.09,
+        "mean_es": 2.54,
+        "mean_ma": 0.01,
+        "upstream_floors": {
+          "0": 0.03
+        },
+        "write_norm": 0.691,
+        "top_read_cables": [
+          885,
+          1516,
+          561,
+          1340
+        ],
+        "top_write_cables": [
+          1163,
+          2048,
+          2774,
+          925
+        ],
+        "pushed_words": [
+          " gan",
+          " feature",
+          " ke",
+          "↵"
+        ]
+      },
+      {
+        "id_1based": 7280,
+        "floor": 1,
+        "floor_type": "Memoria Rápida (SSM)",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          5.94,
+          5.94,
+          4.87,
+          13.0,
+          13.0,
+          13.0
+        ],
+        "mean_py": 4.5,
+        "mean_es": 11.64,
+        "mean_ma": 13.0,
+        "upstream_floors": {
+          "0": 0.064
+        },
+        "write_norm": 0.614,
+        "top_read_cables": [
+          4079,
+          57,
+          3480,
+          3587
+        ],
+        "top_write_cables": [
+          4079,
+          57,
+          3987,
+          3995
+        ],
+        "pushed_words": [
+          "家有",
+          "ovil",
+          "enny",
+          "/cop"
+        ]
+      },
+      {
+        "id_1based": 4964,
+        "floor": 1,
+        "floor_type": "Memoria Rápida (SSM)",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          0.0,
+          0.0,
+          0.01,
+          5.66,
+          5.66,
+          5.66
+        ],
+        "mean_py": 0.01,
+        "mean_es": 4.71,
+        "mean_ma": 5.66,
+        "upstream_floors": {
+          "0": 0.064
+        },
+        "write_norm": 0.637,
+        "top_read_cables": [
+          1,
+          2145,
+          1477,
+          3304
+        ],
+        "top_write_cables": [
+          42,
+          2620,
+          150,
+          3909
+        ],
+        "pushed_words": [
+          " opg",
+          "cest",
+          "eman",
+          "漪"
+        ]
+      },
+      {
+        "id_1based": 7857,
+        "floor": 1,
+        "floor_type": "Memoria Rápida (SSM)",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          8.57,
+          8.57,
+          6.49,
+          7.85,
+          7.85,
+          7.85
+        ],
+        "mean_py": 6.28,
+        "mean_es": 7.62,
+        "mean_ma": 7.85,
+        "upstream_floors": {
+          "0": 0.076
+        },
+        "write_norm": 0.603,
+        "top_read_cables": [
+          1048,
+          844,
+          2480,
+          15
+        ],
+        "top_write_cables": [
+          3995,
+          3987,
+          3850,
+          4079
+        ],
+        "pushed_words": [
+          "ivalent",
+          "Ģ",
+          "姿",
+          "辈"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "id_1based": 6691,
+        "floor": 4,
+        "floor_type": "Atención Completa",
+        "domain": "python_code",
+        "vals_by_pick": [
+          0.76,
+          0.94,
+          0.0,
+          0.01,
+          0.04,
+          0.0
+        ],
+        "mean_py": 1.19,
+        "mean_es": 0.01,
+        "mean_ma": 0.03,
+        "upstream_floors": {
+          "0": 0.039,
+          "1": 0.044
+        },
+        "write_norm": 0.703,
+        "top_read_cables": [
+          158,
+          2366,
+          3456,
+          1608
+        ],
+        "top_write_cables": [
+          156,
+          1031,
+          2175,
+          3408
+        ],
+        "pushed_words": [
+          "ipl",
+          "atl",
+          "ertes",
+          "锢"
+        ]
+      },
+      {
+        "id_1based": 10070,
+        "floor": 4,
+        "floor_type": "Atención Completa",
+        "domain": "python_code",
+        "vals_by_pick": [
+          2.14,
+          0.08,
+          0.07,
+          0.01,
+          0.01,
+          0.01
+        ],
+        "mean_py": 1.02,
+        "mean_es": 0.03,
+        "mean_ma": 0.01,
+        "upstream_floors": {
+          "0": 0.025,
+          "1": 0.069
+        },
+        "write_norm": 0.706,
+        "top_read_cables": [
+          396,
+          3061,
+          3545,
+          2757
+        ],
+        "top_write_cables": [
+          3237,
+          3002,
+          1031,
+          37
+        ],
+        "pushed_words": [
+          "iras",
+          "kh",
+          "一进",
+          "纳德"
+        ]
+      },
+      {
+        "id_1based": 8931,
+        "floor": 4,
+        "floor_type": "Atención Completa",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          0.79,
+          0.67,
+          0.89,
+          1.44,
+          1.61,
+          1.49
+        ],
+        "mean_py": 0.76,
+        "mean_es": 1.3,
+        "mean_ma": 1.25,
+        "upstream_floors": {
+          "0": 0.007,
+          "1": 0.01
+        },
+        "write_norm": 0.648,
+        "top_read_cables": [
+          311,
+          3927,
+          2814,
+          3843
+        ],
+        "top_write_cables": [
+          3995,
+          506,
+          311,
+          3843
+        ],
+        "pushed_words": [
+          "押",
+          "mode",
+          "#",
+          "כה"
+        ]
+      },
+      {
+        "id_1based": 11012,
+        "floor": 4,
+        "floor_type": "Atención Completa",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          0.12,
+          0.13,
+          1.64,
+          0.46,
+          0.44,
+          0.31
+        ],
+        "mean_py": 0.12,
+        "mean_es": 0.66,
+        "mean_ma": 0.39,
+        "upstream_floors": {
+          "0": 0.064,
+          "1": 0.027
+        },
+        "write_norm": 0.622,
+        "top_read_cables": [
+          3684,
+          1741,
+          3275,
+          3284
+        ],
+        "top_write_cables": [
+          254,
+          2944,
+          1321,
+          764
+        ],
+        "pushed_words": [
+          "iskan",
+          "rag",
+          "譬如",
+          "ög"
+        ]
+      },
+      {
+        "id_1based": 541,
+        "floor": 4,
+        "floor_type": "Atención Completa",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          0.01,
+          0.0,
+          0.01,
+          0.47,
+          0.34,
+          0.55
+        ],
+        "mean_py": 0.02,
+        "mean_es": 0.33,
+        "mean_ma": 0.67,
+        "upstream_floors": {
+          "0": 0.021,
+          "1": 0.024
+        },
+        "write_norm": 0.7,
+        "top_read_cables": [
+          979,
+          2862,
+          1259,
+          657
+        ],
+        "top_write_cables": [
+          3995,
+          671,
+          2081,
+          2051
+        ],
+        "pushed_words": [
+          "asher",
+          "ippet",
+          "atl",
+          "itty"
+        ]
+      },
+      {
+        "id_1based": 3656,
+        "floor": 4,
+        "floor_type": "Atención Completa",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          0.02,
+          0.0,
+          0.0,
+          0.09,
+          0.73,
+          0.2
+        ],
+        "mean_py": 0.01,
+        "mean_es": 0.1,
+        "mean_ma": 0.43,
+        "upstream_floors": {
+          "0": 0.001,
+          "1": 0.032
+        },
+        "write_norm": 0.719,
+        "top_read_cables": [
+          2889,
+          1568,
+          3667,
+          3945
+        ],
+        "top_write_cables": [
+          1694,
+          3825,
+          3742,
+          1121
+        ],
+        "pushed_words": [
+          "ElapsedTime",
+          "己",
+          "agni",
+          "庚"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "id_1based": 6877,
+        "floor": 8,
+        "floor_type": "Atención Completa",
+        "domain": "python_code",
+        "vals_by_pick": [
+          1.19,
+          0.08,
+          0.11,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_py": 0.8,
+        "mean_es": 0.04,
+        "mean_ma": 0.02,
+        "upstream_floors": {
+          "0": 0.013,
+          "1": 0.065,
+          "4": 0.04
+        },
+        "write_norm": 0.651,
+        "top_read_cables": [
+          1199,
+          2343,
+          3840,
+          951
+        ],
+        "top_write_cables": [
+          209,
+          3570,
+          3384,
+          922
+        ],
+        "pushed_words": [
+          "的训练",
+          "ewise",
+          " training",
+          "-training"
+        ]
+      },
+      {
+        "id_1based": 10003,
+        "floor": 8,
+        "floor_type": "Atención Completa",
+        "domain": "python_code",
+        "vals_by_pick": [
+          0.39,
+          0.12,
+          0.04,
+          0.04,
+          0.03,
+          0.0
+        ],
+        "mean_py": 0.72,
+        "mean_es": 0.04,
+        "mean_ma": 0.04,
+        "upstream_floors": {
+          "0": 0.007,
+          "1": 0.044,
+          "4": 0.067
+        },
+        "write_norm": 0.713,
+        "top_read_cables": [
+          2769,
+          2606,
+          1752,
+          3366
+        ],
+        "top_write_cables": [
+          3995,
+          2851,
+          2008,
+          733
+        ],
+        "pushed_words": [
+          "_pause",
+          "epy",
+          "essian",
+          " Ridge"
+        ]
+      },
+      {
+        "id_1based": 5056,
+        "floor": 8,
+        "floor_type": "Atención Completa",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          0.03,
+          0.0,
+          8.64,
+          0.03,
+          0.0,
+          0.01
+        ],
+        "mean_py": 0.03,
+        "mean_es": 0.76,
+        "mean_ma": 0.01,
+        "upstream_floors": {
+          "0": 0.007,
+          "1": 0.031,
+          "4": 0.049
+        },
+        "write_norm": 0.668,
+        "top_read_cables": [
+          2403,
+          547,
+          3899,
+          1903
+        ],
+        "top_write_cables": [
+          1857,
+          2602,
+          3467,
+          2932
+        ],
+        "pushed_words": [
+          "进展",
+          "-progress",
+          " progress",
+          " Progress"
+        ]
+      },
+      {
+        "id_1based": 10215,
+        "floor": 8,
+        "floor_type": "Atención Completa",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          0.01,
+          0.02,
+          0.42,
+          0.01,
+          0.01,
+          0.01
+        ],
+        "mean_py": 0.02,
+        "mean_es": 0.62,
+        "mean_ma": 0.09,
+        "upstream_floors": {
+          "0": 0.007,
+          "1": 0.047,
+          "4": 0.064
+        },
+        "write_norm": 0.701,
+        "top_read_cables": [
+          1646,
+          637,
+          3459,
+          3559
+        ],
+        "top_write_cables": [
+          3995,
+          703,
+          569,
+          3835
+        ],
+        "pushed_words": [
+          "履",
+          "垒",
+          "架",
+          "保护"
+        ]
+      },
+      {
+        "id_1based": 4710,
+        "floor": 8,
+        "floor_type": "Atención Completa",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          0.27,
+          0.01,
+          0.1,
+          0.01,
+          0.01,
+          0.3
+        ],
+        "mean_py": 0.04,
+        "mean_es": 0.09,
+        "mean_ma": 0.38,
+        "upstream_floors": {
+          "0": 0.01,
+          "1": 0.032,
+          "4": 0.076
+        },
+        "write_norm": 0.691,
+        "top_read_cables": [
+          646,
+          2159,
+          3730,
+          2214
+        ],
+        "top_write_cables": [
+          3132,
+          380,
+          279,
+          794
+        ],
+        "pushed_words": [
+          "下课",
+          "百",
+          "融合",
+          "收起"
+        ]
+      },
+      {
+        "id_1based": 7549,
+        "floor": 8,
+        "floor_type": "Atención Completa",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          0.0,
+          0.05,
+          0.13,
+          0.17,
+          0.12,
+          0.32
+        ],
+        "mean_py": 0.02,
+        "mean_es": 0.18,
+        "mean_ma": 0.4,
+        "upstream_floors": {
+          "0": 0.018,
+          "1": 0.017,
+          "4": 0.049
+        },
+        "write_norm": 0.691,
+        "top_read_cables": [
+          3155,
+          1717,
+          419,
+          746
+        ],
+        "top_write_cables": [
+          3186,
+          2339,
+          3804,
+          191
+        ],
+        "pushed_words": [
+          "arka",
+          "vani",
+          "璞",
+          "微薄"
+        ]
+      }
+    ],
+    "16": [
+      {
+        "id_1based": 5014,
+        "floor": 16,
+        "floor_type": "Atención Completa",
+        "domain": "python_code",
+        "vals_by_pick": [
+          0.09,
+          1.61,
+          0.08,
+          0.12,
+          0.04,
+          0.01
+        ],
+        "mean_py": 1.33,
+        "mean_es": 0.09,
+        "mean_ma": 0.04,
+        "upstream_floors": {
+          "0": 0.008,
+          "1": 0.149,
+          "4": 0.186,
+          "8": 0.299
+        },
+        "write_norm": 0.8,
+        "top_read_cables": [
+          2034,
+          1962,
+          578,
+          2520
+        ],
+        "top_write_cables": [
+          1031,
+          3141,
+          1841,
+          723
+        ],
+        "pushed_words": [
+          "odi",
+          "udos",
+          "ЗО",
+          "随地"
+        ]
+      },
+      {
+        "id_1based": 3214,
+        "floor": 16,
+        "floor_type": "Atención Completa",
+        "domain": "python_code",
+        "vals_by_pick": [
+          0.42,
+          1.11,
+          0.02,
+          0.08,
+          0.1,
+          0.05
+        ],
+        "mean_py": 0.81,
+        "mean_es": 0.06,
+        "mean_ma": 0.03,
+        "upstream_floors": {
+          "0": 0.017,
+          "1": 0.059,
+          "4": 0.063,
+          "8": 0.197
+        },
+        "write_norm": 0.758,
+        "top_read_cables": [
+          578,
+          3696,
+          3891,
+          345
+        ],
+        "top_write_cables": [
+          3995,
+          2491,
+          2452,
+          2215
+        ],
+        "pushed_words": [
+          " bada",
+          "立在",
+          "kušen",
+          " Lô"
+        ]
+      },
+      {
+        "id_1based": 10730,
+        "floor": 16,
+        "floor_type": "Atención Completa",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          0.27,
+          0.01,
+          0.95,
+          0.07,
+          0.01,
+          0.39
+        ],
+        "mean_py": 0.1,
+        "mean_es": 0.87,
+        "mean_ma": 0.07,
+        "upstream_floors": {
+          "0": 0.003,
+          "1": 0.015,
+          "4": 0.09,
+          "8": 0.293
+        },
+        "write_norm": 0.71,
+        "top_read_cables": [
+          572,
+          2442,
+          3353,
+          1010
+        ],
+        "top_write_cables": [
+          380,
+          3407,
+          2296,
+          1055
+        ],
+        "pushed_words": [
+          "Python",
+          "句中",
+          "耽",
+          "例句"
+        ]
+      },
+      {
+        "id_1based": 9296,
+        "floor": 16,
+        "floor_type": "Atención Completa",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          0.14,
+          0.02,
+          1.18,
+          0.94,
+          0.02,
+          0.16
+        ],
+        "mean_py": 0.05,
+        "mean_es": 0.68,
+        "mean_ma": 0.13,
+        "upstream_floors": {
+          "0": 0.002,
+          "1": 0.078,
+          "4": 0.051,
+          "8": 0.223
+        },
+        "write_norm": 0.8,
+        "top_read_cables": [
+          1515,
+          1364,
+          421,
+          3617
+        ],
+        "top_write_cables": [
+          2866,
+          1793,
+          2918,
+          4004
+        ],
+        "pushed_words": [
+          "چار",
+          "irut",
+          " conquer",
+          "rones"
+        ]
+      },
+      {
+        "id_1based": 5405,
+        "floor": 16,
+        "floor_type": "Atención Completa",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          0.11,
+          0.37,
+          0.56,
+          0.63,
+          1.48,
+          0.65
+        ],
+        "mean_py": 0.2,
+        "mean_es": 0.58,
+        "mean_ma": 1.32,
+        "upstream_floors": {
+          "0": 0.002,
+          "1": 0.005,
+          "4": 0.071,
+          "8": 0.061
+        },
+        "write_norm": 0.582,
+        "top_read_cables": [
+          1594,
+          1941,
+          1852,
+          970
+        ],
+        "top_write_cables": [
+          269,
+          990,
+          3677,
+          970
+        ],
+        "pushed_words": [
+          "国语",
+          "antha",
+          "agrant",
+          "币"
+        ]
+      },
+      {
+        "id_1based": 4244,
+        "floor": 16,
+        "floor_type": "Atención Completa",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          0.11,
+          0.01,
+          0.02,
+          0.06,
+          0.98,
+          0.4
+        ],
+        "mean_py": 0.07,
+        "mean_es": 0.03,
+        "mean_ma": 0.77,
+        "upstream_floors": {
+          "0": 0.014,
+          "1": 0.012,
+          "4": 0.047,
+          "8": 0.117
+        },
+        "write_norm": 0.712,
+        "top_read_cables": [
+          4075,
+          191,
+          1912,
+          1031
+        ],
+        "top_write_cables": [
+          3859,
+          597,
+          1200,
+          2441
+        ],
+        "pushed_words": [
+          "LETE",
+          "扬长",
+          "锭",
+          "あれば"
+        ]
+      }
+    ],
+    "20": [
+      {
+        "id_1based": 9008,
+        "floor": 20,
+        "floor_type": "Atención Completa",
+        "domain": "python_code",
+        "vals_by_pick": [
+          3.11,
+          0.72,
+          0.05,
+          0.06,
+          0.2,
+          0.11
+        ],
+        "mean_py": 3.29,
+        "mean_es": 0.06,
+        "mean_ma": 0.12,
+        "upstream_floors": {
+          "0": 0.014,
+          "1": 0.045,
+          "4": 0.073,
+          "8": 0.191,
+          "16": 0.668
+        },
+        "write_norm": 0.725,
+        "top_read_cables": [
+          2769,
+          1152,
+          1867,
+          2
+        ],
+        "top_write_cables": [
+          1031,
+          2982,
+          635,
+          1284
+        ],
+        "pushed_words": [
+          "Py",
+          "getattr",
+          " getattr",
+          " PyQt"
+        ]
+      },
+      {
+        "id_1based": 9119,
+        "floor": 20,
+        "floor_type": "Atención Completa",
+        "domain": "python_code",
+        "vals_by_pick": [
+          0.99,
+          7.36,
+          0.04,
+          0.1,
+          0.04,
+          0.01
+        ],
+        "mean_py": 3.07,
+        "mean_es": 0.08,
+        "mean_ma": 0.04,
+        "upstream_floors": {
+          "0": 0.005,
+          "1": 0.027,
+          "4": 0.078,
+          "8": 0.159,
+          "16": 0.268
+        },
+        "write_norm": 0.737,
+        "top_read_cables": [
+          2908,
+          769,
+          2093,
+          891
+        ],
+        "top_write_cables": [
+          3436,
+          3520,
+          2864,
+          1046
+        ],
+        "pushed_words": [
+          "araf",
+          "空气污染",
+          "股票代码",
+          "耶"
+        ]
+      },
+      {
+        "id_1based": 1253,
+        "floor": 20,
+        "floor_type": "Atención Completa",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          0.91,
+          0.04,
+          5.8,
+          0.1,
+          0.35,
+          2.02
+        ],
+        "mean_py": 0.82,
+        "mean_es": 4.03,
+        "mean_ma": 1.33,
+        "upstream_floors": {
+          "0": 0.006,
+          "1": 0.033,
+          "4": 0.073,
+          "8": 0.18,
+          "16": 0.38
+        },
+        "write_norm": 0.763,
+        "top_read_cables": [
+          1888,
+          2308,
+          1197,
+          2096
+        ],
+        "top_write_cables": [
+          1262,
+          790,
+          1244,
+          2456
+        ],
+        "pushed_words": [
+          "aix",
+          "urig",
+          " Bun",
+          "歌"
+        ]
+      },
+      {
+        "id_1based": 11193,
+        "floor": 20,
+        "floor_type": "Atención Completa",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          1.9,
+          1.12,
+          0.1,
+          21.31,
+          24.81,
+          16.73
+        ],
+        "mean_py": 1.0,
+        "mean_es": 10.3,
+        "mean_ma": 17.26,
+        "upstream_floors": {
+          "0": 0.002,
+          "1": 0.12,
+          "4": 0.354,
+          "8": 0.642,
+          "16": 1.584
+        },
+        "write_norm": 0.526,
+        "top_read_cables": [
+          2506,
+          1228,
+          578,
+          311
+        ],
+        "top_write_cables": [
+          208,
+          2653,
+          3843,
+          1505
+        ],
+        "pushed_words": [
+          "jala",
+          ".charCodeAt",
+          "untain",
+          "kaar"
+        ]
+      },
+      {
+        "id_1based": 7841,
+        "floor": 20,
+        "floor_type": "Atención Completa",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          0.17,
+          0.22,
+          0.43,
+          1.24,
+          4.99,
+          4.88
+        ],
+        "mean_py": 0.09,
+        "mean_es": 0.75,
+        "mean_ma": 4.43,
+        "upstream_floors": {
+          "0": 0.008,
+          "1": 0.013,
+          "4": 0.156,
+          "8": 0.388,
+          "16": 0.734
+        },
+        "write_norm": 0.722,
+        "top_read_cables": [
+          3213,
+          1728,
+          731,
+          365
+        ],
+        "top_write_cables": [
+          4093,
+          3215,
+          1979,
+          3492
+        ],
+        "pushed_words": [
+          "RIA",
+          "ucky",
+          "到哪里",
+          "创"
+        ]
+      },
+      {
+        "id_1based": 370,
+        "floor": 20,
+        "floor_type": "Atención Completa",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          0.04,
+          0.04,
+          0.23,
+          1.38,
+          6.11,
+          0.67
+        ],
+        "mean_py": 0.16,
+        "mean_es": 1.31,
+        "mean_ma": 4.87,
+        "upstream_floors": {
+          "0": 0.03,
+          "1": 0.038,
+          "4": 0.077,
+          "8": 0.161,
+          "16": 0.7
+        },
+        "write_norm": 0.531,
+        "top_read_cables": [
+          3056,
+          1419,
+          3744,
+          808
+        ],
+        "top_write_cables": [
+          3305,
+          999,
+          2256,
+          1321
+        ],
+        "pushed_words": [
+          "🙂",
+          "كوم",
+          "':\"",
+          "集全"
+        ]
+      }
+    ],
+    "24": [
+      {
+        "id_1based": 3007,
+        "floor": 24,
+        "floor_type": "Atención Completa",
+        "domain": "python_code",
+        "vals_by_pick": [
+          3.41,
+          6.09,
+          0.17,
+          0.08,
+          0.03,
+          0.03
+        ],
+        "mean_py": 5.7,
+        "mean_es": 0.05,
+        "mean_ma": 0.02,
+        "upstream_floors": {
+          "0": 0.012,
+          "1": 0.028,
+          "4": 0.044,
+          "8": 0.201,
+          "16": 0.305,
+          "20": 0.93
+        },
+        "write_norm": 0.779,
+        "top_read_cables": [
+          2495,
+          1584,
+          1458,
+          853
+        ],
+        "top_write_cables": [
+          3382,
+          1645,
+          1777,
+          2507
+        ],
+        "pushed_words": [
+          "济",
+          "辩",
+          " beit",
+          " fair"
+        ]
+      },
+      {
+        "id_1based": 1316,
+        "floor": 24,
+        "floor_type": "Atención Completa",
+        "domain": "python_code",
+        "vals_by_pick": [
+          0.24,
+          16.54,
+          0.07,
+          0.02,
+          0.0,
+          0.02
+        ],
+        "mean_py": 5.48,
+        "mean_es": 0.07,
+        "mean_ma": 0.02,
+        "upstream_floors": {
+          "0": 0.009,
+          "1": 0.04,
+          "4": 0.044,
+          "8": 0.4,
+          "16": 0.377,
+          "20": 1.253
+        },
+        "write_norm": 0.777,
+        "top_read_cables": [
+          1869,
+          1290,
+          1196,
+          2769
+        ],
+        "top_write_cables": [
+          2095,
+          996,
+          3928,
+          2498
+        ],
+        "pushed_words": [
+          " sampling",
+          "采样",
+          " Sampling",
+          "Sampling"
+        ]
+      },
+      {
+        "id_1based": 8530,
+        "floor": 24,
+        "floor_type": "Atención Completa",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          4.2,
+          7.76,
+          6.48,
+          43.49,
+          39.06,
+          35.15
+        ],
+        "mean_py": 7.34,
+        "mean_es": 31.22,
+        "mean_ma": 37.26,
+        "upstream_floors": {
+          "0": 0.016,
+          "1": 0.234,
+          "4": 0.48,
+          "8": 0.902,
+          "16": 1.338,
+          "20": 1.537
+        },
+        "write_norm": 0.632,
+        "top_read_cables": [
+          3843,
+          2380,
+          2769,
+          636
+        ],
+        "top_write_cables": [
+          3995,
+          976,
+          3843,
+          2317
+        ],
+        "pushed_words": [
+          "ª½",
+          "´ī",
+          "®¤",
+          "xeda"
+        ]
+      },
+      {
+        "id_1based": 8473,
+        "floor": 24,
+        "floor_type": "Atención Completa",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          1.45,
+          0.41,
+          2.33,
+          8.3,
+          7.39,
+          7.47
+        ],
+        "mean_py": 1.32,
+        "mean_es": 7.38,
+        "mean_ma": 7.81,
+        "upstream_floors": {
+          "0": 0.003,
+          "1": 0.46,
+          "4": 0.661,
+          "8": 1.051,
+          "16": 1.445,
+          "20": 1.505
+        },
+        "write_norm": 0.646,
+        "top_read_cables": [
+          3995,
+          600,
+          3843,
+          1271
+        ],
+        "top_write_cables": [
+          3995,
+          2329,
+          1304,
+          73
+        ],
+        "pushed_words": [
+          "ª½",
+          ">manual",
+          "´ī",
+          "<LM"
+        ]
+      },
+      {
+        "id_1based": 11728,
+        "floor": 24,
+        "floor_type": "Atención Completa",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          1.06,
+          0.61,
+          0.18,
+          0.08,
+          2.74,
+          4.39
+        ],
+        "mean_py": 0.6,
+        "mean_es": 0.54,
+        "mean_ma": 3.76,
+        "upstream_floors": {
+          "0": 0.008,
+          "1": 0.119,
+          "4": 0.174,
+          "8": 0.241,
+          "16": 0.19,
+          "20": 0.412
+        },
+        "write_norm": 0.631,
+        "top_read_cables": [
+          2479,
+          1090,
+          405,
+          3650
+        ],
+        "top_write_cables": [
+          1053,
+          3404,
+          26,
+          2891
+        ],
+        "pushed_words": [
+          " true",
+          "true",
+          " True",
+          "True"
+        ]
+      },
+      {
+        "id_1based": 854,
+        "floor": 24,
+        "floor_type": "Atención Completa",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          2.63,
+          5.09,
+          1.83,
+          6.77,
+          6.9,
+          7.79
+        ],
+        "mean_py": 1.71,
+        "mean_es": 6.6,
+        "mean_ma": 7.81,
+        "upstream_floors": {
+          "0": 0.006,
+          "1": 0.125,
+          "4": 0.402,
+          "8": 0.758,
+          "16": 1.699,
+          "20": 0.804
+        },
+        "write_norm": 0.615,
+        "top_read_cables": [
+          3015,
+          2506,
+          254,
+          3305
+        ],
+        "top_write_cables": [
+          3995,
+          2230,
+          3305,
+          3098
+        ],
+        "pushed_words": [
+          "“",
+          "↵ ↵",
+          "ِ",
+          "“A"
+        ]
+      }
+    ],
+    "28": [
+      {
+        "id_1based": 343,
+        "floor": 28,
+        "floor_type": "Atención Completa",
+        "domain": "python_code",
+        "vals_by_pick": [
+          1.58,
+          0.24,
+          0.19,
+          0.0,
+          0.01,
+          0.03
+        ],
+        "mean_py": 4.13,
+        "mean_es": 0.04,
+        "mean_ma": 0.01,
+        "upstream_floors": {
+          "0": 0.011,
+          "1": 0.013,
+          "4": 0.057,
+          "8": 0.197,
+          "16": 0.875,
+          "20": 1.326,
+          "24": 0.922
+        },
+        "write_norm": 0.704,
+        "top_read_cables": [
+          2376,
+          3331,
+          2532,
+          28
+        ],
+        "top_write_cables": [
+          472,
+          3738,
+          28,
+          1031
+        ],
+        "pushed_words": [
+          "iette",
+          "alami",
+          "rach",
+          "雪梨"
+        ]
+      },
+      {
+        "id_1based": 2499,
+        "floor": 28,
+        "floor_type": "Atención Completa",
+        "domain": "python_code",
+        "vals_by_pick": [
+          2.12,
+          3.74,
+          0.34,
+          0.0,
+          0.01,
+          0.08
+        ],
+        "mean_py": 3.82,
+        "mean_es": 0.12,
+        "mean_ma": 0.05,
+        "upstream_floors": {
+          "0": 0.011,
+          "1": 0.007,
+          "4": 0.039,
+          "8": 0.177,
+          "16": 0.385,
+          "20": 0.854,
+          "24": 0.92
+        },
+        "write_norm": 0.682,
+        "top_read_cables": [
+          3289,
+          208,
+          1505,
+          1727
+        ],
+        "top_write_cables": [
+          781,
+          3905,
+          2789,
+          2391
+        ],
+        "pushed_words": [
+          "Ģ",
+          "름",
+          "');",
+          "onge"
+        ]
+      },
+      {
+        "id_1based": 7457,
+        "floor": 28,
+        "floor_type": "Atención Completa",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          7.69,
+          3.03,
+          34.01,
+          149.79,
+          138.28,
+          130.92
+        ],
+        "mean_py": 10.0,
+        "mean_es": 111.38,
+        "mean_ma": 133.46,
+        "upstream_floors": {
+          "0": 0.011,
+          "1": 0.179,
+          "4": 0.45,
+          "8": 0.806,
+          "16": 1.406,
+          "20": 3.304,
+          "24": 11.631
+        },
+        "write_norm": 0.62,
+        "top_read_cables": [
+          3987,
+          208,
+          3843,
+          311
+        ],
+        "top_write_cables": [
+          3995,
+          4043,
+          208,
+          3457
+        ],
+        "pushed_words": [
+          "ª½",
+          "´ī",
+          "xeda",
+          "¿Į"
+        ]
+      },
+      {
+        "id_1based": 5334,
+        "floor": 28,
+        "floor_type": "Atención Completa",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          13.21,
+          10.69,
+          18.69,
+          33.98,
+          31.62,
+          31.36
+        ],
+        "mean_py": 8.58,
+        "mean_es": 28.37,
+        "mean_ma": 30.54,
+        "upstream_floors": {
+          "0": 0.017,
+          "1": 0.17,
+          "4": 0.355,
+          "8": 0.408,
+          "16": 1.05,
+          "20": 1.876,
+          "24": 8.345
+        },
+        "write_norm": 0.634,
+        "top_read_cables": [
+          3987,
+          2561,
+          578,
+          4043
+        ],
+        "top_write_cables": [
+          3995,
+          4043,
+          743,
+          3634
+        ],
+        "pushed_words": [
+          "ª½",
+          "xeda",
+          "´ī",
+          "¿Į"
+        ]
+      },
+      {
+        "id_1based": 9773,
+        "floor": 28,
+        "floor_type": "Atención Completa",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          9.64,
+          5.16,
+          9.91,
+          28.26,
+          27.18,
+          26.67
+        ],
+        "mean_py": 5.16,
+        "mean_es": 22.36,
+        "mean_ma": 26.44,
+        "upstream_floors": {
+          "0": 0.012,
+          "1": 0.04,
+          "4": 0.122,
+          "8": 0.14,
+          "16": 0.521,
+          "20": 0.276,
+          "24": 1.985
+        },
+        "write_norm": 0.666,
+        "top_read_cables": [
+          2380,
+          150,
+          2561,
+          15
+        ],
+        "top_write_cables": [
+          3995,
+          2068,
+          2380,
+          1271
+        ],
+        "pushed_words": [
+          "ª½",
+          "´ī",
+          "®¤",
+          "xeda"
+        ]
+      },
+      {
+        "id_1based": 6657,
+        "floor": 28,
+        "floor_type": "Atención Completa",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          15.07,
+          6.65,
+          9.44,
+          21.7,
+          21.49,
+          20.94
+        ],
+        "mean_py": 10.57,
+        "mean_es": 18.07,
+        "mean_ma": 20.79,
+        "upstream_floors": {
+          "0": 0.004,
+          "1": 0.285,
+          "4": 0.582,
+          "8": 0.933,
+          "16": 1.822,
+          "20": 3.049,
+          "24": 14.452
+        },
+        "write_norm": 0.651,
+        "top_read_cables": [
+          311,
+          3282,
+          3843,
+          1786
+        ],
+        "top_write_cables": [
+          3995,
+          4043,
+          731,
+          999
+        ],
+        "pushed_words": [
+          "ª½",
+          "xeda",
+          "{EIF",
+          "´ī"
+        ]
+      }
+    ],
+    "32": [
+      {
+        "id_1based": 5705,
+        "floor": 32,
+        "floor_type": "Atención Completa",
+        "domain": "python_code",
+        "vals_by_pick": [
+          18.04,
+          10.75,
+          0.33,
+          0.76,
+          0.11,
+          0.19
+        ],
+        "mean_py": 16.91,
+        "mean_es": 0.3,
+        "mean_ma": 0.18,
+        "upstream_floors": {
+          "0": 0.008,
+          "1": 0.065,
+          "4": 0.041,
+          "8": 0.146,
+          "16": 0.353,
+          "20": 1.311,
+          "24": 2.496,
+          "28": 4.852
+        },
+        "write_norm": 0.459,
+        "top_read_cables": [
+          2458,
+          2404,
+          2973,
+          3807
+        ],
+        "top_write_cables": [
+          3995,
+          2582,
+          16,
+          3905
+        ],
+        "pushed_words": [
+          "点击下载",
+          "编辑于",
+          "ِّ",
+          "ambu"
+        ]
+      },
+      {
+        "id_1based": 10977,
+        "floor": 32,
+        "floor_type": "Atención Completa",
+        "domain": "python_code",
+        "vals_by_pick": [
+          68.33,
+          81.77,
+          4.11,
+          9.79,
+          8.96,
+          9.45
+        ],
+        "mean_py": 45.18,
+        "mean_es": 8.45,
+        "mean_ma": 8.75,
+        "upstream_floors": {
+          "0": 0.032,
+          "1": 0.008,
+          "4": 0.049,
+          "8": 0.328,
+          "16": 0.397,
+          "20": 1.203,
+          "24": 3.568,
+          "28": 3.322
+        },
+        "write_norm": 0.602,
+        "top_read_cables": [
+          27,
+          3322,
+          1048,
+          1618
+        ],
+        "top_write_cables": [
+          236,
+          1048,
+          27,
+          82
+        ],
+        "pushed_words": [
+          "<|quad_end|>",
+          "<|box_end|>",
+          "­t",
+          "­tion"
+        ]
+      },
+      {
+        "id_1based": 2702,
+        "floor": 32,
+        "floor_type": "Atención Completa",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          3.92,
+          11.03,
+          59.04,
+          67.91,
+          61.47,
+          64.4
+        ],
+        "mean_py": 9.39,
+        "mean_es": 59.96,
+        "mean_ma": 64.3,
+        "upstream_floors": {
+          "0": 0.007,
+          "1": 0.091,
+          "4": 0.116,
+          "8": 0.247,
+          "16": 0.452,
+          "20": 0.84,
+          "24": 4.014,
+          "28": 0.548
+        },
+        "write_norm": 0.362,
+        "top_read_cables": [
+          2690,
+          3268,
+          1133,
+          1867
+        ],
+        "top_write_cables": [
+          3995,
+          82,
+          1090,
+          2740
+        ],
+        "pushed_words": [
+          "ª½",
+          "\"urls",
+          "ŃĶ",
+          " Unsure"
+        ]
+      },
+      {
+        "id_1based": 12181,
+        "floor": 32,
+        "floor_type": "Atención Completa",
+        "domain": "spanish_dialog",
+        "vals_by_pick": [
+          0.43,
+          3.47,
+          44.81,
+          49.9,
+          36.38,
+          42.71
+        ],
+        "mean_py": 1.52,
+        "mean_es": 39.0,
+        "mean_ma": 37.38,
+        "upstream_floors": {
+          "0": 0.009,
+          "1": 0.085,
+          "4": 0.244,
+          "8": 0.29,
+          "16": 0.998,
+          "20": 2.351,
+          "24": 4.906,
+          "28": 6.179
+        },
+        "write_norm": 0.615,
+        "top_read_cables": [
+          506,
+          3421,
+          739,
+          1237
+        ],
+        "top_write_cables": [
+          3421,
+          3091,
+          365,
+          1090
+        ],
+        "pushed_words": [
+          " Plataforma",
+          " Última",
+          " Guía",
+          " Unidad"
+        ]
+      },
+      {
+        "id_1based": 10156,
+        "floor": 32,
+        "floor_type": "Atención Completa",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          2.79,
+          32.84,
+          25.4,
+          48.08,
+          62.69,
+          54.23
+        ],
+        "mean_py": 19.56,
+        "mean_es": 35.44,
+        "mean_ma": 52.7,
+        "upstream_floors": {
+          "0": 0.016,
+          "1": 0.136,
+          "4": 0.258,
+          "8": 0.417,
+          "16": 1.43,
+          "20": 2.073,
+          "24": 8.941,
+          "28": 0.788
+        },
+        "write_norm": 0.44,
+        "top_read_cables": [
+          1090,
+          999,
+          2806,
+          208
+        ],
+        "top_write_cables": [
+          1090,
+          4043,
+          3995,
+          3091
+        ],
+        "pushed_words": [
+          " determ",
+          " acknow",
+          " inev",
+          " castig"
+        ]
+      },
+      {
+        "id_1based": 5195,
+        "floor": 32,
+        "floor_type": "Atención Completa",
+        "domain": "math_stats",
+        "vals_by_pick": [
+          2.6,
+          0.63,
+          1.04,
+          35.47,
+          35.52,
+          48.37
+        ],
+        "mean_py": 2.57,
+        "mean_es": 33.74,
+        "mean_ma": 42.8,
+        "upstream_floors": {
+          "0": 0.017,
+          "1": 0.026,
+          "4": 0.082,
+          "8": 0.26,
+          "16": 0.507,
+          "20": 2.869,
+          "24": 4.933,
+          "28": 0.342
+        },
+        "write_norm": 0.684,
+        "top_read_cables": [
+          808,
+          3444,
+          3672,
+          3395
+        ],
+        "top_write_cables": [
+          3444,
+          3995,
+          2824,
+          82
+        ],
+        "pushed_words": [
+          "encoded",
+          "letter",
+          "ios",
+          "unsigned"
+        ]
+      }
+    ]
+  }
+}
