@@ -57,6 +57,10 @@ Para solo explorar los resultados sin volver a correr el modelo, abre `explorado
 
 ---
 
-## Proyecto hermano (aplicación práctica en GPU)
+## Proyecto hermano (aplicación práctica en GPU y replicación en Gemma 4)
 
-- **[`local-decision-probe`](https://github.com/christopherorea/local-decision-probe)** — toma este hallazgo y lo pone a prueba como un clasificador tipado estilo *mini-Jev* en **RTX 5050 (PyTorch CUDA)**, comparando `L0, L4, L8, L12, L16, L20, L24, L28 y L32` en 3 tareas reales (`routing`, `domain_hard_ood`, `risk_binary`). Resultado clave: **`L20`** supera a `L24` y `L32` en robustez de decisión (`~106 ms/texto`), mientras **`L16`** lidera detección OOD (`AUROC 0.954`).
+- **[`local-decision-probe`](https://github.com/christopherorea/local-decision-probe)** — toma este hallazgo y lo pone a prueba como un clasificador tipado estilo *mini-Jev* en **RTX 5050 (PyTorch CUDA)**, comparando `L0..L32` en `Qwen 3.5 9B` (`L20`: **`98.3%`** en `deepset/prompt-injections`, `95.8%` en `routing`; `L16`: mejor OOD `AUROC 0.954`).
+- **Replicación cruzada en otra arquitectura (`Gemma 4 E4B`, 42 capas, SWA/Global Attn + GeGLU + `PLE`):** el mismo fenómeno se repite en **`L24` (`57.1%` de profundidad)** con **`95.7%`** en `deepset/prompt-injections` (frente a `80.2%` en `L42`, **`-15.5 pts`** al final), ahorrando **`42.9%`** de cómputo.
+- **Modelos publicados en Hugging Face:**
+  - `Qwen 3.5 9B` (`L20`/`L16`): **[`GalletaFeliz/qwen35-9b-decision-heads-l20`](https://huggingface.co/GalletaFeliz/qwen35-9b-decision-heads-l20)**
+  - `Gemma 4 E4B` (`L24`): **[`GalletaFeliz/gemma4-e4b-decision-heads-l24`](https://huggingface.co/GalletaFeliz/gemma4-e4b-decision-heads-l24)**
