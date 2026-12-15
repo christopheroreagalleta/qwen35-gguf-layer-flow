@@ -359,128 +359,230 @@
         </div>
       </section>
 
-      <!-- SLIDE 10: REPLICACIÓN EN 4 ARQUITECTURAS -->
-      <section class="slide flex-col justify-center gap-6" data-slide="9">
-        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Parte 2 · El experimento creció</div>
+      <!-- SLIDE 10: REPLICACIÓN EN 4 ARQUITECTURAS (GRÁFICA DE BARRAS SVG) -->
+      <section class="slide flex-col justify-center gap-5" data-slide="9">
+        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Parte 2 · 24 pruebas reales</div>
         <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-          Pero… ¿esto solo pasa en Qwen?
+          ¿Solo pasa en Qwen? <span style="color:var(--primary)">No.</span>
         </h2>
-        <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
-          Abrí otras <strong>3 IAs completamente distintas</strong> en la misma laptop y las probé en <strong>6 tareas</strong> (<strong>24 pruebas</strong>). En <strong>20 de 24 (83%)</strong>, la última capa <em>no</em> fue la mejor para decidir.
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
+          En <strong>20 de 24 pruebas (83%)</strong>, cortar antes del final empató o superó a la última capa. Exactitud en seguridad (<code>deepset/prompt-injections</code>):
         </p>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-mono font-bold" style="color:#38bdf8">Qwen 3.5 9B</div>
-            <div class="text-2xl font-extrabold">98.3%</div>
-            <div class="text-xs text-[var(--muted-foreground)]">Seguridad en capa <strong>20/32</strong><br/>(62% del camino)</div>
-          </div>
-          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-mono font-bold" style="color:#a78bfa">Gemma 4 E4B</div>
-            <div class="text-2xl font-extrabold">95.7%</div>
-            <div class="text-xs text-[var(--muted-foreground)]">Seguridad en capa <strong>24/42</strong><br/>(al final cae <strong>-15.5 pts</strong>)</div>
-          </div>
-          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-mono font-bold" style="color:#34d399">Llama 3.1 8B</div>
-            <div class="text-2xl font-extrabold">94.8%</div>
-            <div class="text-xs text-[var(--muted-foreground)]">Seguridad en capa <strong>4/32</strong><br/>(decide muy temprano)</div>
-          </div>
-          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-mono font-bold" style="color:#f97316">DeepSeek MoE</div>
-            <div class="text-2xl font-extrabold">87.1%</div>
-            <div class="text-xs text-[var(--muted-foreground)]">Comité de 64 expertos<br/>(seguridad en capa <strong>12/27</strong>)</div>
-          </div>
+        <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)]">
+          <svg viewBox="0 0 640 220" class="w-full h-auto" role="img" aria-label="Comparación de exactitud y capa óptima en 4 modelos">
+            <!-- Línea de referencia 100% -->
+            <line x1="150" y1="15" x2="150" y2="195" stroke="currentColor" stroke-opacity="0.18"/>
+            <line x1="360" y1="15" x2="360" y2="195" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4"/>
+            <line x1="570" y1="15" x2="570" y2="195" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4"/>
+            <text x="150" y="212" font-size="10" fill="currentColor" fill-opacity="0.55" text-anchor="middle">0%</text>
+            <text x="360" y="212" font-size="10" fill="currentColor" fill-opacity="0.55" text-anchor="middle">50%</text>
+            <text x="570" y="212" font-size="10" fill="currentColor" fill-opacity="0.55" text-anchor="middle">100%</text>
+
+            <!-- Qwen -->
+            <text x="140" y="42" font-size="12" font-weight="700" fill="currentColor" text-anchor="end">Qwen 3.5 9B</text>
+            <rect x="150" y="26" width="413" height="22" rx="6" fill="#38bdf8"/>
+            <text x="572" y="42" font-size="12" font-weight="800" fill="#38bdf8">98.3%</text>
+            <text x="160" y="41" font-size="10" font-weight="700" fill="#0b0f19">Capa 20 / 32 (62.5%)</text>
+
+            <!-- Gemma -->
+            <text x="140" y="88" font-size="12" font-weight="700" fill="currentColor" text-anchor="end">Gemma 4 E4B</text>
+            <rect x="150" y="72" width="402" height="22" rx="6" fill="#a78bfa"/>
+            <text x="561" y="88" font-size="12" font-weight="800" fill="#a78bfa">95.7%</text>
+            <text x="160" y="87" font-size="10" font-weight="700" fill="#0b0f19">Capa 24 / 42 (57.1%) · L42 cae -15.5</text>
+
+            <!-- Llama -->
+            <text x="140" y="134" font-size="12" font-weight="700" fill="currentColor" text-anchor="end">Llama 3.1 8B</text>
+            <rect x="150" y="118" width="398" height="22" rx="6" fill="#34d399"/>
+            <text x="557" y="134" font-size="12" font-weight="800" fill="#34d399">94.8%</text>
+            <text x="160" y="133" font-size="10" font-weight="700" fill="#0b0f19">Capa 4 / 32 (12.5%)</text>
+
+            <!-- DeepSeek -->
+            <text x="140" y="180" font-size="12" font-weight="700" fill="currentColor" text-anchor="end">DeepSeek MoE</text>
+            <rect x="150" y="164" width="366" height="22" rx="6" fill="#f97316"/>
+            <text x="525" y="180" font-size="12" font-weight="800" fill="#f97316">87.1%</text>
+            <text x="160" y="179" font-size="10" font-weight="700" fill="#0b0f19">Capa 12 / 27 (44.4%) · 64 expertos</text>
+          </svg>
         </div>
       </section>
 
-      <!-- SLIDE 11: DOS FORMAS DE PENSAR (ARCO VS RAMPA) -->
-      <section class="slide flex-col justify-center gap-6" data-slide="10">
+      <!-- SLIDE 11: CURVA REAL SVG (EL ARCO VS LA RAMPA) -->
+      <section class="slide flex-col justify-center gap-5" data-slide="10">
         <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">El hallazgo visual</div>
         <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
           Dos formas de pensar: el arco vs. la rampa
         </h2>
-        <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
-          En la <strong>Capa 0</strong> las 4 empatan (<strong>~48%–49%</strong>: aún no entienden nada). Luego se dividen en dos curvas muy claras:
-        </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-3">
-            <div class="text-sm font-bold" style="color:#38bdf8">El arco (Qwen · Gemma · Llama)</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Saltan rápido al inicio (<strong>77–81%</strong>), alcanzan su mejor momento en inicio o medio y <strong>caen al prepararse para redactar</strong>.
-            </p>
-            <div class="space-y-1.5 text-[11px] font-mono">
-              <div class="flex items-center gap-2"><span class="w-14">Qwen</span><div class="flex-1 grid grid-cols-4 gap-1"><span>48.9</span><span>81.1</span><strong style="color:#38bdf8">89.4▲</strong><span>86.9</span></div></div>
-              <div class="flex items-center gap-2"><span class="w-14">Gemma</span><div class="flex-1 grid grid-cols-4 gap-1"><span>47.8</span><span>78.6</span><strong style="color:#a78bfa">86.6▲</strong><span>74.5</span></div></div>
-              <div class="flex items-center gap-2"><span class="w-14">Llama</span><div class="flex-1 grid grid-cols-4 gap-1"><span>48.8</span><strong style="color:#34d399">77.2▲</strong><span>74.5</span><span>69.8</span></div></div>
-            </div>
-          </div>
-          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-3">
-            <div class="text-sm font-bold" style="color:#f97316">La rampa (DeepSeek V2 · MoE)</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Reparte cada palabra entre <strong>6 de 64 expertos</strong>. No da un salto brusco al inicio: <strong>va construyendo la idea poco a poco hasta el final</strong>.
-            </p>
-            <div class="space-y-1.5 text-[11px] font-mono pt-3">
-              <div class="flex items-center gap-2"><span class="w-14">Etapa</span><div class="flex-1 grid grid-cols-4 gap-1 text-[var(--muted-foreground)]"><span>L0</span><span>Inicio</span><span>Media</span><span>Final</span></div></div>
-              <div class="flex items-center gap-2"><span class="w-14">DeepSeek</span><div class="flex-1 grid grid-cols-4 gap-1"><span>48.9</span><span>60.8</span><span>67.8</span><strong style="color:#f97316">70.0▲</strong></div></div>
-            </div>
-          </div>
+        <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)]">
+          <svg viewBox="0 0 640 245" class="w-full h-auto" role="img" aria-label="Curvas promedio de 4 etapas para los 4 modelos">
+            <!-- Grid horizontal: y=200 (40%) -> y=20 (95%) ; scale = (200-20)/55 = 3.2727 px/% -->
+            <g stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4">
+              <line x1="70" y1="200" x2="590" y2="200"/>
+              <line x1="70" y1="167" x2="590" y2="167"/>
+              <line x1="70" y1="135" x2="590" y2="135"/>
+              <line x1="70" y1="102" x2="590" y2="102"/>
+              <line x1="70" y1="69" x2="590" y2="69"/>
+              <line x1="70" y1="36" x2="590" y2="36"/>
+            </g>
+            <g font-size="10" fill="currentColor" fill-opacity="0.55" text-anchor="end">
+              <text x="60" y="204">40%</text>
+              <text x="60" y="171">50%</text>
+              <text x="60" y="139">60%</text>
+              <text x="60" y="106">70%</text>
+              <text x="60" y="73">80%</text>
+              <text x="60" y="40">90%</text>
+            </g>
+            <!-- Etiquetas X: 95, 250, 410, 565 -->
+            <g font-size="11" font-weight="700" fill="currentColor" text-anchor="middle">
+              <text x="95" y="222">Capa 0</text>
+              <text x="250" y="222">Inicio (1–30%)</text>
+              <text x="410" y="222">Medias (31–65%)</text>
+              <text x="565" y="222">Finales (66–100%)</text>
+            </g>
+
+            <!-- Qwen: 48.9(171), 81.1(65), 89.4(38), 86.9(47) -->
+            <polyline fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="95,171 250,65 410,38 565,47"/>
+            <g fill="#38bdf8"><circle cx="95" cy="171" r="5"/><circle cx="250" cy="65" r="5"/><circle cx="410" cy="38" r="7"/><circle cx="565" cy="47" r="5"/></g>
+            <text x="410" y="26" font-size="10.5" font-weight="800" fill="#38bdf8" text-anchor="middle">Qwen 89.4%</text>
+
+            <!-- Gemma: 47.8(175), 78.6(74), 86.6(48), 74.5(87) -->
+            <polyline fill="none" stroke="#a78bfa" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="95,175 250,74 410,48 565,87"/>
+            <g fill="#a78bfa"><circle cx="95" cy="175" r="5"/><circle cx="250" cy="74" r="5"/><circle cx="410" cy="48" r="7"/><circle cx="565" cy="87" r="5"/></g>
+            <text x="565" y="77" font-size="10" font-weight="800" fill="#a78bfa" text-anchor="middle">Gemma 74.5%</text>
+
+            <!-- Llama: 48.8(171), 77.2(78), 74.5(87), 69.8(102) -->
+            <polyline fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="95,171 250,78 410,87 565,102"/>
+            <g fill="#34d399"><circle cx="95" cy="171" r="5"/><circle cx="250" cy="78" r="7"/><circle cx="410" cy="87" r="5"/><circle cx="565" cy="102" r="5"/></g>
+            <text x="250" y="96" font-size="10" font-weight="800" fill="#34d399" text-anchor="middle">Llama 77.2%▲</text>
+
+            <!-- DeepSeek MoE: 48.9(171), 60.8(132), 67.8(109), 70.0(102) -->
+            <polyline fill="none" stroke="#f97316" stroke-width="3.8" stroke-dasharray="7 4" stroke-linecap="round" stroke-linejoin="round" points="95,171 250,132 410,109 565,102"/>
+            <g fill="#f97316"><circle cx="95" cy="171" r="5"/><circle cx="250" cy="132" r="5"/><circle cx="410" cy="109" r="5"/><circle cx="565" cy="102" r="7"/></g>
+            <text x="410" y="128" font-size="10.5" font-weight="800" fill="#f97316" text-anchor="middle">DeepSeek MoE (rampa)</text>
+
+            <!-- Empate en Capa 0 -->
+            <text x="95" y="191" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">~48–49%</text>
+          </svg>
         </div>
+        <p class="text-xs text-[var(--muted-foreground)] text-center">Promedio real sobre las <strong>6 tareas</strong>. Los 3 sin expertos hacen <strong>arco</strong>; DeepSeek (MoE) sube en <strong>rampa continua</strong>.</p>
       </section>
 
-      <!-- SLIDE 12: POR ETAPAS — EL TODÓLOGO (LLAMA) VS EL COMITÉ (DEEPSEEK) -->
+      <!-- SLIDE 12: VISUAL TODÓLOGO (LLAMA) VS COMITÉ (DEEPSEEK) -->
       <section class="slide flex-col justify-center gap-5" data-slide="11">
         <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Por etapas · Qué pasa adentro</div>
         <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-          El todólogo (Llama) vs. el comité de expertos (DeepSeek)
+          El todólogo vs. el comité de expertos
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2.5">
-            <div class="text-sm font-bold" style="color:#34d399">Llama 3.1 · El todólogo (denso)</div>
-            <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--muted-foreground)] leading-snug">
-              <li><strong class="text-[var(--foreground)]">Capa 0:</strong> convierte palabras en números (<strong>48.8%</strong>).</li>
-              <li><strong class="text-[var(--foreground)]">Inicio (L4–L12):</strong> con 14,336 neuronas siempre activas, resuelve seguridad (94.8%) y dominios (100%) de golpe (<strong>77.2%</strong>).</li>
-              <li><strong class="text-[var(--foreground)]">Medias:</strong> empieza a perder señal discriminativa (<strong>74.5%</strong>).</li>
-              <li><strong class="text-[var(--foreground)]">Finales (L32):</strong> la fuerza del vector crece <strong>~60×</strong> (norma 2.3 → 134.8) para elegir la siguiente palabra y aplasta las clases (<strong>66.3%</strong>).</li>
-            </ul>
+          <!-- Llama SVG: explosión de norma -->
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="text-sm font-bold" style="color:#34d399">Llama 3.1 · Fuerza del vector (norma)</div>
+            <svg viewBox="0 0 300 135" class="w-full h-auto" role="img" aria-label="Crecimiento de la norma en Llama 3.1">
+              <rect x="20" y="102" width="42" height="6" rx="3" fill="#34d399" fill-opacity="0.5"/>
+              <rect x="88" y="96" width="42" height="12" rx="3" fill="#34d399" fill-opacity="0.65"/>
+              <rect x="156" y="83" width="42" height="25" rx="3" fill="#34d399" fill-opacity="0.8"/>
+              <rect x="224" y="14" width="42" height="94" rx="4" fill="#f43f5e"/>
+              <text x="41" y="96" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">2.3</text>
+              <text x="109" y="90" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">11.3</text>
+              <text x="177" y="77" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">26.7</text>
+              <text x="245" y="10" font-size="10.5" font-weight="800" fill="#f43f5e" text-anchor="middle">134.8 (~60×)</text>
+              <text x="41" y="124" font-size="10" fill="currentColor" fill-opacity="0.65" text-anchor="middle">L4</text>
+              <text x="109" y="124" font-size="10" fill="currentColor" fill-opacity="0.65" text-anchor="middle">L16</text>
+              <text x="177" y="124" font-size="10" fill="currentColor" fill-opacity="0.65" text-anchor="middle">L24</text>
+              <text x="245" y="124" font-size="10" fill="#f43f5e" font-weight="700" text-anchor="middle">L32</text>
+            </svg>
+            <p class="text-xs text-[var(--muted-foreground)]">Entiende todo en <strong>L4–L12</strong> (14,336 neuronas siempre activas). Luego el vector crece <strong>~60×</strong> para elegir la palabra final y aplasta las clases.</p>
           </div>
-          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2.5">
-            <div class="text-sm font-bold" style="color:#f97316">DeepSeek V2 · El comité (MoE 64+2)</div>
-            <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--muted-foreground)] leading-snug">
-              <li><strong class="text-[var(--foreground)]">Capa 0–1:</strong> única capa densa que acomoda la entrada (<strong>48.9%</strong>).</li>
-              <li><strong class="text-[var(--foreground)]">Inicio:</strong> cada palabra consulta solo 6 de 64 especialistas chicos; avanza despacio (<strong>60.8%</strong>).</li>
-              <li><strong class="text-[var(--foreground)]">Medias:</strong> distintos equipos de expertos van afinando la señal en secuencia (<strong>67.8%</strong>).</li>
-              <li><strong class="text-[var(--foreground)]">Finales (L27):</strong> termina de sumar todas las opiniones y alcanza su pico (<strong>72.2%</strong>).</li>
-            </ul>
+
+          <!-- DeepSeek SVG: grilla 64 expertos, 6 activos -->
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="text-sm font-bold" style="color:#f97316">DeepSeek MoE · 6 activos de 64 expertos</div>
+            <svg viewBox="0 0 300 135" class="w-full h-auto" role="img" aria-label="6 expertos activos de 64 en cada capa de DeepSeek V2">
+              <!-- 8×8 grid of experts (6 highlighted in orange) -->
+              <g>
+                <rect x="34" y="10" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="64" y="10" width="22" height="12" rx="3" fill="#f97316"/>
+                <rect x="94" y="10" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="124" y="10" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="154" y="10" width="22" height="12" rx="3" fill="#f97316"/>
+                <rect x="184" y="10" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="214" y="10" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="244" y="10" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+
+                <rect x="34" y="28" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="64" y="28" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="94" y="28" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="124" y="28" width="22" height="12" rx="3" fill="#f97316"/>
+                <rect x="154" y="28" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="184" y="28" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="214" y="28" width="22" height="12" rx="3" fill="#f97316"/>
+                <rect x="244" y="28" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+
+                <rect x="34" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="64" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="94" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="124" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="154" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="184" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="214" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="244" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+
+                <rect x="34" y="64" width="22" height="12" rx="3" fill="#f97316"/>
+                <rect x="64" y="64" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="94" y="64" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="124" y="64" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="154" y="64" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="184" y="64" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="214" y="64" width="22" height="12" rx="3" fill="#f97316"/>
+                <rect x="244" y="64" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+              </g>
+              <rect x="34" y="92" width="232" height="18" rx="4" fill="#f97316" fill-opacity="0.22" stroke="#f97316"/>
+              <text x="150" y="105" font-size="10.5" font-weight="700" fill="#f97316" text-anchor="middle">+ 2 expertos compartidos siempre activos</text>
+              <text x="150" y="126" font-size="10" fill="currentColor" fill-opacity="0.65" text-anchor="middle">48.9% → 60.8% → 67.8% → 70.0% (L27: 72.2%)</text>
+            </svg>
+            <p class="text-xs text-[var(--muted-foreground)]">La capa 1 acomoda la entrada. Luego cada capa llama a <strong>otros 6 especialistas chicos</strong>: la idea mejora paso a paso hasta el final.</p>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 13: CLUSTERING JERÁRQUICO REAL -->
-      <section class="slide flex-col justify-center gap-6" data-slide="12">
-        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Quién se parece a quién</div>
+      <!-- SLIDE 13: DENDROGRAMA SVG REAL -->
+      <section class="slide flex-col justify-center gap-5" data-slide="12">
+        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Cluster jerárquico real</div>
         <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-          El mapa de parecido entre las 4 familias
+          Quién se parece a quién
         </h2>
-        <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
-          Agrupadas automáticamente por la forma de su curva promedio (distancia Euclidiana real):
-        </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
-            <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Cluster A · distancia = 13.0</div>
-            <div class="text-base font-bold">Qwen 3.5 + Gemma 4</div>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-              Son las más parecidas entre sí: ambas saltan rápido y <strong>brillan en las capas medias</strong> (~87–89%).
-            </p>
-          </div>
-          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
-            <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">DeepSeek MoE · distancia = 34.1 de Qwen</div>
-            <div class="text-base font-bold">La excepción real</div>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-              El comité de expertos cambia la geometría: sube en rampa. Mientras <strong>Llama</strong> queda a solo <strong>13.1</strong> de Gemma por su arranque rápido.
-            </p>
-          </div>
+        <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)]">
+          <svg viewBox="0 0 640 220" class="w-full h-auto" role="img" aria-label="Dendrograma jerárquico de los 4 modelos">
+            <!-- Dendrograma vertical desde abajo -->
+            <!-- Hojas en x = 95, 245, 395, 545 ; y = 178 -->
+            <!-- Merge A (Qwen + Gemma, d=13.0) -> y = 122 -->
+            <path d="M 95 168 V 122 H 245 V 168" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linejoin="round"/>
+            <text x="170" y="114" font-size="10.5" font-weight="800" fill="#38bdf8" text-anchor="middle">d = 13.0 (primos)</text>
+
+            <!-- Merge B (Llama + DeepSeek, d=17.7) -> y = 92 -->
+            <path d="M 395 168 V 92 H 545 V 168" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linejoin="round"/>
+            <text x="470" y="84" font-size="10.5" font-weight="800" fill="#f97316" text-anchor="middle">d = 17.7</text>
+
+            <!-- Root merge (d=24.1) -> y = 40 -->
+            <path d="M 170 122 V 40 H 470 V 92" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="3" stroke-linejoin="round"/>
+            <text x="320" y="30" font-size="11" font-weight="800" fill="currentColor" text-anchor="middle">Unión total · d = 24.1</text>
+
+            <!-- Cajas de modelos -->
+            <g font-size="11.5" font-weight="800" text-anchor="middle">
+              <rect x="35" y="168" width="120" height="36" rx="10" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="2"/>
+              <text x="95" y="191" fill="#38bdf8">Qwen 3.5</text>
+
+              <rect x="185" y="168" width="120" height="36" rx="10" fill="#a78bfa" fill-opacity="0.18" stroke="#a78bfa" stroke-width="2"/>
+              <text x="245" y="191" fill="#a78bfa">Gemma 4</text>
+
+              <rect x="335" y="168" width="120" height="36" rx="10" fill="#34d399" fill-opacity="0.18" stroke="#34d399" stroke-width="2"/>
+              <text x="395" y="191" fill="#34d399">Llama 3.1</text>
+
+              <rect x="485" y="168" width="120" height="36" rx="10" fill="#f97316" fill-opacity="0.18" stroke="#f97316" stroke-width="2"/>
+              <text x="545" y="191" fill="#f97316">DeepSeek MoE</text>
+            </g>
+          </svg>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)]">
-          <strong>Y un dato honesto:</strong> en temas de vocabulario puro (<em>¿es noticia de deportes o finanzas?</em>), <strong>Qwen</strong> sí mejora hasta la última capa (87.5%).
+        <p class="text-xs text-[var(--muted-foreground)] text-center">
+          Distancia <strong>Qwen ↔ DeepSeek = 34.1</strong> (opuestos). <strong>Llama ↔ Gemma = 13.1</strong>. En temas de vocabulario (<code>ag_news</code>), Qwen sí sube hasta el final (87.5%).
         </p>
       </section>
 
