@@ -149,6 +149,64 @@
         </div>
       </section>
 
+      <!-- SLIDE 3B: EL MÉTODO EN 4 PASOS -->
+      <section class="slide flex-col justify-center gap-5" data-slide="method">
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">El método · Sin caja negra</div>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">Cómo medí cada capa en 4 pasos</h2>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
+            No reentrené la IA ni cambié su cerebro. Solo puse un «estetoscopio» en cada estación para escuchar cuándo ya tenía la respuesta.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold" style="background:rgba(56,189,248,0.16);color:#38bdf8">1</span>
+              <span class="text-[10px] font-mono text-[var(--muted-foreground)]">GGUF</span>
+            </div>
+            <div class="text-sm font-bold">Abrir el archivo</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Leí directamente los pesos del modelo local (sin APIs ni nube) y pasé cada frase capa por capa.
+            </p>
+          </div>
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold" style="background:rgba(167,139,250,0.16);color:#a78bfa">2</span>
+              <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Control</span>
+            </div>
+            <div class="text-sm font-bold">Prueba de sanidad</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Antes de medir nada, validé que cada lector respondiera bien: <em>«The capital of France is»</em> → <strong>Paris</strong>.
+            </p>
+          </div>
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold" style="background:rgba(52,211,153,0.16);color:#34d399">3</span>
+              <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Activaciones</span>
+            </div>
+            <div class="text-sm font-bold">Foto por etapa</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Guardé los números internos que salen de cada capa (<em>hidden states</em>) mientras el modelo lee la frase.
+            </p>
+          </div>
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold" style="background:rgba(249,115,22,0.16);color:#f97316">4</span>
+              <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Probe</span>
+            </div>
+            <div class="text-sm font-bold">Juez ligero</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Entrené un clasificador simple por capa (con datos separados de prueba). Donde más acierta = la idea ya está lista.
+            </p>
+          </div>
+        </div>
+
+        <p class="text-xs text-[var(--muted-foreground)] text-center">
+          Todo corrió en local (<strong>RTX 5050</strong> · Python, PyTorch y NumPy) sobre <strong>4 modelos abiertos</strong> y <strong>6 tareas</strong> (3 internas + 3 benchmarks públicos).
+        </p>
+      </section>
+
       <!-- SLIDE 4: ETAPAS 1-8 MEZCLA -->
       <section class="slide flex-col justify-center gap-6" data-slide="3">
         <div class="space-y-2">
