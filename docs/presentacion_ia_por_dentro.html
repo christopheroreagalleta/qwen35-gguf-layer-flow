@@ -589,45 +589,55 @@
       </section>
 
       <!-- SLIDE 13: DENDROGRAMA SVG REAL -->
-      <section class="slide flex-col justify-center gap-5" data-slide="12">
-        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Cluster jerárquico real</div>
-        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-          Quién se parece a quién
-        </h2>
+      <section class="slide flex-col justify-center gap-4" data-slide="12">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Cluster jerárquico real</div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Quién se parece a quién
+            </h2>
+          </div>
+          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)]">
+            Más bajo = más parecidos · Más alto = más distintos
+          </span>
+        </div>
         <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)]">
-          <svg viewBox="0 0 640 220" class="w-full h-auto" role="img" aria-label="Dendrograma jerárquico de los 4 modelos">
-            <!-- Dendrograma vertical desde abajo -->
-            <!-- Hojas en x = 95, 245, 395, 545 ; y = 178 -->
-            <!-- Merge A (Qwen + Gemma, d=13.0) -> y = 122 -->
-            <path d="M 95 168 V 122 H 245 V 168" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linejoin="round"/>
-            <text x="170" y="114" font-size="10.5" font-weight="800" fill="#38bdf8" text-anchor="middle">d = 13.0 (primos)</text>
+          <svg viewBox="0 0 640 232" class="w-full h-auto" role="img" aria-label="Dendrograma jerárquico de los 4 modelos según diferencia en sus curvas por capa">
+            <!-- Eje visual izquierdo: qué significa la altura -->
+            <line x1="22" y1="42" x2="22" y2="176" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="22" y="32" font-size="8.8" font-weight="700" fill="currentColor" fill-opacity="0.6" text-anchor="middle">Distintos</text>
+            <text x="22" y="190" font-size="8.8" font-weight="700" fill="currentColor" fill-opacity="0.6" text-anchor="middle">Parecidos</text>
 
-            <!-- Merge B (Llama + DeepSeek, d=17.7) -> y = 92 -->
-            <path d="M 395 168 V 92 H 545 V 168" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linejoin="round"/>
-            <text x="470" y="84" font-size="10.5" font-weight="800" fill="#f97316" text-anchor="middle">d = 17.7</text>
+            <!-- Merge A (Qwen + Gemma, 13.0) -> y = 132 -->
+            <path d="M 110 176 V 132 H 255 V 176" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linejoin="round"/>
+            <text x="182.5" y="123" font-size="10.5" font-weight="800" fill="#38bdf8" text-anchor="middle">13.0 · los más parecidos</text>
 
-            <!-- Root merge (d=24.1) -> y = 40 -->
-            <path d="M 170 122 V 40 H 470 V 92" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="3" stroke-linejoin="round"/>
-            <text x="320" y="30" font-size="11" font-weight="800" fill="currentColor" text-anchor="middle">Unión total · d = 24.1</text>
+            <!-- Merge B (Llama + DeepSeek, 17.7) -> y = 100 -->
+            <path d="M 400 176 V 100 H 545 V 176" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linejoin="round"/>
+            <text x="472.5" y="91" font-size="10.5" font-weight="800" fill="#f97316" text-anchor="middle">17.7 · parecido medio</text>
+
+            <!-- Root merge (24.1) -> y = 44 -->
+            <path d="M 182.5 132 V 44 H 472.5 V 100" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="3" stroke-linejoin="round"/>
+            <text x="327.5" y="34" font-size="11" font-weight="800" fill="currentColor" text-anchor="middle">24.1 · diferencia promedio entre las 2 familias</text>
 
             <!-- Cajas de modelos -->
             <g font-size="11.5" font-weight="800" text-anchor="middle">
-              <rect x="35" y="168" width="120" height="36" rx="10" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="2"/>
-              <text x="95" y="191" fill="#38bdf8">Qwen 3.5</text>
+              <rect x="52" y="176" width="116" height="36" rx="10" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="2"/>
+              <text x="110" y="199" fill="#38bdf8">Qwen 3.5</text>
 
-              <rect x="185" y="168" width="120" height="36" rx="10" fill="#a78bfa" fill-opacity="0.18" stroke="#a78bfa" stroke-width="2"/>
-              <text x="245" y="191" fill="#a78bfa">Gemma 4</text>
+              <rect x="197" y="176" width="116" height="36" rx="10" fill="#a78bfa" fill-opacity="0.18" stroke="#a78bfa" stroke-width="2"/>
+              <text x="255" y="199" fill="#a78bfa">Gemma 4</text>
 
-              <rect x="335" y="168" width="120" height="36" rx="10" fill="#34d399" fill-opacity="0.18" stroke="#34d399" stroke-width="2"/>
-              <text x="395" y="191" fill="#34d399">Llama 3.1</text>
+              <rect x="342" y="176" width="116" height="36" rx="10" fill="#34d399" fill-opacity="0.18" stroke="#34d399" stroke-width="2"/>
+              <text x="400" y="199" fill="#34d399">Llama 3.1</text>
 
-              <rect x="485" y="168" width="120" height="36" rx="10" fill="#f97316" fill-opacity="0.18" stroke="#f97316" stroke-width="2"/>
-              <text x="545" y="191" fill="#f97316">DeepSeek MoE</text>
+              <rect x="487" y="176" width="116" height="36" rx="10" fill="#f97316" fill-opacity="0.18" stroke="#f97316" stroke-width="2"/>
+              <text x="545" y="199" fill="#f97316">DeepSeek MoE</text>
             </g>
           </svg>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)] text-center">
-          Distancia <strong>Qwen ↔ DeepSeek = 34.1</strong> (opuestos). <strong>Llama ↔ Gemma = 13.1</strong>. En temas de vocabulario (<code>ag_news</code>), Qwen sí sube hasta el final (87.5%).
+        <p class="text-xs text-[var(--muted-foreground)] text-center max-w-2xl mx-auto">
+          El número mide la <strong>diferencia entre sus curvas de acierto</strong> (<strong>0</strong> = idénticos). Por eso los más parecidos son <strong>Qwen y Gemma (13.0)</strong>, y el puente de arriba (<strong>24.1</strong>) marca qué tan lejos queda una familia de la otra. Los más opuestos son <strong>Qwen y DeepSeek (34.1)</strong>.
         </p>
       </section>
 
