@@ -46,7 +46,7 @@ def r2_metric(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     ss_tot = float(np.sum((y_true - y_true.mean()) ** 2))
     return 1.0 - ss_res / max(ss_tot, 1e-12)
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "datos"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 

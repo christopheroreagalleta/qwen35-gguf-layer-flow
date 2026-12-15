@@ -20,7 +20,7 @@ from gguf_reader import GGUFModel, resolve_ollama_gguf
 
 def main() -> None:
     t0 = time.perf_counter()
-    base_dir = Path(__file__).resolve().parent
+    base_dir = Path(__file__).resolve().parent.parent
     data_dir = base_dir / "datos"
     b = np.load(data_dir / "gguf_qwen35_internal_states.npz", allow_pickle=True)
     states = b["states"]  # (33, 36, 4096)

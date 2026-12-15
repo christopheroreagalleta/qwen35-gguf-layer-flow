@@ -26,15 +26,15 @@ El vector residual **nunca encoge** (siempre `4,096` dimensiones). Lo que cambia
 
 | Archivo | Descripción |
 |---|---|
-| `presentacion_ia_por_dentro.html` | Presentación interactiva de 10 diapositivas (*«Destripé una IA y esto fue lo que encontré»*) pensada para público no técnico (`←`/`→`, `Espacio`, `F`). |
-| `explorador_interactivo_gguf.html` | Visualizador interactivo horizontal (`L1 → L32`) con datos embebidos. Ábrelo directo en cualquier navegador (`?layer=8` o `?layer=24` soportados). |
-| `gguf_reader.py` | Parser binario GGUF v3 con `mmap` y des-cuantizadores vectorizados en NumPy (`F32`, `F16`, `BF16`, `Q4_K`, `Q6_K`). |
-| `analisis_multivariante.py` | *Forward pass* de las 32 capas sobre `36` frases (`12` código Python, `12` diálogo español, `12` matemáticas) + auditoría estadística (`OLS`, `GroupKFold`, `VIF`, Friedman/Wilcoxon, Welch/Mann-Whitney, Kruskal-Wallis). |
-| `extract_explorer_data.py` | Extrae neuronas representativas por capa, proyecciones de deltas entre checkpoints y escaneo de `output.weight` para el explorador HTML. |
-| `visualizar_e_phi_gguf.py` | Proyección geométrica determinista `(e + φ)` y auditoría de circuitos en Capa 24. |
-| `generar_diagrama_simple.py` | Genera el diagrama resumen `datos/diagrama_simple_gguf.png`. |
-| `REPORTE_ANALISIS_MULTIVARIANTE.md` | Reporte completo con las fórmulas reales en Python y las 5 fases del análisis. |
-| `datos/` | CSVs, JSONs de resultados y capturas PNG (el caché `gguf_qwen35_internal_states.npz` se ignora en git por tamaño y se regenera al correr `analisis_multivariante.py`). |
+| `docs/presentacion_ia_por_dentro.html` | Presentación interactiva de 10 diapositivas (*«Destripé una IA y esto fue lo que encontré»*) pensada para público no técnico (`←`/`→`, `Espacio`, `F`). |
+| `docs/explorador_interactivo_gguf.html` | Visualizador interactivo horizontal (`L1 → L32`) con datos embebidos. Ábrelo directo en cualquier navegador (`?layer=8` o `?layer=24` soportados). |
+| `docs/REPORTE_ANALISIS_MULTIVARIANTE.md` | Reporte completo con las fórmulas reales en Python y las 5 fases del análisis. |
+| `src/gguf_reader.py` | Parser binario GGUF v3 con `mmap` y des-cuantizadores vectorizados en NumPy (`F32`, `F16`, `BF16`, `Q4_K`, `Q6_K`). |
+| `src/analisis_multivariante.py` | *Forward pass* de las 32 capas sobre `36` frases (`12` código Python, `12` diálogo español, `12` matemáticas) + auditoría estadística (`OLS`, `GroupKFold`, `VIF`, Friedman/Wilcoxon, Welch/Mann-Whitney, Kruskal-Wallis). |
+| `src/extract_explorer_data.py` | Extrae neuronas representativas por capa, proyecciones de deltas entre checkpoints y escaneo de `output.weight` para el explorador HTML. |
+| `src/visualizar_e_phi_gguf.py` | Proyección geométrica determinista `(e + φ)` y auditoría de circuitos en Capa 24. |
+| `src/generar_diagrama_simple.py` | Genera el diagrama resumen `datos/diagrama_simple_gguf.png`. |
+| `datos/` | CSVs, JSONs de resultados y capturas PNG (el caché `gguf_qwen35_internal_states.npz` se ignora en git por tamaño y se regenera al correr `src/analisis_multivariante.py`). |
 
 ### Transparencia metodológica (nota importante)
 - `extract_explorer_data.py` calcula las activaciones mostradas en el HTML usando `states[layer_number - 1]` (antes del sub-bloque de Atención de esa capa) porque `analisis_multivariante.py` solo cachea el residual de salida por bloque (`states`). Las curvas principales de `gguf_qwen35_layer_summary.csv` sí salen del *forward pass* exacto completo.
@@ -47,13 +47,13 @@ Requisitos: Python `3.11+`, las dependencias en `requirements.txt` y **`qwen3.5:
 
 ```bash
 pip install -r requirements.txt
-python analisis_multivariante.py
-python extract_explorer_data.py
-python visualizar_e_phi_gguf.py
-python generar_diagrama_simple.py
+python src/analisis_multivariante.py
+python src/extract_explorer_data.py
+python src/visualizar_e_phi_gguf.py
+python src/generar_diagrama_simple.py
 ```
 
-Para solo explorar los resultados sin volver a correr el modelo, abre `explorador_interactivo_gguf.html` en tu navegador.
+Para solo explorar los resultados sin volver a correr el modelo, abre `docs/explorador_interactivo_gguf.html` en tu navegador.
 
 ---
 

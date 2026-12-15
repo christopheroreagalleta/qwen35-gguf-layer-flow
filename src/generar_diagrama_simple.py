@@ -11,7 +11,7 @@ import numpy as np
 
 from visualizar_e_phi_gguf import euler_phi_projection
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "datos"
 
 

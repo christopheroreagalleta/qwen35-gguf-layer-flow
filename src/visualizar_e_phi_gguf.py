@@ -37,7 +37,7 @@ from analisis_multivariante import (
 )
 from gguf_reader import GGUFModel, resolve_ollama_gguf
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "datos"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
