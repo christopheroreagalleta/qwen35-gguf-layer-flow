@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destripé una IA y esto fue lo que encontré</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .slide { display: none; animation: fadeSlide 0.35s ease; }
+    .slide.active { display: flex; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+  <style>
+    :root {
+      --background: #FAF8F3;
+      --content: #F2EFE7;
+      --card: #FFFFFF;
+      --border: #DDD7C8;
+      --card-border: #E8E3D7;
+      --foreground: #1C1B17;
+      --muted-foreground: #666154;
+      --primary: #1F4FD6;
+      --primary-foreground: #FFFFFF;
+      --secondary: #EAE5D9;
+      --secondary-foreground: #1C1B17;
+      --chart-1: #D9483B;
+      --chart-2: #2E5CE6;
+      --chart-3: #218358;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #141413;
+        --content: #1D1D1A;
+        --card: #22221E;
+        --border: #383730;
+        --card-border: #2E2D27;
+        --foreground: #F3F0E8;
+        --muted-foreground: #A6A092;
+        --primary: #5B8AF8;
+        --primary-foreground: #0F1420;
+        --secondary: #2D2C26;
+        --secondary-foreground: #F3F0E8;
+        --chart-1: #F06A5D;
+        --chart-2: #638BFF;
+        --chart-3: #3CC084;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-6">
+  <div id="deck" class="max-w-5xl mx-auto flex flex-col gap-3 min-w-0">
+
+    <!-- BARRA SUPERIOR DE PROGRESO -->
+    <header class="flex flex-wrap items-center justify-between gap-2 px-1">
+      <div class="flex items-center gap-2 text-xs font-medium text-[var(--muted-foreground)]">
+        <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">Historia real · 3 min</span>
+        <span>Qué hay dentro de la caja</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="slideCounter" class="text-xs font-mono font-semibold text-[var(--muted-foreground)]">1 / 14</span>
+        <button id="fsBtn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">
+          Pantalla completa
+        </button>
+      </div>
+    </header>
+    <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+      <div id="progressBar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width:11.1%"></div>
+    </div>
+
+    <!-- ESCENARIO PRINCIPAL DE DIAPOSITIVAS -->
+    <main class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-10 min-h-[470px] sm:min-h-[520px] flex flex-col justify-center">
+
+      <!-- SLIDE 1: PORTADA -->
+      <section class="slide active flex-col justify-center gap-6" data-slide="0">
+        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">
+          Un experimento en una laptop común
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl">
+          Destripé una IA y esto fue lo que encontré
+        </h1>
+        <p class="text-sm sm:text-lg text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
+          Hace poco, el líder de una de las empresas de IA más grandes del mundo dijo algo sorprendente: <em>«No sabemos del todo cómo funcionan por dentro»</em>. Así que decidí abrir una en mi propia computadora para verlo con datos reales.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-2 text-xs text-[var(--muted-foreground)]">
+          <span class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)]">Sin fórmulas complicadas</span>
+          <span class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)]">Basado en 32 etapas reales</span>
+          <span class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)]">Usa las flechas ← → para avanzar</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: EL MISTERIO -->
+      <section class="slide flex-col justify-center gap-7" data-slide="1">
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">El punto de partida</div>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">Para casi todos, la IA parece una caja mágica</h2>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
+            Escribes una frase, esperas un parpadeo y aparece una respuesta coherente. Como no vemos el proceso intermedio, es fácil imaginar que hay «alguien» pensando ahí adentro.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-center pt-2">
+          <div class="sm:col-span-2 rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] text-center space-y-1">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">TÚ ESCRIBES</div>
+            <div class="text-sm sm:text-base font-semibold">«Hola, ¿cómo va el proyecto?»</div>
+          </div>
+          <div class="flex flex-col items-center justify-center py-2">
+            <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-extrabold border-2 border-[var(--primary)] bg-[var(--secondary)] text-[var(--primary)]">
+              ?
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1.5">32 etapas ocultas</div>
+          </div>
+          <div class="sm:col-span-2 rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] text-center space-y-1">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">LA IA RESPONDE</div>
+            <div class="text-sm sm:text-base font-semibold">«Todo muy bien, ¿qué necesitas?»</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: EL EXPERIMENTO -->
+      <section class="slide flex-col justify-center gap-6" data-slide="2">
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">Cómo lo abrí</div>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">No usé un supercomputador. Solo curiosidad y 36 frases.</h2>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
+            Tomé un modelo abierto (<strong>Qwen 3.5</strong>) en una tarjeta gráfica accesible (<strong>RTX 5050</strong>) y guardé una «fotografía» de lo que ocurría en cada una de sus <strong>32 etapas internas</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <span class="inline-block w-3 h-3 rounded-full" style="background:var(--chart-1)"></span>
+            <div class="text-base font-bold">12 frases de Código</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Líneas de programación como las que usa un ingeniero todos los días.</p>
+          </div>
+          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <span class="inline-block w-3 h-3 rounded-full" style="background:var(--chart-2)"></span>
+            <div class="text-base font-bold">12 frases de Plática</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Conversaciones normales en español: saludos, pausas y reuniones.</p>
+          </div>
+          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <span class="inline-block w-3 h-3 rounded-full" style="background:var(--chart-3)"></span>
+            <div class="text-base font-bold">12 frases de Matemáticas</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Explicaciones de probabilidad y estadística escritas en español.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3B: EL MÉTODO EN 4 PASOS -->
+      <section class="slide flex-col justify-center gap-5" data-slide="method">
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">El método · Sin caja negra</div>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">Cómo medí cada capa en 4 pasos</h2>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
+            No reentrené la IA ni cambié su cerebro. Solo puse un «estetoscopio» en cada estación para escuchar cuándo ya tenía la respuesta.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold" style="background:rgba(56,189,248,0.16);color:#38bdf8">1</span>
+              <span class="text-[10px] font-mono text-[var(--muted-foreground)]">GGUF</span>
+            </div>
+            <div class="text-sm font-bold">Abrir el archivo</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Leí directamente los pesos del modelo local (sin APIs ni nube) y pasé cada frase capa por capa.
+            </p>
+          </div>
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold" style="background:rgba(167,139,250,0.16);color:#a78bfa">2</span>
+              <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Control</span>
+            </div>
+            <div class="text-sm font-bold">Prueba de sanidad</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Antes de medir nada, validé que cada lector respondiera bien: <em>«The capital of France is»</em> → <strong>Paris</strong>.
+            </p>
+          </div>
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold" style="background:rgba(52,211,153,0.16);color:#34d399">3</span>
+              <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Activaciones</span>
+            </div>
+            <div class="text-sm font-bold">Foto por etapa</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Guardé los números internos que salen de cada capa (<em>hidden states</em>) mientras el modelo lee la frase.
+            </p>
+          </div>
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold" style="background:rgba(249,115,22,0.16);color:#f97316">4</span>
+              <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Probe</span>
+            </div>
+            <div class="text-sm font-bold">Juez ligero</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Entrené un clasificador simple por capa (con datos separados de prueba). Donde más acierta = la idea ya está lista.
+            </p>
+          </div>
+        </div>
+
+        <p class="text-xs text-[var(--muted-foreground)] text-center">
+          Todo corrió en local (<strong>RTX 5050</strong> · Python, PyTorch y NumPy) sobre <strong>4 modelos abiertos</strong> y <strong>6 tareas</strong> (3 internas + 3 benchmarks públicos).
+        </p>
+      </section>
+
+      <!-- SLIDE 4: ETAPAS 1-8 MEZCLA -->
+      <section class="slide flex-col justify-center gap-6" data-slide="3">
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--chart-1)">Acto 1 · Etapas 1 a 8</div>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">Primera sorpresa: al principio NO ordena. ¡Revuelve!</h2>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
+            Uno pensaría que apenas lee la frase la guarda en una carpeta limpia. Pasa al revés: desarma las palabras y reparte la señal por todas partes. En la etapa 8, <strong>código, plática y matemáticas caen encimados</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div class="md:col-span-7 bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] font-bold text-[var(--muted-foreground)]">Concentración de energía en pocas neuronas (Qwen 3.5)</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(56,189,248,0.14);color:var(--chart-1)">↓ Más bajo = más mezclado</span>
+            </div>
+            <svg viewBox="0 0 520 192" class="w-full h-auto block" role="img" aria-label="Curva de concentración de energía con foco en etapas 1 a 8">
+              <rect x="64" y="20" width="112" height="130" fill="var(--chart-1)" fill-opacity="0.14" rx="6" />
+              <!-- Eje Y guía -->
+              <line x1="64" y1="20" x2="64" y2="150" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
+              <text x="58" y="29" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Enfocado</text>
+              <text x="58" y="39" text-anchor="end" font-size="9" fill="var(--muted-foreground)">↑</text>
+              <text x="58" y="139" text-anchor="end" font-size="9" fill="var(--muted-foreground)">↓</text>
+              <text x="58" y="149" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Mezclado</text>
+              <!-- Eje X -->
+              <line x1="64" y1="150" x2="496" y2="150" stroke="var(--border)" stroke-width="1" />
+              <path d="M64,66 L108,90 L142,110 L176,115 L222,112 L274,104 L326,78 L376,38 L432,38 L492,34" fill="none" stroke="var(--chart-1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="176" cy="115" r="7" fill="var(--chart-1)" stroke="var(--card)" stroke-width="2.5" />
+              <text x="120" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--chart-1)">Etapas 1–8</text>
+              <text x="176" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--foreground)">35% (todo revuelto)</text>
+              <text x="64" y="169" text-anchor="start" font-size="11" fill="var(--muted-foreground)">Etapa 1</text>
+              <text x="280" y="184" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">Recorrido dentro del modelo (entrada → respuesta)</text>
+              <text x="496" y="169" text-anchor="end" font-size="11" fill="var(--muted-foreground)">Etapa 32 →</text>
+            </svg>
+          </div>
+          <div class="md:col-span-5 rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="text-4xl font-extrabold font-mono" style="color:var(--chart-1)">35%</div>
+            <div class="text-sm font-bold">Mínima concentración</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Esta gráfica mide <strong>qué tanto se reparte la señal</strong> entre neuronas. En la etapa 8 baja al 35%: como vaciar todas las piezas del rompecabezas sobre la mesa antes de armarlo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: ETAPAS 16-24 FILTRO -->
+      <section class="slide flex-col justify-center gap-6" data-slide="4">
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Acto 2 · Etapas 16 a 24</div>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">El momento «¡ajá!»: se queda solo con lo importante</h2>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
+            Justo pasando la mitad, la IA hace un filtro impresionante: <strong>apenas el 1% de sus neuronas</strong> toma el control y concentra casi el <strong>85% del trabajo</strong>. Si hablas del espacio, apaga al gato… a menos que menciones a Schrödinger.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div class="md:col-span-7 bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] font-bold text-[var(--muted-foreground)]">Concentración de energía en pocas neuronas (Qwen 3.5)</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(56,189,248,0.14);color:var(--primary)">↑ Más alto = más enfocado</span>
+            </div>
+            <svg viewBox="0 0 520 192" class="w-full h-auto block" role="img" aria-label="Curva de concentración subiendo al 85% entre etapas 16 y 24">
+              <rect x="274" y="20" width="114" height="130" fill="var(--primary)" fill-opacity="0.14" rx="6" />
+              <!-- Eje Y guía -->
+              <line x1="64" y1="20" x2="64" y2="150" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
+              <text x="58" y="29" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Enfocado</text>
+              <text x="58" y="39" text-anchor="end" font-size="9" fill="var(--muted-foreground)">↑</text>
+              <text x="58" y="139" text-anchor="end" font-size="9" fill="var(--muted-foreground)">↓</text>
+              <text x="58" y="149" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Mezclado</text>
+              <!-- Eje X -->
+              <line x1="64" y1="150" x2="496" y2="150" stroke="var(--border)" stroke-width="1" />
+              <path d="M64,66 L108,90 L142,110 L176,115 L222,112 L274,104 L326,78 L376,38 L432,38 L492,34" fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="376" cy="38" r="7" fill="var(--primary)" stroke="var(--card)" stroke-width="2.5" />
+              <text x="331" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">Etapas 16–24</text>
+              <text x="376" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--foreground)">85% (pico enfocado)</text>
+              <text x="64" y="169" text-anchor="start" font-size="11" fill="var(--muted-foreground)">Etapa 1</text>
+              <text x="280" y="184" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">Recorrido dentro del modelo (entrada → respuesta)</text>
+              <text x="496" y="169" text-anchor="end" font-size="11" fill="var(--muted-foreground)">Etapa 32 →</text>
+            </svg>
+          </div>
+          <div class="md:col-span-5 rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="text-4xl font-extrabold font-mono" style="color:var(--primary)">1% → 85%</div>
+            <div class="text-sm font-bold">Filtro ultraselectivo</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              De las <strong>12,288</strong> neuronas de la etapa 24, solo <strong>123</strong> cargan casi todo el significado (85% de la energía) y separan los tres temas con claridad.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: NEURONA EXCLUSIVA VS COMPARTIDA -->
+      <section class="slide flex-col justify-center gap-6" data-slide="5">
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">Evidencia real en la Etapa 24</div>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">Algunas neuronas son especialistas. Otras trabajan doble.</h2>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
+            Medimos cuánto se enciende cada neurona frente a las 36 frases. Dos ejemplos reales lo dicen todo:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-base">Neurona #3007</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)]">Exclusiva de Código</span>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div>
+                <div class="flex justify-between font-medium mb-1"><span>Código</span><span class="font-mono">5.7</span></div>
+                <div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:100%; background:var(--chart-1)"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-medium mb-1"><span>Plática en español</span><span class="font-mono">0.1</span></div>
+                <div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:3%; background:var(--chart-2)"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-medium mb-1"><span>Matemáticas</span><span class="font-mono">0.0</span></div>
+                <div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:2%; background:var(--chart-3)"></div></div>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Solo despierta cuando ve programación.</p>
+          </div>
+
+          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-base">Neurona #8530</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)]">Compartida (Español + Mate)</span>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div>
+                <div class="flex justify-between font-medium mb-1"><span>Código</span><span class="font-mono">7.3</span></div>
+                <div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:20%; background:var(--chart-1)"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-medium mb-1"><span>Plática en español</span><span class="font-mono">31.2</span></div>
+                <div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:84%; background:var(--chart-2)"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-medium mb-1"><span>Matemáticas</span><span class="font-mono">37.3</span></div>
+                <div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:100%; background:var(--chart-3)"></div></div>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Sirve tanto a la plática cotidiana como a las matemáticas, porque ambas usan lenguaje humano.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: ETAPAS 28-32 GIRO FINAL -->
+      <section class="slide flex-col justify-center gap-6" data-slide="6">
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--chart-3)">Acto 3 · Etapas 28 a 32</div>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">El giro final: unir la idea con la forma de hablar</h2>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
+            En las últimas etapas, el modelo da un <strong>giro brusco</strong> para que el tema ya elegido encaje con la gramática de tu idioma y escoja la siguiente palabra entre <strong>248,320 opciones</strong>.
+          </p>
+        </div>
+
+        <div class="rounded-2xl p-6 bg-[var(--content)] border border-[var(--card-border)] space-y-4">
+          <div class="text-sm sm:text-xl font-medium">
+            «Hola amigo, ¿cómo estás? Yo estoy muy <span id="blankWord" class="px-3 py-1 rounded-lg font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">bien</span>.»
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-[var(--muted-foreground)] mr-1">Prueba las palabras que la última etapa sopesa:</span>
+            <button type="button" class="word-btn px-3 py-1 rounded-lg border border-[var(--primary)] bg-[var(--background)] font-semibold" data-word="bien">bien</button>
+            <button type="button" class="word-btn px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]" data-word="contento">contento</button>
+            <button type="button" class="word-btn px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]" data-word="cansado">cansado</button>
+            <button type="button" class="word-btn px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]" data-word="emocionado">emocionado</button>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Así genera cada texto: <strong>una palabra a la vez</strong>, cuidando que la idea y la gramática coincidan.
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: RESUMEN 8 + 8 + 8 + 8 = 32 -->
+      <section class="slide flex-col justify-center gap-6" data-slide="7">
+        <div class="space-y-2 text-center">
+          <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">El resumen en 10 segundos</div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">8 + 8 + 8 + 8 = 32 capas en Qwen</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <div class="rounded-2xl p-5 bg-[var(--content)] border-2 border-[var(--chart-1)] space-y-2">
+            <div class="text-2xl font-extrabold font-mono" style="color:var(--chart-1)">8 capas</div>
+            <div class="text-sm font-bold">Mezclar contexto</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Etapas 1–8: desarma las palabras y las revuelve para captar el contexto completo.</p>
+          </div>
+          <div class="rounded-2xl p-5 bg-[var(--content)] border-2 border-[var(--chart-2)] space-y-2">
+            <div class="text-2xl font-extrabold font-mono" style="color:var(--chart-2)">8 capas</div>
+            <div class="text-sm font-bold">Separar en temas</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Etapas 9–16: sale del enredo y empieza a distinguir de qué mundo viene la frase.</p>
+          </div>
+          <div class="rounded-2xl p-5 bg-[var(--content)] border-2 border-[var(--primary)] space-y-2">
+            <div class="text-2xl font-extrabold font-mono" style="color:var(--primary)">8 capas</div>
+            <div class="text-sm font-bold">Elegir lo importante</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Etapas 17–24: filtra solo lo relevante (1% de neuronas carga ~85% del trabajo).</p>
+          </div>
+          <div class="rounded-2xl p-5 bg-[var(--content)] border-2 border-[var(--chart-3)] space-y-2">
+            <div class="text-2xl font-extrabold font-mono" style="color:var(--chart-3)">8 capas</div>
+            <div class="text-sm font-bold">Tema + gramática</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Etapas 25–32: combina la idea con tu idioma para elegir la siguiente palabra.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: QUÉ SIGNIFICA PARA LA VIDA REAL -->
+      <section class="slide flex-col justify-center gap-6" data-slide="8">
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">Por qué te importa esto</div>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">Tres verdades simples cuando entiendes el mecanismo</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="text-base font-bold">1. No «sabe» hechos</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Cruza patrones probables. Por eso puede sonar completamente segura y aun así equivocarse en un dato real.
+            </p>
+          </div>
+          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="text-base font-bold">2. Tiene un techo real</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Más memoria ayuda a seguir conversaciones largas, pero la calidad depende del conocimiento humano con el que se entrenó.
+            </p>
+          </div>
+          <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="text-base font-bold">3. El criterio sigue siendo humano</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Una IA es una herramienta poderosísima para ordenar y redactar, pero no sustituye a quien decide si la respuesta tiene sentido.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9B: ANÁLISIS DE LA CAPA 0 (EMBEDDING) -->
+      <section class="slide flex-col justify-center gap-4" data-slide="layer0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest" style="color:#f43f5e">Parte 2 · La llaga que nadie mira</div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              En la Capa 0 (embedding), todos empatan en azar
+            </h2>
+          </div>
+          <span class="text-[11px] font-bold px-3 py-1 rounded-full" style="background:rgba(244,63,94,0.14);color:#f43f5e;border:1px solid rgba(244,63,94,0.35)">
+            Sólido = Capa 0 · Punteado = mejor etapa
+          </span>
+        </div>
+
+        <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)]">
+          <svg viewBox="0 0 640 168" class="w-full h-auto" role="img" aria-label="Comparación de Capa 0 de embedding contra la mejor etapa en los 4 modelos">
+            <!-- Ejes de referencia -->
+            <line x1="150" y1="14" x2="150" y2="140" stroke="currentColor" stroke-opacity="0.18"/>
+            <line x1="360" y1="10" x2="360" y2="140" stroke="#f43f5e" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="570" y1="14" x2="570" y2="140" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4"/>
+            <text x="150" y="156" font-size="9.5" fill="currentColor" fill-opacity="0.55" text-anchor="middle">0%</text>
+            <text x="360" y="156" font-size="9.5" font-weight="800" fill="#f43f5e" text-anchor="middle">50% (azar)</text>
+            <text x="570" y="156" font-size="9.5" fill="currentColor" fill-opacity="0.55" text-anchor="middle">100%</text>
+
+            <!-- Qwen: 48.9% -> 89.4% -->
+            <text x="140" y="34" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="end">Qwen 3.5</text>
+            <rect x="150" y="20" width="375" height="20" rx="5" fill="#38bdf8" fill-opacity="0.15" stroke="#38bdf8" stroke-dasharray="4 3"/>
+            <rect x="150" y="20" width="205" height="20" rx="5" fill="#38bdf8"/>
+            <text x="348" y="34" font-size="9.8" font-weight="800" fill="#0b0f19" text-anchor="end">48.9%</text>
+            <text x="532" y="34" font-size="10.2" font-weight="800" fill="#38bdf8">→ 89.4%</text>
+
+            <!-- Gemma: 47.8% -> 86.6% -->
+            <text x="140" y="66" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="end">Gemma 4</text>
+            <rect x="150" y="52" width="364" height="20" rx="5" fill="#a78bfa" fill-opacity="0.15" stroke="#a78bfa" stroke-dasharray="4 3"/>
+            <rect x="150" y="52" width="201" height="20" rx="5" fill="#a78bfa"/>
+            <text x="344" y="66" font-size="9.8" font-weight="800" fill="#0b0f19" text-anchor="end">47.8%</text>
+            <text x="521" y="66" font-size="10.2" font-weight="800" fill="#a78bfa">→ 86.6%</text>
+
+            <!-- Llama: 48.8% -> 77.2% -->
+            <text x="140" y="98" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="end">Llama 3.1</text>
+            <rect x="150" y="84" width="324" height="20" rx="5" fill="#34d399" fill-opacity="0.15" stroke="#34d399" stroke-dasharray="4 3"/>
+            <rect x="150" y="84" width="205" height="20" rx="5" fill="#34d399"/>
+            <text x="348" y="98" font-size="9.8" font-weight="800" fill="#0b0f19" text-anchor="end">48.8%</text>
+            <text x="481" y="98" font-size="10.2" font-weight="800" fill="#34d399">→ 77.2%</text>
+
+            <!-- DeepSeek: 48.9% -> 70.0% -->
+            <text x="140" y="130" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="end">DeepSeek MoE</text>
+            <rect x="150" y="116" width="294" height="20" rx="5" fill="#f97316" fill-opacity="0.15" stroke="#f97316" stroke-dasharray="4 3"/>
+            <rect x="150" y="116" width="205" height="20" rx="5" fill="#f97316"/>
+            <text x="348" y="130" font-size="9.8" font-weight="800" fill="#0b0f19" text-anchor="end">48.9%</text>
+            <text x="451" y="130" font-size="10.2" font-weight="800" fill="#f97316">→ 70.0%</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-2xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="text-xs font-bold">📖 Por qué empatan (~48–49%)</div>
+            <p class="text-[11.5px] text-[var(--muted-foreground)] leading-relaxed">
+              La Capa 0 es solo un diccionario: convierte cada palabra suelta a números, <strong>sin cruzar contexto</strong>. Todavía no sabe quién hace qué.
+            </p>
+          </div>
+          <div class="rounded-2xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="text-xs font-bold">⚠️ Por qué es una llaga en la industria</div>
+            <p class="text-[11.5px] text-[var(--muted-foreground)] leading-relaxed">
+              Confiar solo en embeddings crudos deja ciego a un filtro de seguridad o enrutador. La capacidad de decidir <strong>nace después</strong>, al mezclar contexto.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: REPLICACIÓN EN 4 ARQUITECTURAS (GRÁFICA DE BARRAS SVG) -->
+      <section class="slide flex-col justify-center gap-4" data-slide="9">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Parte 2 · 24 pruebas reales</div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              ¿Solo pasa en Qwen? <span style="color:var(--primary)">No.</span>
+            </h2>
+          </div>
+          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)]">
+            Más larga = más acierto
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
+          En <strong>20 de 24 pruebas (83%)</strong>, cortar antes del final empató o superó a la última capa. Mejor acierto detectando trampas (<code>deepset/prompt-injections</code>):
+        </p>
+        <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)]">
+          <svg viewBox="0 0 640 232" class="w-full h-auto" role="img" aria-label="Comparación de exactitud y capa óptima en 4 modelos">
+            <!-- Línea de referencia 100% -->
+            <line x1="150" y1="15" x2="150" y2="195" stroke="currentColor" stroke-opacity="0.18"/>
+            <line x1="360" y1="15" x2="360" y2="195" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4"/>
+            <line x1="570" y1="15" x2="570" y2="195" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4"/>
+            <text x="150" y="210" font-size="10" fill="currentColor" fill-opacity="0.55" text-anchor="middle">0%</text>
+            <text x="360" y="210" font-size="10" fill="currentColor" fill-opacity="0.55" text-anchor="middle">50%</text>
+            <text x="570" y="210" font-size="10" fill="currentColor" fill-opacity="0.55" text-anchor="middle">100%</text>
+            <text x="360" y="226" font-size="9.5" font-weight="700" fill="currentColor" fill-opacity="0.6" text-anchor="middle">← % de acierto (más a la derecha = mejor)</text>
+
+            <!-- Qwen -->
+            <text x="140" y="42" font-size="12" font-weight="700" fill="currentColor" text-anchor="end">Qwen 3.5 9B</text>
+            <rect x="150" y="26" width="413" height="22" rx="6" fill="#38bdf8"/>
+            <text x="572" y="42" font-size="12" font-weight="800" fill="#38bdf8">98.3%</text>
+            <text x="160" y="41" font-size="10" font-weight="700" fill="#0b0f19">Pico en capa 20 de 32 (62.5%)</text>
+
+            <!-- Gemma -->
+            <text x="140" y="88" font-size="12" font-weight="700" fill="currentColor" text-anchor="end">Gemma 4 E4B</text>
+            <rect x="150" y="72" width="402" height="22" rx="6" fill="#a78bfa"/>
+            <text x="561" y="88" font-size="12" font-weight="800" fill="#a78bfa">95.7%</text>
+            <text x="160" y="87" font-size="10" font-weight="700" fill="#0b0f19">Pico en capa 24 de 42 · la última baja a 80.2%</text>
+
+            <!-- Llama -->
+            <text x="140" y="134" font-size="12" font-weight="700" fill="currentColor" text-anchor="end">Llama 3.1 8B</text>
+            <rect x="150" y="118" width="398" height="22" rx="6" fill="#34d399"/>
+            <text x="557" y="134" font-size="12" font-weight="800" fill="#34d399">94.8%</text>
+            <text x="160" y="133" font-size="10" font-weight="700" fill="#0b0f19">Pico en capa 4 de 32 (12.5%)</text>
+
+            <!-- DeepSeek -->
+            <text x="140" y="180" font-size="12" font-weight="700" fill="currentColor" text-anchor="end">DeepSeek MoE</text>
+            <rect x="150" y="164" width="366" height="22" rx="6" fill="#f97316"/>
+            <text x="525" y="180" font-size="12" font-weight="800" fill="#f97316">87.1%</text>
+            <text x="160" y="179" font-size="10" font-weight="700" fill="#0b0f19">Pico en capa 12 de 27 (44.4%) · 64 expertos</text>
+          </svg>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] text-center">
+          Cada barra muestra <strong>qué tan bien acierta</strong> en su mejor capa intermedia — ninguno necesitó llegar hasta el final para lograr ese pico.
+        </p>
+      </section>
+
+      <!-- SLIDE 11: CURVA REAL SVG (EL ARCO VS LA RAMPA) -->
+      <section class="slide flex-col justify-center gap-4" data-slide="10">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">El hallazgo visual</div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Dos formas de pensar: el arco vs. la rampa
+            </h2>
+          </div>
+          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)]">
+            Más alto = más acierto · ● = mejor etapa
+          </span>
+        </div>
+        <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)]">
+          <svg viewBox="0 0 640 262" class="w-full h-auto" role="img" aria-label="Curvas promedio de acierto en 4 etapas para los 4 modelos">
+            <text x="16" y="20" font-size="9.5" font-weight="700" fill="currentColor" fill-opacity="0.65">↑ Acierto promedio (%)</text>
+            <!-- Grid horizontal: y=205 (40%) -> y=25 (95%) ; scale = (205-25)/55 = 3.2727 px/% -->
+            <g stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4">
+              <line x1="70" y1="205" x2="590" y2="205"/>
+              <line x1="70" y1="172" x2="590" y2="172"/>
+              <line x1="70" y1="140" x2="590" y2="140"/>
+              <line x1="70" y1="107" x2="590" y2="107"/>
+              <line x1="70" y1="74" x2="590" y2="74"/>
+              <line x1="70" y1="41" x2="590" y2="41"/>
+            </g>
+            <g font-size="10" fill="currentColor" fill-opacity="0.55" text-anchor="end">
+              <text x="60" y="209">40%</text>
+              <text x="60" y="176">50%</text>
+              <text x="60" y="144">60%</text>
+              <text x="60" y="111">70%</text>
+              <text x="60" y="78">80%</text>
+              <text x="60" y="45">90%</text>
+            </g>
+            <!-- Etiquetas X: 95, 250, 410, 565 -->
+            <g font-size="10.8" font-weight="700" fill="currentColor" text-anchor="middle">
+              <text x="95" y="227">Capa 0</text>
+              <text x="250" y="227">Inicio (1–30%)</text>
+              <text x="410" y="227">Medias (31–65%)</text>
+              <text x="565" y="227">Finales (66–100%)</text>
+            </g>
+            <text x="330" y="247" font-size="9.5" font-weight="700" fill="currentColor" fill-opacity="0.55" text-anchor="middle">Recorrido por dentro del modelo (de la entrada → a la respuesta) →</text>
+
+            <!-- Qwen: 48.9(176), 81.1(70), 89.4(43), 86.9(52) -->
+            <polyline fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="95,176 250,70 410,43 565,52"/>
+            <g fill="#38bdf8"><circle cx="95" cy="176" r="4.5"/><circle cx="250" cy="70" r="4.5"/><circle cx="410" cy="43" r="7.5" stroke="#0b0f19" stroke-width="1.5"/><circle cx="565" cy="52" r="4.5"/></g>
+            <text x="410" y="29" font-size="10.5" font-weight="800" fill="#38bdf8" text-anchor="middle">Qwen 89.4% ▲</text>
+
+            <!-- Gemma: 47.8(180), 78.6(79), 86.6(53), 74.5(92) -->
+            <polyline fill="none" stroke="#a78bfa" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="95,180 250,79 410,53 565,92"/>
+            <g fill="#a78bfa"><circle cx="95" cy="180" r="4.5"/><circle cx="250" cy="79" r="4.5"/><circle cx="410" cy="53" r="7.5" stroke="#0b0f19" stroke-width="1.5"/><circle cx="565" cy="92" r="4.5"/></g>
+            <text x="565" y="82" font-size="10" font-weight="800" fill="#a78bfa" text-anchor="middle">Gemma baja a 74.5%</text>
+
+            <!-- Llama: 48.8(176), 77.2(83), 74.5(92), 69.8(107) -->
+            <polyline fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="95,176 250,83 410,92 565,107"/>
+            <g fill="#34d399"><circle cx="95" cy="176" r="4.5"/><circle cx="250" cy="83" r="7.5" stroke="#0b0f19" stroke-width="1.5"/><circle cx="410" cy="92" r="4.5"/><circle cx="565" cy="107" r="4.5"/></g>
+            <text x="250" y="102" font-size="10" font-weight="800" fill="#34d399" text-anchor="middle">Llama 77.2% ▲</text>
+
+            <!-- DeepSeek MoE: 48.9(176), 60.8(137), 67.8(114), 70.0(107) -->
+            <polyline fill="none" stroke="#f97316" stroke-width="3.8" stroke-dasharray="7 4" stroke-linecap="round" stroke-linejoin="round" points="95,176 250,137 410,114 565,107"/>
+            <g fill="#f97316"><circle cx="95" cy="176" r="4.5"/><circle cx="250" cy="137" r="4.5"/><circle cx="410" cy="114" r="4.5"/><circle cx="565" cy="107" r="7.5" stroke="#0b0f19" stroke-width="1.5"/></g>
+            <text x="410" y="133" font-size="10.2" font-weight="800" fill="#f97316" text-anchor="middle">DeepSeek MoE (siempre sube)</text>
+
+            <!-- Empate en Capa 0 -->
+            <text x="95" y="198" font-size="9.5" font-weight="700" fill="currentColor" text-anchor="middle">~48–49% (azar)</text>
+          </svg>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] text-center max-w-2xl mx-auto">
+          Promedio de acierto en las <strong>6 tareas</strong>. Los 3 primeros hacen <strong>arco</strong> (suben rápido y luego <strong>bajan</strong> porque el final solo piensa en elegir palabras). <strong>DeepSeek MoE</strong> sube en <strong>rampa</strong> hasta el final.
+        </p>
+      </section>
+
+      <!-- SLIDE 12: VISUAL TODÓLOGO (LLAMA) VS COMITÉ (DEEPSEEK) -->
+      <section class="slide flex-col justify-center gap-5" data-slide="11">
+        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Por etapas · Qué pasa adentro</div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          El todólogo vs. el comité de expertos
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Llama SVG: explosión de norma -->
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="text-sm font-bold" style="color:#34d399">Llama 3.1 · Volumen de la señal</div>
+              <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" style="background:rgba(244,63,94,0.16);color:#f43f5e;border:1px solid rgba(244,63,94,0.4)">Más alto = más ruido</span>
+            </div>
+            <svg viewBox="0 0 300 145" class="w-full h-auto" role="img" aria-label="Crecimiento del volumen de señal (norma L2) en Llama 3.1">
+              <text x="150" y="11" font-size="9.2" fill="currentColor" fill-opacity="0.6" text-anchor="middle">Estas barras NO son acierto: son la fuerza del vector</text>
+              <line x1="14" y1="112" x2="286" y2="112" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+              <rect x="22" y="106" width="44" height="6" rx="2" fill="#34d399"/>
+              <rect x="92" y="99" width="44" height="13" rx="3" fill="#2dd4bf" fill-opacity="0.85"/>
+              <rect x="162" y="87" width="44" height="25" rx="3" fill="#fbbf24" fill-opacity="0.9"/>
+              <rect x="232" y="28" width="44" height="84" rx="4" fill="#f43f5e"/>
+              <text x="44" y="100" font-size="10" font-weight="700" fill="#34d399" text-anchor="middle">2.3</text>
+              <text x="114" y="93" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">11.3</text>
+              <text x="184" y="81" font-size="10" font-weight="700" fill="#fbbf24" text-anchor="middle">26.7</text>
+              <text x="254" y="23" font-size="9.8" font-weight="800" fill="#f43f5e" text-anchor="middle">134.8 (60×)</text>
+              <text x="44" y="129" font-size="9.8" fill="#34d399" font-weight="700" text-anchor="middle">L4 (77%) ✓</text>
+              <text x="114" y="129" font-size="9.8" fill="currentColor" fill-opacity="0.65" text-anchor="middle">L16</text>
+              <text x="184" y="129" font-size="9.8" fill="currentColor" fill-opacity="0.65" text-anchor="middle">L24</text>
+              <text x="254" y="129" font-size="9.8" fill="#f43f5e" font-weight="700" text-anchor="middle">L32 (66%) ↓</text>
+            </svg>
+            <p class="text-xs text-[var(--muted-foreground)]">Con señal <strong>baja</strong> (L4–L12) las ideas están limpias y acierta <strong>77%</strong>. Al final el vector grita <strong>~60× más fuerte</strong> para elegir la palabra y tapa las categorías (<strong>66%</strong>).</p>
+          </div>
+
+          <!-- DeepSeek SVG: grilla real 8×8 = 64 expertos, 6 activos -->
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="text-sm font-bold" style="color:#f97316">DeepSeek MoE · 64 especialistas</div>
+              <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" style="background:rgba(249,115,22,0.16);color:#f97316;border:1px solid rgba(249,115,22,0.4)">Más pasos = mejor</span>
+            </div>
+            <svg viewBox="0 0 300 145" class="w-full h-auto" role="img" aria-label="Grilla real de 8 por 8 igual a 64 expertos en DeepSeek V2, con 6 naranjas activos y 2 fijos">
+              <!-- 8×8 grid of 64 experts (6 highlighted in orange) -->
+              <g>
+                <!-- Row 0 -->
+                <rect x="41" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="69" y="6" width="22" height="7" rx="2" fill="#f97316"/>
+                <rect x="97" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="125" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="181" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="209" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="237" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <!-- Row 1 -->
+                <rect x="41" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="69" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="97" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="125" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="181" y="17" width="22" height="7" rx="2" fill="#f97316"/>
+                <rect x="209" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="237" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <!-- Row 2 -->
+                <rect x="41" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="69" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="97" y="28" width="22" height="7" rx="2" fill="#f97316"/>
+                <rect x="125" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="181" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="209" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="237" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <!-- Row 3 -->
+                <rect x="41" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="69" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="97" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="125" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="181" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="209" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="237" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <!-- Row 4 -->
+                <rect x="41" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="69" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="97" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="125" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="181" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="209" y="50" width="22" height="7" rx="2" fill="#f97316"/>
+                <rect x="237" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <!-- Row 5 -->
+                <rect x="41" y="61" width="22" height="7" rx="2" fill="#f97316"/>
+                <rect x="69" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="97" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="125" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="181" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="209" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="237" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <!-- Row 6 -->
+                <rect x="41" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="69" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="97" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="125" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="72" width="22" height="7" rx="2" fill="#f97316"/>
+                <rect x="181" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="209" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="237" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <!-- Row 7 -->
+                <rect x="41" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="69" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="97" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="125" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="181" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="209" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="237" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+              </g>
+              <rect x="41" y="97" width="218" height="18" rx="4" fill="#f97316" fill-opacity="0.2" stroke="#f97316"/>
+              <text x="150" y="109.5" font-size="9.5" font-weight="700" fill="#f97316" text-anchor="middle">6 naranjas activos de 64 + 2 fijos</text>
+              <text x="150" y="131" font-size="9.8" font-weight="700" fill="currentColor" fill-opacity="0.85" text-anchor="middle">Acierto: 48.9% → 60.8% → 67.8% → 72.2% ✓</text>
+            </svg>
+            <p class="text-xs text-[var(--muted-foreground)]">Cada cajita es un especialista chico (<strong>8×8 = 64</strong>). En cada capa solo despiertan <strong>6 naranjas + 2 fijos</strong>, así que la idea mejora paso a paso hasta el final.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: DENDROGRAMA SVG REAL -->
+      <section class="slide flex-col justify-center gap-4" data-slide="12">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Cluster jerárquico real</div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Quién se parece a quién
+            </h2>
+          </div>
+          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)]">
+            Más bajo = más parecidos · Más alto = más distintos
+          </span>
+        </div>
+        <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)]">
+          <svg viewBox="0 0 640 232" class="w-full h-auto" role="img" aria-label="Dendrograma jerárquico de los 4 modelos según diferencia en sus curvas por capa">
+            <!-- Eje visual izquierdo: qué significa la altura -->
+            <line x1="22" y1="42" x2="22" y2="176" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="22" y="32" font-size="8.8" font-weight="700" fill="currentColor" fill-opacity="0.6" text-anchor="middle">Distintos</text>
+            <text x="22" y="190" font-size="8.8" font-weight="700" fill="currentColor" fill-opacity="0.6" text-anchor="middle">Parecidos</text>
+
+            <!-- Merge A (Qwen + Gemma, 13.0) -> y = 132 -->
+            <path d="M 110 176 V 132 H 255 V 176" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linejoin="round"/>
+            <text x="182.5" y="123" font-size="10.5" font-weight="800" fill="#38bdf8" text-anchor="middle">13.0 · los más parecidos</text>
+
+            <!-- Merge B (Llama + DeepSeek, 17.7) -> y = 100 -->
+            <path d="M 400 176 V 100 H 545 V 176" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linejoin="round"/>
+            <text x="472.5" y="91" font-size="10.5" font-weight="800" fill="#f97316" text-anchor="middle">17.7 · parecido medio</text>
+
+            <!-- Root merge (24.1) -> y = 44 -->
+            <path d="M 182.5 132 V 44 H 472.5 V 100" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="3" stroke-linejoin="round"/>
+            <text x="327.5" y="34" font-size="11" font-weight="800" fill="currentColor" text-anchor="middle">24.1 · diferencia promedio entre las 2 familias</text>
+
+            <!-- Cajas de modelos -->
+            <g font-size="11.5" font-weight="800" text-anchor="middle">
+              <rect x="52" y="176" width="116" height="36" rx="10" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="2"/>
+              <text x="110" y="199" fill="#38bdf8">Qwen 3.5</text>
+
+              <rect x="197" y="176" width="116" height="36" rx="10" fill="#a78bfa" fill-opacity="0.18" stroke="#a78bfa" stroke-width="2"/>
+              <text x="255" y="199" fill="#a78bfa">Gemma 4</text>
+
+              <rect x="342" y="176" width="116" height="36" rx="10" fill="#34d399" fill-opacity="0.18" stroke="#34d399" stroke-width="2"/>
+              <text x="400" y="199" fill="#34d399">Llama 3.1</text>
+
+              <rect x="487" y="176" width="116" height="36" rx="10" fill="#f97316" fill-opacity="0.18" stroke="#f97316" stroke-width="2"/>
+              <text x="545" y="199" fill="#f97316">DeepSeek MoE</text>
+            </g>
+          </svg>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] text-center max-w-2xl mx-auto">
+          El número mide la <strong>diferencia entre sus curvas de acierto</strong> (<strong>0</strong> = idénticos). Por eso los más parecidos son <strong>Qwen y Gemma (13.0)</strong>, y el puente de arriba (<strong>24.1</strong>) marca qué tan lejos queda una familia de la otra. Los más opuestos son <strong>Qwen y DeepSeek (34.1)</strong>.
+        </p>
+      </section>
+
+      <!-- SLIDE 14: APLICACIONES -->
+      <section class="slide flex-col justify-center gap-5" data-slide="13">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Impacto práctico</div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            ¿Para qué sirve mirar adentro?
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-bold">🛡️ Escudo anti-trampas</div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full font-mono" style="background:rgba(56,189,248,0.16);color:#38bdf8">hasta 98.3%</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Detecta ataques de <em>prompt injection</em> a mitad del modelo, antes de que alcance a obedecerlos o responder.
+            </p>
+          </div>
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-bold">🔀 Enrutador de agentes</div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full font-mono" style="background:rgba(167,139,250,0.16);color:#a78bfa">hasta 95.8%</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Decide qué herramienta o agente debe atender la pregunta sin esperar a que el modelo genere toda la respuesta.
+            </p>
+          </div>
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-bold">🚦 Filtro de riesgo y tema</div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full font-mono" style="background:rgba(52,211,153,0.16);color:#34d399">OOD 100%</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Identifica consultas riesgosas o fuera de dominio (OOD) temprano, incluso en arquitecturas donde la última capa se degrada.
+            </p>
+          </div>
+          <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-bold">⚡ Menos cómputo en local</div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full font-mono" style="background:rgba(249,115,22,0.16);color:#f97316">−35% a −45%</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Frenar a mitad de camino ahorra capas, latencia y energía en GPUs pequeñas, servidores privados o entornos sin nube.
+            </p>
+          </div>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] text-center">
+          Todo probado en local sobre <strong>4 familias abiertas</strong>: sin modificar el modelo base, solo leyendo sus capas intermedias.
+        </p>
+      </section>
+
+      <!-- SLIDE 15: REPOS, HUGGING FACE Y CV (CON QR) -->
+      <section class="slide flex-col justify-center gap-4" data-slide="14">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Explora y reproduce</div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Escanea los QR: código, modelos y CV
+            </h2>
+          </div>
+          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)]">
+            También clicables
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <a href="https://github.com/christopherorea/local-decision-probe" target="_blank" rel="noopener noreferrer" class="rounded-2xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] hover:border-[#38bdf8] transition-colors flex flex-col items-center text-center gap-2">
+            <svg viewBox="0 0 37 37" class="w-28 h-28 mx-auto rounded-lg bg-white p-1.5 shadow-sm" shape-rendering="crispEdges" role="img" aria-label="QR https://github.com/christopherorea/local-decision-probe"><path fill="#0b0f19" d="M2,2h1v1h-1z M3,2h1v1h-1z M4,2h1v1h-1z M5,2h1v1h-1z M6,2h1v1h-1z M7,2h1v1h-1z M8,2h1v1h-1z M10,2h1v1h-1z M11,2h1v1h-1z M12,2h1v1h-1z M16,2h1v1h-1z M18,2h1v1h-1z M19,2h1v1h-1z M21,2h1v1h-1z M22,2h1v1h-1z M25,2h1v1h-1z M28,2h1v1h-1z M29,2h1v1h-1z M30,2h1v1h-1z M31,2h1v1h-1z M32,2h1v1h-1z M33,2h1v1h-1z M34,2h1v1h-1z M2,3h1v1h-1z M8,3h1v1h-1z M10,3h1v1h-1z M12,3h1v1h-1z M16,3h1v1h-1z M18,3h1v1h-1z M20,3h1v1h-1z M22,3h1v1h-1z M25,3h1v1h-1z M26,3h1v1h-1z M28,3h1v1h-1z M34,3h1v1h-1z M2,4h1v1h-1z M4,4h1v1h-1z M5,4h1v1h-1z M6,4h1v1h-1z M8,4h1v1h-1z M11,4h1v1h-1z M15,4h1v1h-1z M16,4h1v1h-1z M20,4h1v1h-1z M21,4h1v1h-1z M26,4h1v1h-1z M28,4h1v1h-1z M30,4h1v1h-1z M31,4h1v1h-1z M32,4h1v1h-1z M34,4h1v1h-1z M2,5h1v1h-1z M4,5h1v1h-1z M5,5h1v1h-1z M6,5h1v1h-1z M8,5h1v1h-1z M10,5h1v1h-1z M13,5h1v1h-1z M14,5h1v1h-1z M17,5h1v1h-1z M19,5h1v1h-1z M21,5h1v1h-1z M24,5h1v1h-1z M26,5h1v1h-1z M28,5h1v1h-1z M30,5h1v1h-1z M31,5h1v1h-1z M32,5h1v1h-1z M34,5h1v1h-1z M2,6h1v1h-1z M4,6h1v1h-1z M5,6h1v1h-1z M6,6h1v1h-1z M8,6h1v1h-1z M12,6h1v1h-1z M13,6h1v1h-1z M14,6h1v1h-1z M18,6h1v1h-1z M19,6h1v1h-1z M21,6h1v1h-1z M24,6h1v1h-1z M26,6h1v1h-1z M28,6h1v1h-1z M30,6h1v1h-1z M31,6h1v1h-1z M32,6h1v1h-1z M34,6h1v1h-1z M2,7h1v1h-1z M8,7h1v1h-1z M14,7h1v1h-1z M17,7h1v1h-1z M18,7h1v1h-1z M19,7h1v1h-1z M21,7h1v1h-1z M23,7h1v1h-1z M24,7h1v1h-1z M26,7h1v1h-1z M28,7h1v1h-1z M34,7h1v1h-1z M2,8h1v1h-1z M3,8h1v1h-1z M4,8h1v1h-1z M5,8h1v1h-1z M6,8h1v1h-1z M7,8h1v1h-1z M8,8h1v1h-1z M10,8h1v1h-1z M12,8h1v1h-1z M14,8h1v1h-1z M16,8h1v1h-1z M18,8h1v1h-1z M20,8h1v1h-1z M22,8h1v1h-1z M24,8h1v1h-1z M26,8h1v1h-1z M28,8h1v1h-1z M29,8h1v1h-1z M30,8h1v1h-1z M31,8h1v1h-1z M32,8h1v1h-1z M33,8h1v1h-1z M34,8h1v1h-1z M10,9h1v1h-1z M13,9h1v1h-1z M16,9h1v1h-1z M17,9h1v1h-1z M18,9h1v1h-1z M19,9h1v1h-1z M21,9h1v1h-1z M22,9h1v1h-1z M2,10h1v1h-1z M4,10h1v1h-1z M5,10h1v1h-1z M7,10h1v1h-1z M8,10h1v1h-1z M9,10h1v1h-1z M11,10h1v1h-1z M16,10h1v1h-1z M17,10h1v1h-1z M18,10h1v1h-1z M19,10h1v1h-1z M20,10h1v1h-1z M21,10h1v1h-1z M23,10h1v1h-1z M24,10h1v1h-1z M26,10h1v1h-1z M28,10h1v1h-1z M31,10h1v1h-1z M33,10h1v1h-1z M34,10h1v1h-1z M3,11h1v1h-1z M6,11h1v1h-1z M7,11h1v1h-1z M10,11h1v1h-1z M11,11h1v1h-1z M13,11h1v1h-1z M14,11h1v1h-1z M15,11h1v1h-1z M18,11h1v1h-1z M20,11h1v1h-1z M21,11h1v1h-1z M22,11h1v1h-1z M23,11h1v1h-1z M25,11h1v1h-1z M28,11h1v1h-1z M29,11h1v1h-1z M31,11h1v1h-1z M32,11h1v1h-1z M34,11h1v1h-1z M3,12h1v1h-1z M4,12h1v1h-1z M5,12h1v1h-1z M8,12h1v1h-1z M9,12h1v1h-1z M13,12h1v1h-1z M15,12h1v1h-1z M23,12h1v1h-1z M25,12h1v1h-1z M28,12h1v1h-1z M29,12h1v1h-1z M30,12h1v1h-1z M31,12h1v1h-1z M33,12h1v1h-1z M34,12h1v1h-1z M2,13h1v1h-1z M3,13h1v1h-1z M4,13h1v1h-1z M5,13h1v1h-1z M6,13h1v1h-1z M7,13h1v1h-1z M9,13h1v1h-1z M10,13h1v1h-1z M11,13h1v1h-1z M14,13h1v1h-1z M18,13h1v1h-1z M29,13h1v1h-1z M31,13h1v1h-1z M2,14h1v1h-1z M3,14h1v1h-1z M4,14h1v1h-1z M5,14h1v1h-1z M8,14h1v1h-1z M9,14h1v1h-1z M11,14h1v1h-1z M14,14h1v1h-1z M16,14h1v1h-1z M18,14h1v1h-1z M19,14h1v1h-1z M22,14h1v1h-1z M24,14h1v1h-1z M25,14h1v1h-1z M26,14h1v1h-1z M27,14h1v1h-1z M29,14h1v1h-1z M30,14h1v1h-1z M31,14h1v1h-1z M33,14h1v1h-1z M2,15h1v1h-1z M4,15h1v1h-1z M6,15h1v1h-1z M7,15h1v1h-1z M9,15h1v1h-1z M11,15h1v1h-1z M15,15h1v1h-1z M16,15h1v1h-1z M21,15h1v1h-1z M23,15h1v1h-1z M26,15h1v1h-1z M29,15h1v1h-1z M31,15h1v1h-1z M33,15h1v1h-1z M2,16h1v1h-1z M3,16h1v1h-1z M4,16h1v1h-1z M8,16h1v1h-1z M9,16h1v1h-1z M10,16h1v1h-1z M11,16h1v1h-1z M13,16h1v1h-1z M15,16h1v1h-1z M16,16h1v1h-1z M21,16h1v1h-1z M23,16h1v1h-1z M26,16h1v1h-1z M28,16h1v1h-1z M29,16h1v1h-1z M31,16h1v1h-1z M4,17h1v1h-1z M6,17h1v1h-1z M7,17h1v1h-1z M10,17h1v1h-1z M13,17h1v1h-1z M16,17h1v1h-1z M17,17h1v1h-1z M23,17h1v1h-1z M27,17h1v1h-1z M28,17h1v1h-1z M29,17h1v1h-1z M32,17h1v1h-1z M2,18h1v1h-1z M4,18h1v1h-1z M5,18h1v1h-1z M6,18h1v1h-1z M7,18h1v1h-1z M8,18h1v1h-1z M9,18h1v1h-1z M10,18h1v1h-1z M12,18h1v1h-1z M13,18h1v1h-1z M14,18h1v1h-1z M15,18h1v1h-1z M20,18h1v1h-1z M22,18h1v1h-1z M23,18h1v1h-1z M24,18h1v1h-1z M25,18h1v1h-1z M27,18h1v1h-1z M28,18h1v1h-1z M30,18h1v1h-1z M31,18h1v1h-1z M32,18h1v1h-1z M2,19h1v1h-1z M3,19h1v1h-1z M7,19h1v1h-1z M12,19h1v1h-1z M15,19h1v1h-1z M17,19h1v1h-1z M20,19h1v1h-1z M22,19h1v1h-1z M23,19h1v1h-1z M24,19h1v1h-1z M25,19h1v1h-1z M26,19h1v1h-1z M27,19h1v1h-1z M28,19h1v1h-1z M30,19h1v1h-1z M31,19h1v1h-1z M33,19h1v1h-1z M34,19h1v1h-1z M5,20h1v1h-1z M6,20h1v1h-1z M8,20h1v1h-1z M9,20h1v1h-1z M11,20h1v1h-1z M12,20h1v1h-1z M14,20h1v1h-1z M16,20h1v1h-1z M17,20h1v1h-1z M22,20h1v1h-1z M23,20h1v1h-1z M26,20h1v1h-1z M27,20h1v1h-1z M28,20h1v1h-1z M29,20h1v1h-1z M30,20h1v1h-1z M32,20h1v1h-1z M33,20h1v1h-1z M4,21h1v1h-1z M5,21h1v1h-1z M9,21h1v1h-1z M11,21h1v1h-1z M12,21h1v1h-1z M13,21h1v1h-1z M19,21h1v1h-1z M20,21h1v1h-1z M21,21h1v1h-1z M24,21h1v1h-1z M25,21h1v1h-1z M26,21h1v1h-1z M28,21h1v1h-1z M30,21h1v1h-1z M2,22h1v1h-1z M4,22h1v1h-1z M5,22h1v1h-1z M6,22h1v1h-1z M7,22h1v1h-1z M8,22h1v1h-1z M12,22h1v1h-1z M13,22h1v1h-1z M14,22h1v1h-1z M15,22h1v1h-1z M18,22h1v1h-1z M22,22h1v1h-1z M23,22h1v1h-1z M27,22h1v1h-1z M31,22h1v1h-1z M32,22h1v1h-1z M33,22h1v1h-1z M2,23h1v1h-1z M3,23h1v1h-1z M5,23h1v1h-1z M6,23h1v1h-1z M7,23h1v1h-1z M9,23h1v1h-1z M12,23h1v1h-1z M14,23h1v1h-1z M15,23h1v1h-1z M16,23h1v1h-1z M17,23h1v1h-1z M18,23h1v1h-1z M20,23h1v1h-1z M21,23h1v1h-1z M22,23h1v1h-1z M23,23h1v1h-1z M25,23h1v1h-1z M28,23h1v1h-1z M31,23h1v1h-1z M34,23h1v1h-1z M4,24h1v1h-1z M5,24h1v1h-1z M6,24h1v1h-1z M8,24h1v1h-1z M9,24h1v1h-1z M10,24h1v1h-1z M14,24h1v1h-1z M15,24h1v1h-1z M17,24h1v1h-1z M23,24h1v1h-1z M25,24h1v1h-1z M27,24h1v1h-1z M28,24h1v1h-1z M29,24h1v1h-1z M30,24h1v1h-1z M32,24h1v1h-1z M33,24h1v1h-1z M34,24h1v1h-1z M3,25h1v1h-1z M7,25h1v1h-1z M9,25h1v1h-1z M11,25h1v1h-1z M13,25h1v1h-1z M16,25h1v1h-1z M17,25h1v1h-1z M20,25h1v1h-1z M21,25h1v1h-1z M22,25h1v1h-1z M26,25h1v1h-1z M28,25h1v1h-1z M29,25h1v1h-1z M31,25h1v1h-1z M34,25h1v1h-1z M2,26h1v1h-1z M5,26h1v1h-1z M6,26h1v1h-1z M8,26h1v1h-1z M13,26h1v1h-1z M15,26h1v1h-1z M18,26h1v1h-1z M19,26h1v1h-1z M21,26h1v1h-1z M24,26h1v1h-1z M26,26h1v1h-1z M27,26h1v1h-1z M28,26h1v1h-1z M29,26h1v1h-1z M30,26h1v1h-1z M33,26h1v1h-1z M10,27h1v1h-1z M13,27h1v1h-1z M14,27h1v1h-1z M16,27h1v1h-1z M17,27h1v1h-1z M18,27h1v1h-1z M20,27h1v1h-1z M21,27h1v1h-1z M22,27h1v1h-1z M23,27h1v1h-1z M26,27h1v1h-1z M30,27h1v1h-1z M31,27h1v1h-1z M33,27h1v1h-1z M2,28h1v1h-1z M3,28h1v1h-1z M4,28h1v1h-1z M5,28h1v1h-1z M6,28h1v1h-1z M7,28h1v1h-1z M8,28h1v1h-1z M10,28h1v1h-1z M16,28h1v1h-1z M19,28h1v1h-1z M20,28h1v1h-1z M21,28h1v1h-1z M22,28h1v1h-1z M23,28h1v1h-1z M25,28h1v1h-1z M26,28h1v1h-1z M28,28h1v1h-1z M30,28h1v1h-1z M2,29h1v1h-1z M8,29h1v1h-1z M10,29h1v1h-1z M11,29h1v1h-1z M13,29h1v1h-1z M15,29h1v1h-1z M16,29h1v1h-1z M18,29h1v1h-1z M19,29h1v1h-1z M20,29h1v1h-1z M22,29h1v1h-1z M23,29h1v1h-1z M24,29h1v1h-1z M25,29h1v1h-1z M26,29h1v1h-1z M30,29h1v1h-1z M31,29h1v1h-1z M32,29h1v1h-1z M33,29h1v1h-1z M34,29h1v1h-1z M2,30h1v1h-1z M4,30h1v1h-1z M5,30h1v1h-1z M6,30h1v1h-1z M8,30h1v1h-1z M12,30h1v1h-1z M13,30h1v1h-1z M15,30h1v1h-1z M16,30h1v1h-1z M17,30h1v1h-1z M18,30h1v1h-1z M19,30h1v1h-1z M20,30h1v1h-1z M21,30h1v1h-1z M22,30h1v1h-1z M23,30h1v1h-1z M24,30h1v1h-1z M25,30h1v1h-1z M26,30h1v1h-1z M27,30h1v1h-1z M28,30h1v1h-1z M29,30h1v1h-1z M30,30h1v1h-1z M32,30h1v1h-1z M33,30h1v1h-1z M2,31h1v1h-1z M4,31h1v1h-1z M5,31h1v1h-1z M6,31h1v1h-1z M8,31h1v1h-1z M10,31h1v1h-1z M11,31h1v1h-1z M14,31h1v1h-1z M15,31h1v1h-1z M16,31h1v1h-1z M18,31h1v1h-1z M23,31h1v1h-1z M24,31h1v1h-1z M25,31h1v1h-1z M29,31h1v1h-1z M31,31h1v1h-1z M32,31h1v1h-1z M34,31h1v1h-1z M2,32h1v1h-1z M4,32h1v1h-1z M5,32h1v1h-1z M6,32h1v1h-1z M8,32h1v1h-1z M10,32h1v1h-1z M12,32h1v1h-1z M13,32h1v1h-1z M15,32h1v1h-1z M17,32h1v1h-1z M18,32h1v1h-1z M24,32h1v1h-1z M28,32h1v1h-1z M29,32h1v1h-1z M32,32h1v1h-1z M2,33h1v1h-1z M8,33h1v1h-1z M12,33h1v1h-1z M13,33h1v1h-1z M15,33h1v1h-1z M16,33h1v1h-1z M19,33h1v1h-1z M21,33h1v1h-1z M24,33h1v1h-1z M25,33h1v1h-1z M26,33h1v1h-1z M27,33h1v1h-1z M29,33h1v1h-1z M30,33h1v1h-1z M34,33h1v1h-1z M2,34h1v1h-1z M3,34h1v1h-1z M4,34h1v1h-1z M5,34h1v1h-1z M6,34h1v1h-1z M7,34h1v1h-1z M8,34h1v1h-1z M10,34h1v1h-1z M12,34h1v1h-1z M16,34h1v1h-1z M18,34h1v1h-1z M19,34h1v1h-1z M20,34h1v1h-1z M23,34h1v1h-1z M25,34h1v1h-1z M30,34h1v1h-1z M32,34h1v1h-1z"/></svg>
+            <div>
+              <div class="text-xs font-bold" style="color:#38bdf8">💻 Benchmark (GitHub)</div>
+              <div class="text-[10.5px] font-mono text-[var(--muted-foreground)] mt-0.5">local-decision-probe ↗</div>
+              <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">4 modelos × 6 tareas</div>
+            </div>
+          </a>
+
+          <a href="https://github.com/christopherorea/qwen35-gguf-layer-flow" target="_blank" rel="noopener noreferrer" class="rounded-2xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] hover:border-[#a78bfa] transition-colors flex flex-col items-center text-center gap-2">
+            <svg viewBox="0 0 37 37" class="w-28 h-28 mx-auto rounded-lg bg-white p-1.5 shadow-sm" shape-rendering="crispEdges" role="img" aria-label="QR https://github.com/christopherorea/qwen35-gguf-layer-flow"><path fill="#0b0f19" d="M2,2h1v1h-1z M3,2h1v1h-1z M4,2h1v1h-1z M5,2h1v1h-1z M6,2h1v1h-1z M7,2h1v1h-1z M8,2h1v1h-1z M11,2h1v1h-1z M12,2h1v1h-1z M13,2h1v1h-1z M16,2h1v1h-1z M18,2h1v1h-1z M19,2h1v1h-1z M21,2h1v1h-1z M22,2h1v1h-1z M23,2h1v1h-1z M25,2h1v1h-1z M28,2h1v1h-1z M29,2h1v1h-1z M30,2h1v1h-1z M31,2h1v1h-1z M32,2h1v1h-1z M33,2h1v1h-1z M34,2h1v1h-1z M2,3h1v1h-1z M8,3h1v1h-1z M11,3h1v1h-1z M12,3h1v1h-1z M13,3h1v1h-1z M17,3h1v1h-1z M18,3h1v1h-1z M23,3h1v1h-1z M24,3h1v1h-1z M28,3h1v1h-1z M34,3h1v1h-1z M2,4h1v1h-1z M4,4h1v1h-1z M5,4h1v1h-1z M6,4h1v1h-1z M8,4h1v1h-1z M10,4h1v1h-1z M11,4h1v1h-1z M14,4h1v1h-1z M16,4h1v1h-1z M17,4h1v1h-1z M18,4h1v1h-1z M23,4h1v1h-1z M24,4h1v1h-1z M28,4h1v1h-1z M30,4h1v1h-1z M31,4h1v1h-1z M32,4h1v1h-1z M34,4h1v1h-1z M2,5h1v1h-1z M4,5h1v1h-1z M5,5h1v1h-1z M6,5h1v1h-1z M8,5h1v1h-1z M10,5h1v1h-1z M12,5h1v1h-1z M13,5h1v1h-1z M17,5h1v1h-1z M19,5h1v1h-1z M21,5h1v1h-1z M24,5h1v1h-1z M28,5h1v1h-1z M30,5h1v1h-1z M31,5h1v1h-1z M32,5h1v1h-1z M34,5h1v1h-1z M2,6h1v1h-1z M4,6h1v1h-1z M5,6h1v1h-1z M6,6h1v1h-1z M8,6h1v1h-1z M10,6h1v1h-1z M11,6h1v1h-1z M16,6h1v1h-1z M17,6h1v1h-1z M18,6h1v1h-1z M20,6h1v1h-1z M21,6h1v1h-1z M23,6h1v1h-1z M25,6h1v1h-1z M28,6h1v1h-1z M30,6h1v1h-1z M31,6h1v1h-1z M32,6h1v1h-1z M34,6h1v1h-1z M2,7h1v1h-1z M8,7h1v1h-1z M10,7h1v1h-1z M11,7h1v1h-1z M12,7h1v1h-1z M15,7h1v1h-1z M19,7h1v1h-1z M20,7h1v1h-1z M28,7h1v1h-1z M34,7h1v1h-1z M2,8h1v1h-1z M3,8h1v1h-1z M4,8h1v1h-1z M5,8h1v1h-1z M6,8h1v1h-1z M7,8h1v1h-1z M8,8h1v1h-1z M10,8h1v1h-1z M12,8h1v1h-1z M14,8h1v1h-1z M16,8h1v1h-1z M18,8h1v1h-1z M20,8h1v1h-1z M22,8h1v1h-1z M24,8h1v1h-1z M26,8h1v1h-1z M28,8h1v1h-1z M29,8h1v1h-1z M30,8h1v1h-1z M31,8h1v1h-1z M32,8h1v1h-1z M33,8h1v1h-1z M34,8h1v1h-1z M10,9h1v1h-1z M13,9h1v1h-1z M18,9h1v1h-1z M20,9h1v1h-1z M21,9h1v1h-1z M23,9h1v1h-1z M25,9h1v1h-1z M2,10h1v1h-1z M4,10h1v1h-1z M5,10h1v1h-1z M6,10h1v1h-1z M7,10h1v1h-1z M8,10h1v1h-1z M13,10h1v1h-1z M15,10h1v1h-1z M16,10h1v1h-1z M19,10h1v1h-1z M28,10h1v1h-1z M29,10h1v1h-1z M30,10h1v1h-1z M31,10h1v1h-1z M32,10h1v1h-1z M2,11h1v1h-1z M4,11h1v1h-1z M6,11h1v1h-1z M7,11h1v1h-1z M9,11h1v1h-1z M10,11h1v1h-1z M11,11h1v1h-1z M12,11h1v1h-1z M14,11h1v1h-1z M15,11h1v1h-1z M18,11h1v1h-1z M20,11h1v1h-1z M21,11h1v1h-1z M22,11h1v1h-1z M23,11h1v1h-1z M25,11h1v1h-1z M28,11h1v1h-1z M29,11h1v1h-1z M31,11h1v1h-1z M32,11h1v1h-1z M34,11h1v1h-1z M3,12h1v1h-1z M4,12h1v1h-1z M8,12h1v1h-1z M9,12h1v1h-1z M12,12h1v1h-1z M13,12h1v1h-1z M14,12h1v1h-1z M15,12h1v1h-1z M16,12h1v1h-1z M17,12h1v1h-1z M19,12h1v1h-1z M22,12h1v1h-1z M24,12h1v1h-1z M26,12h1v1h-1z M27,12h1v1h-1z M28,12h1v1h-1z M30,12h1v1h-1z M32,12h1v1h-1z M33,12h1v1h-1z M3,13h1v1h-1z M4,13h1v1h-1z M5,13h1v1h-1z M12,13h1v1h-1z M14,13h1v1h-1z M15,13h1v1h-1z M17,13h1v1h-1z M20,13h1v1h-1z M21,13h1v1h-1z M23,13h1v1h-1z M26,13h1v1h-1z M28,13h1v1h-1z M30,13h1v1h-1z M31,13h1v1h-1z M32,13h1v1h-1z M33,13h1v1h-1z M8,14h1v1h-1z M9,14h1v1h-1z M10,14h1v1h-1z M11,14h1v1h-1z M12,14h1v1h-1z M13,14h1v1h-1z M16,14h1v1h-1z M18,14h1v1h-1z M19,14h1v1h-1z M22,14h1v1h-1z M25,14h1v1h-1z M26,14h1v1h-1z M29,14h1v1h-1z M30,14h1v1h-1z M31,14h1v1h-1z M33,14h1v1h-1z M4,15h1v1h-1z M5,15h1v1h-1z M6,15h1v1h-1z M9,15h1v1h-1z M10,15h1v1h-1z M11,15h1v1h-1z M12,15h1v1h-1z M13,15h1v1h-1z M14,15h1v1h-1z M15,15h1v1h-1z M17,15h1v1h-1z M19,15h1v1h-1z M20,15h1v1h-1z M21,15h1v1h-1z M22,15h1v1h-1z M25,15h1v1h-1z M27,15h1v1h-1z M28,15h1v1h-1z M32,15h1v1h-1z M33,15h1v1h-1z M34,15h1v1h-1z M2,16h1v1h-1z M3,16h1v1h-1z M5,16h1v1h-1z M8,16h1v1h-1z M10,16h1v1h-1z M11,16h1v1h-1z M13,16h1v1h-1z M14,16h1v1h-1z M16,16h1v1h-1z M17,16h1v1h-1z M18,16h1v1h-1z M20,16h1v1h-1z M22,16h1v1h-1z M24,16h1v1h-1z M27,16h1v1h-1z M28,16h1v1h-1z M31,16h1v1h-1z M32,16h1v1h-1z M33,16h1v1h-1z M2,17h1v1h-1z M5,17h1v1h-1z M6,17h1v1h-1z M10,17h1v1h-1z M11,17h1v1h-1z M14,17h1v1h-1z M15,17h1v1h-1z M17,17h1v1h-1z M22,17h1v1h-1z M23,17h1v1h-1z M25,17h1v1h-1z M27,17h1v1h-1z M28,17h1v1h-1z M32,17h1v1h-1z M5,18h1v1h-1z M6,18h1v1h-1z M7,18h1v1h-1z M8,18h1v1h-1z M9,18h1v1h-1z M11,18h1v1h-1z M12,18h1v1h-1z M13,18h1v1h-1z M14,18h1v1h-1z M17,18h1v1h-1z M19,18h1v1h-1z M24,18h1v1h-1z M26,18h1v1h-1z M27,18h1v1h-1z M29,18h1v1h-1z M30,18h1v1h-1z M34,18h1v1h-1z M2,19h1v1h-1z M3,19h1v1h-1z M4,19h1v1h-1z M7,19h1v1h-1z M10,19h1v1h-1z M11,19h1v1h-1z M14,19h1v1h-1z M16,19h1v1h-1z M18,19h1v1h-1z M19,19h1v1h-1z M21,19h1v1h-1z M22,19h1v1h-1z M25,19h1v1h-1z M28,19h1v1h-1z M29,19h1v1h-1z M31,19h1v1h-1z M32,19h1v1h-1z M34,19h1v1h-1z M2,20h1v1h-1z M3,20h1v1h-1z M4,20h1v1h-1z M5,20h1v1h-1z M6,20h1v1h-1z M8,20h1v1h-1z M9,20h1v1h-1z M10,20h1v1h-1z M17,20h1v1h-1z M22,20h1v1h-1z M23,20h1v1h-1z M24,20h1v1h-1z M26,20h1v1h-1z M29,20h1v1h-1z M30,20h1v1h-1z M32,20h1v1h-1z M33,20h1v1h-1z M2,21h1v1h-1z M3,21h1v1h-1z M7,21h1v1h-1z M11,21h1v1h-1z M12,21h1v1h-1z M17,21h1v1h-1z M20,21h1v1h-1z M21,21h1v1h-1z M22,21h1v1h-1z M23,21h1v1h-1z M24,21h1v1h-1z M27,21h1v1h-1z M28,21h1v1h-1z M29,21h1v1h-1z M30,21h1v1h-1z M31,21h1v1h-1z M32,21h1v1h-1z M34,21h1v1h-1z M5,22h1v1h-1z M8,22h1v1h-1z M10,22h1v1h-1z M11,22h1v1h-1z M13,22h1v1h-1z M14,22h1v1h-1z M15,22h1v1h-1z M16,22h1v1h-1z M17,22h1v1h-1z M19,22h1v1h-1z M21,22h1v1h-1z M24,22h1v1h-1z M26,22h1v1h-1z M29,22h1v1h-1z M30,22h1v1h-1z M31,22h1v1h-1z M2,23h1v1h-1z M3,23h1v1h-1z M9,23h1v1h-1z M11,23h1v1h-1z M12,23h1v1h-1z M14,23h1v1h-1z M15,23h1v1h-1z M16,23h1v1h-1z M17,23h1v1h-1z M18,23h1v1h-1z M20,23h1v1h-1z M21,23h1v1h-1z M22,23h1v1h-1z M23,23h1v1h-1z M25,23h1v1h-1z M27,23h1v1h-1z M28,23h1v1h-1z M31,23h1v1h-1z M34,23h1v1h-1z M2,24h1v1h-1z M4,24h1v1h-1z M6,24h1v1h-1z M7,24h1v1h-1z M8,24h1v1h-1z M19,24h1v1h-1z M20,24h1v1h-1z M22,24h1v1h-1z M27,24h1v1h-1z M30,24h1v1h-1z M31,24h1v1h-1z M33,24h1v1h-1z M2,25h1v1h-1z M6,25h1v1h-1z M9,25h1v1h-1z M10,25h1v1h-1z M13,25h1v1h-1z M18,25h1v1h-1z M23,25h1v1h-1z M24,25h1v1h-1z M27,25h1v1h-1z M28,25h1v1h-1z M31,25h1v1h-1z M32,25h1v1h-1z M33,25h1v1h-1z M2,26h1v1h-1z M4,26h1v1h-1z M5,26h1v1h-1z M7,26h1v1h-1z M8,26h1v1h-1z M9,26h1v1h-1z M10,26h1v1h-1z M12,26h1v1h-1z M14,26h1v1h-1z M16,26h1v1h-1z M18,26h1v1h-1z M19,26h1v1h-1z M21,26h1v1h-1z M24,26h1v1h-1z M25,26h1v1h-1z M26,26h1v1h-1z M27,26h1v1h-1z M28,26h1v1h-1z M29,26h1v1h-1z M30,26h1v1h-1z M31,26h1v1h-1z M34,26h1v1h-1z M10,27h1v1h-1z M11,27h1v1h-1z M12,27h1v1h-1z M14,27h1v1h-1z M15,27h1v1h-1z M18,27h1v1h-1z M19,27h1v1h-1z M21,27h1v1h-1z M25,27h1v1h-1z M26,27h1v1h-1z M30,27h1v1h-1z M32,27h1v1h-1z M33,27h1v1h-1z M34,27h1v1h-1z M2,28h1v1h-1z M3,28h1v1h-1z M4,28h1v1h-1z M5,28h1v1h-1z M6,28h1v1h-1z M7,28h1v1h-1z M8,28h1v1h-1z M16,28h1v1h-1z M17,28h1v1h-1z M18,28h1v1h-1z M19,28h1v1h-1z M22,28h1v1h-1z M23,28h1v1h-1z M24,28h1v1h-1z M25,28h1v1h-1z M26,28h1v1h-1z M28,28h1v1h-1z M30,28h1v1h-1z M32,28h1v1h-1z M33,28h1v1h-1z M2,29h1v1h-1z M8,29h1v1h-1z M10,29h1v1h-1z M14,29h1v1h-1z M15,29h1v1h-1z M18,29h1v1h-1z M22,29h1v1h-1z M23,29h1v1h-1z M25,29h1v1h-1z M26,29h1v1h-1z M30,29h1v1h-1z M31,29h1v1h-1z M32,29h1v1h-1z M33,29h1v1h-1z M34,29h1v1h-1z M2,30h1v1h-1z M4,30h1v1h-1z M5,30h1v1h-1z M6,30h1v1h-1z M8,30h1v1h-1z M10,30h1v1h-1z M12,30h1v1h-1z M13,30h1v1h-1z M14,30h1v1h-1z M16,30h1v1h-1z M19,30h1v1h-1z M21,30h1v1h-1z M22,30h1v1h-1z M24,30h1v1h-1z M26,30h1v1h-1z M27,30h1v1h-1z M28,30h1v1h-1z M29,30h1v1h-1z M30,30h1v1h-1z M31,30h1v1h-1z M33,30h1v1h-1z M34,30h1v1h-1z M2,31h1v1h-1z M4,31h1v1h-1z M5,31h1v1h-1z M6,31h1v1h-1z M8,31h1v1h-1z M10,31h1v1h-1z M11,31h1v1h-1z M12,31h1v1h-1z M13,31h1v1h-1z M16,31h1v1h-1z M17,31h1v1h-1z M21,31h1v1h-1z M22,31h1v1h-1z M25,31h1v1h-1z M26,31h1v1h-1z M27,31h1v1h-1z M30,31h1v1h-1z M32,31h1v1h-1z M33,31h1v1h-1z M34,31h1v1h-1z M2,32h1v1h-1z M4,32h1v1h-1z M5,32h1v1h-1z M6,32h1v1h-1z M8,32h1v1h-1z M10,32h1v1h-1z M11,32h1v1h-1z M12,32h1v1h-1z M13,32h1v1h-1z M17,32h1v1h-1z M18,32h1v1h-1z M22,32h1v1h-1z M24,32h1v1h-1z M28,32h1v1h-1z M29,32h1v1h-1z M31,32h1v1h-1z M32,32h1v1h-1z M2,33h1v1h-1z M8,33h1v1h-1z M11,33h1v1h-1z M15,33h1v1h-1z M16,33h1v1h-1z M18,33h1v1h-1z M20,33h1v1h-1z M23,33h1v1h-1z M24,33h1v1h-1z M27,33h1v1h-1z M30,33h1v1h-1z M31,33h1v1h-1z M32,33h1v1h-1z M2,34h1v1h-1z M3,34h1v1h-1z M4,34h1v1h-1z M5,34h1v1h-1z M6,34h1v1h-1z M7,34h1v1h-1z M8,34h1v1h-1z M10,34h1v1h-1z M12,34h1v1h-1z M14,34h1v1h-1z M15,34h1v1h-1z M16,34h1v1h-1z M17,34h1v1h-1z M19,34h1v1h-1z M24,34h1v1h-1z M26,34h1v1h-1z M27,34h1v1h-1z M29,34h1v1h-1z M31,34h1v1h-1z M33,34h1v1h-1z"/></svg>
+            <div>
+              <div class="text-xs font-bold" style="color:#a78bfa">🧭 Explorador (GitHub)</div>
+              <div class="text-[10.5px] font-mono text-[var(--muted-foreground)] mt-0.5">qwen35-gguf-layer-flow ↗</div>
+              <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">Visuales y presentación</div>
+            </div>
+          </a>
+
+          <a href="https://huggingface.co/GalletaFeliz" target="_blank" rel="noopener noreferrer" class="rounded-2xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] hover:border-[#f97316] transition-colors flex flex-col items-center text-center gap-2">
+            <svg viewBox="0 0 33 33" class="w-28 h-28 mx-auto rounded-lg bg-white p-1.5 shadow-sm" shape-rendering="crispEdges" role="img" aria-label="QR https://huggingface.co/GalletaFeliz"><path fill="#0b0f19" d="M2,2h1v1h-1z M3,2h1v1h-1z M4,2h1v1h-1z M5,2h1v1h-1z M6,2h1v1h-1z M7,2h1v1h-1z M8,2h1v1h-1z M14,2h1v1h-1z M16,2h1v1h-1z M19,2h1v1h-1z M20,2h1v1h-1z M21,2h1v1h-1z M22,2h1v1h-1z M24,2h1v1h-1z M25,2h1v1h-1z M26,2h1v1h-1z M27,2h1v1h-1z M28,2h1v1h-1z M29,2h1v1h-1z M30,2h1v1h-1z M2,3h1v1h-1z M8,3h1v1h-1z M11,3h1v1h-1z M12,3h1v1h-1z M18,3h1v1h-1z M20,3h1v1h-1z M22,3h1v1h-1z M24,3h1v1h-1z M30,3h1v1h-1z M2,4h1v1h-1z M4,4h1v1h-1z M5,4h1v1h-1z M6,4h1v1h-1z M8,4h1v1h-1z M12,4h1v1h-1z M16,4h1v1h-1z M17,4h1v1h-1z M19,4h1v1h-1z M21,4h1v1h-1z M22,4h1v1h-1z M24,4h1v1h-1z M26,4h1v1h-1z M27,4h1v1h-1z M28,4h1v1h-1z M30,4h1v1h-1z M2,5h1v1h-1z M4,5h1v1h-1z M5,5h1v1h-1z M6,5h1v1h-1z M8,5h1v1h-1z M12,5h1v1h-1z M13,5h1v1h-1z M14,5h1v1h-1z M15,5h1v1h-1z M19,5h1v1h-1z M20,5h1v1h-1z M24,5h1v1h-1z M26,5h1v1h-1z M27,5h1v1h-1z M28,5h1v1h-1z M30,5h1v1h-1z M2,6h1v1h-1z M4,6h1v1h-1z M5,6h1v1h-1z M6,6h1v1h-1z M8,6h1v1h-1z M12,6h1v1h-1z M20,6h1v1h-1z M24,6h1v1h-1z M26,6h1v1h-1z M27,6h1v1h-1z M28,6h1v1h-1z M30,6h1v1h-1z M2,7h1v1h-1z M8,7h1v1h-1z M10,7h1v1h-1z M11,7h1v1h-1z M12,7h1v1h-1z M17,7h1v1h-1z M19,7h1v1h-1z M20,7h1v1h-1z M21,7h1v1h-1z M24,7h1v1h-1z M30,7h1v1h-1z M2,8h1v1h-1z M3,8h1v1h-1z M4,8h1v1h-1z M5,8h1v1h-1z M6,8h1v1h-1z M7,8h1v1h-1z M8,8h1v1h-1z M10,8h1v1h-1z M12,8h1v1h-1z M14,8h1v1h-1z M16,8h1v1h-1z M18,8h1v1h-1z M20,8h1v1h-1z M22,8h1v1h-1z M24,8h1v1h-1z M25,8h1v1h-1z M26,8h1v1h-1z M27,8h1v1h-1z M28,8h1v1h-1z M29,8h1v1h-1z M30,8h1v1h-1z M11,9h1v1h-1z M12,9h1v1h-1z M14,9h1v1h-1z M15,9h1v1h-1z M18,9h1v1h-1z M19,9h1v1h-1z M20,9h1v1h-1z M21,9h1v1h-1z M2,10h1v1h-1z M5,10h1v1h-1z M7,10h1v1h-1z M8,10h1v1h-1z M10,10h1v1h-1z M11,10h1v1h-1z M12,10h1v1h-1z M16,10h1v1h-1z M17,10h1v1h-1z M23,10h1v1h-1z M25,10h1v1h-1z M3,11h1v1h-1z M5,11h1v1h-1z M7,11h1v1h-1z M10,11h1v1h-1z M15,11h1v1h-1z M18,11h1v1h-1z M19,11h1v1h-1z M22,11h1v1h-1z M23,11h1v1h-1z M24,11h1v1h-1z M27,11h1v1h-1z M30,11h1v1h-1z M4,12h1v1h-1z M6,12h1v1h-1z M8,12h1v1h-1z M9,12h1v1h-1z M13,12h1v1h-1z M14,12h1v1h-1z M15,12h1v1h-1z M16,12h1v1h-1z M18,12h1v1h-1z M20,12h1v1h-1z M21,12h1v1h-1z M22,12h1v1h-1z M24,12h1v1h-1z M25,12h1v1h-1z M27,12h1v1h-1z M28,12h1v1h-1z M29,12h1v1h-1z M2,13h1v1h-1z M4,13h1v1h-1z M6,13h1v1h-1z M11,13h1v1h-1z M12,13h1v1h-1z M15,13h1v1h-1z M17,13h1v1h-1z M20,13h1v1h-1z M25,13h1v1h-1z M28,13h1v1h-1z M29,13h1v1h-1z M3,14h1v1h-1z M8,14h1v1h-1z M9,14h1v1h-1z M10,14h1v1h-1z M12,14h1v1h-1z M14,14h1v1h-1z M16,14h1v1h-1z M17,14h1v1h-1z M18,14h1v1h-1z M19,14h1v1h-1z M21,14h1v1h-1z M22,14h1v1h-1z M23,14h1v1h-1z M24,14h1v1h-1z M27,14h1v1h-1z M29,14h1v1h-1z M30,14h1v1h-1z M4,15h1v1h-1z M5,15h1v1h-1z M6,15h1v1h-1z M10,15h1v1h-1z M11,15h1v1h-1z M13,15h1v1h-1z M14,15h1v1h-1z M15,15h1v1h-1z M16,15h1v1h-1z M21,15h1v1h-1z M23,15h1v1h-1z M3,16h1v1h-1z M4,16h1v1h-1z M5,16h1v1h-1z M6,16h1v1h-1z M7,16h1v1h-1z M8,16h1v1h-1z M11,16h1v1h-1z M12,16h1v1h-1z M14,16h1v1h-1z M15,16h1v1h-1z M16,16h1v1h-1z M18,16h1v1h-1z M19,16h1v1h-1z M22,16h1v1h-1z M23,16h1v1h-1z M27,16h1v1h-1z M28,16h1v1h-1z M29,16h1v1h-1z M30,16h1v1h-1z M3,17h1v1h-1z M7,17h1v1h-1z M9,17h1v1h-1z M10,17h1v1h-1z M11,17h1v1h-1z M12,17h1v1h-1z M17,17h1v1h-1z M18,17h1v1h-1z M19,17h1v1h-1z M21,17h1v1h-1z M22,17h1v1h-1z M23,17h1v1h-1z M24,17h1v1h-1z M27,17h1v1h-1z M29,17h1v1h-1z M2,18h1v1h-1z M3,18h1v1h-1z M4,18h1v1h-1z M7,18h1v1h-1z M8,18h1v1h-1z M12,18h1v1h-1z M13,18h1v1h-1z M15,18h1v1h-1z M17,18h1v1h-1z M19,18h1v1h-1z M21,18h1v1h-1z M22,18h1v1h-1z M23,18h1v1h-1z M29,18h1v1h-1z M10,19h1v1h-1z M12,19h1v1h-1z M14,19h1v1h-1z M15,19h1v1h-1z M16,19h1v1h-1z M18,19h1v1h-1z M19,19h1v1h-1z M23,19h1v1h-1z M24,19h1v1h-1z M25,19h1v1h-1z M27,19h1v1h-1z M30,19h1v1h-1z M2,20h1v1h-1z M6,20h1v1h-1z M8,20h1v1h-1z M11,20h1v1h-1z M12,20h1v1h-1z M13,20h1v1h-1z M16,20h1v1h-1z M23,20h1v1h-1z M24,20h1v1h-1z M25,20h1v1h-1z M26,20h1v1h-1z M29,20h1v1h-1z M30,20h1v1h-1z M9,21h1v1h-1z M10,21h1v1h-1z M12,21h1v1h-1z M16,21h1v1h-1z M17,21h1v1h-1z M19,21h1v1h-1z M21,21h1v1h-1z M29,21h1v1h-1z M30,21h1v1h-1z M2,22h1v1h-1z M5,22h1v1h-1z M7,22h1v1h-1z M8,22h1v1h-1z M9,22h1v1h-1z M10,22h1v1h-1z M11,22h1v1h-1z M14,22h1v1h-1z M18,22h1v1h-1z M22,22h1v1h-1z M23,22h1v1h-1z M24,22h1v1h-1z M25,22h1v1h-1z M26,22h1v1h-1z M28,22h1v1h-1z M10,23h1v1h-1z M11,23h1v1h-1z M12,23h1v1h-1z M16,23h1v1h-1z M18,23h1v1h-1z M19,23h1v1h-1z M21,23h1v1h-1z M22,23h1v1h-1z M26,23h1v1h-1z M28,23h1v1h-1z M29,23h1v1h-1z M30,23h1v1h-1z M2,24h1v1h-1z M3,24h1v1h-1z M4,24h1v1h-1z M5,24h1v1h-1z M6,24h1v1h-1z M7,24h1v1h-1z M8,24h1v1h-1z M22,24h1v1h-1z M24,24h1v1h-1z M26,24h1v1h-1z M29,24h1v1h-1z M2,25h1v1h-1z M8,25h1v1h-1z M10,25h1v1h-1z M11,25h1v1h-1z M12,25h1v1h-1z M13,25h1v1h-1z M16,25h1v1h-1z M18,25h1v1h-1z M20,25h1v1h-1z M22,25h1v1h-1z M26,25h1v1h-1z M27,25h1v1h-1z M28,25h1v1h-1z M30,25h1v1h-1z M2,26h1v1h-1z M4,26h1v1h-1z M5,26h1v1h-1z M6,26h1v1h-1z M8,26h1v1h-1z M11,26h1v1h-1z M13,26h1v1h-1z M14,26h1v1h-1z M18,26h1v1h-1z M19,26h1v1h-1z M22,26h1v1h-1z M23,26h1v1h-1z M24,26h1v1h-1z M25,26h1v1h-1z M26,26h1v1h-1z M30,26h1v1h-1z M2,27h1v1h-1z M4,27h1v1h-1z M5,27h1v1h-1z M6,27h1v1h-1z M8,27h1v1h-1z M10,27h1v1h-1z M11,27h1v1h-1z M13,27h1v1h-1z M14,27h1v1h-1z M17,27h1v1h-1z M19,27h1v1h-1z M20,27h1v1h-1z M21,27h1v1h-1z M24,27h1v1h-1z M26,27h1v1h-1z M27,27h1v1h-1z M28,27h1v1h-1z M29,27h1v1h-1z M2,28h1v1h-1z M4,28h1v1h-1z M5,28h1v1h-1z M6,28h1v1h-1z M8,28h1v1h-1z M11,28h1v1h-1z M12,28h1v1h-1z M15,28h1v1h-1z M19,28h1v1h-1z M26,28h1v1h-1z M27,28h1v1h-1z M28,28h1v1h-1z M30,28h1v1h-1z M2,29h1v1h-1z M8,29h1v1h-1z M12,29h1v1h-1z M13,29h1v1h-1z M15,29h1v1h-1z M17,29h1v1h-1z M19,29h1v1h-1z M21,29h1v1h-1z M22,29h1v1h-1z M25,29h1v1h-1z M29,29h1v1h-1z M2,30h1v1h-1z M3,30h1v1h-1z M4,30h1v1h-1z M5,30h1v1h-1z M6,30h1v1h-1z M7,30h1v1h-1z M8,30h1v1h-1z M10,30h1v1h-1z M13,30h1v1h-1z M19,30h1v1h-1z M22,30h1v1h-1z M24,30h1v1h-1z M27,30h1v1h-1z M29,30h1v1h-1z"/></svg>
+            <div>
+              <div class="text-xs font-bold" style="color:#f97316">🤗 Hugging Face</div>
+              <div class="text-[10.5px] font-mono text-[var(--muted-foreground)] mt-0.5">GalletaFeliz ↗</div>
+              <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">4 modelos .safetensors</div>
+            </div>
+          </a>
+
+          <a href="https://thcookieh.dev" target="_blank" rel="noopener noreferrer" class="rounded-2xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] hover:border-[#34d399] transition-colors flex flex-col items-center text-center gap-2">
+            <svg viewBox="0 0 29 29" class="w-28 h-28 mx-auto rounded-lg bg-white p-1.5 shadow-sm" shape-rendering="crispEdges" role="img" aria-label="QR https://thcookieh.dev"><path fill="#0b0f19" d="M2,2h1v1h-1z M3,2h1v1h-1z M4,2h1v1h-1z M5,2h1v1h-1z M6,2h1v1h-1z M7,2h1v1h-1z M8,2h1v1h-1z M10,2h1v1h-1z M12,2h1v1h-1z M13,2h1v1h-1z M14,2h1v1h-1z M16,2h1v1h-1z M18,2h1v1h-1z M20,2h1v1h-1z M21,2h1v1h-1z M22,2h1v1h-1z M23,2h1v1h-1z M24,2h1v1h-1z M25,2h1v1h-1z M26,2h1v1h-1z M2,3h1v1h-1z M8,3h1v1h-1z M10,3h1v1h-1z M11,3h1v1h-1z M12,3h1v1h-1z M14,3h1v1h-1z M20,3h1v1h-1z M26,3h1v1h-1z M2,4h1v1h-1z M4,4h1v1h-1z M5,4h1v1h-1z M6,4h1v1h-1z M8,4h1v1h-1z M10,4h1v1h-1z M11,4h1v1h-1z M12,4h1v1h-1z M14,4h1v1h-1z M15,4h1v1h-1z M17,4h1v1h-1z M18,4h1v1h-1z M20,4h1v1h-1z M22,4h1v1h-1z M23,4h1v1h-1z M24,4h1v1h-1z M26,4h1v1h-1z M2,5h1v1h-1z M4,5h1v1h-1z M5,5h1v1h-1z M6,5h1v1h-1z M8,5h1v1h-1z M12,5h1v1h-1z M13,5h1v1h-1z M15,5h1v1h-1z M17,5h1v1h-1z M18,5h1v1h-1z M20,5h1v1h-1z M22,5h1v1h-1z M23,5h1v1h-1z M24,5h1v1h-1z M26,5h1v1h-1z M2,6h1v1h-1z M4,6h1v1h-1z M5,6h1v1h-1z M6,6h1v1h-1z M8,6h1v1h-1z M10,6h1v1h-1z M11,6h1v1h-1z M12,6h1v1h-1z M16,6h1v1h-1z M18,6h1v1h-1z M20,6h1v1h-1z M22,6h1v1h-1z M23,6h1v1h-1z M24,6h1v1h-1z M26,6h1v1h-1z M2,7h1v1h-1z M8,7h1v1h-1z M11,7h1v1h-1z M12,7h1v1h-1z M13,7h1v1h-1z M16,7h1v1h-1z M20,7h1v1h-1z M26,7h1v1h-1z M2,8h1v1h-1z M3,8h1v1h-1z M4,8h1v1h-1z M5,8h1v1h-1z M6,8h1v1h-1z M7,8h1v1h-1z M8,8h1v1h-1z M10,8h1v1h-1z M12,8h1v1h-1z M14,8h1v1h-1z M16,8h1v1h-1z M18,8h1v1h-1z M20,8h1v1h-1z M21,8h1v1h-1z M22,8h1v1h-1z M23,8h1v1h-1z M24,8h1v1h-1z M25,8h1v1h-1z M26,8h1v1h-1z M11,9h1v1h-1z M12,9h1v1h-1z M13,9h1v1h-1z M14,9h1v1h-1z M15,9h1v1h-1z M16,9h1v1h-1z M18,9h1v1h-1z M2,10h1v1h-1z M5,10h1v1h-1z M6,10h1v1h-1z M7,10h1v1h-1z M8,10h1v1h-1z M9,10h1v1h-1z M10,10h1v1h-1z M11,10h1v1h-1z M13,10h1v1h-1z M14,10h1v1h-1z M16,10h1v1h-1z M17,10h1v1h-1z M18,10h1v1h-1z M19,10h1v1h-1z M22,10h1v1h-1z M24,10h1v1h-1z M25,10h1v1h-1z M26,10h1v1h-1z M3,11h1v1h-1z M4,11h1v1h-1z M6,11h1v1h-1z M7,11h1v1h-1z M9,11h1v1h-1z M10,11h1v1h-1z M12,11h1v1h-1z M16,11h1v1h-1z M17,11h1v1h-1z M21,11h1v1h-1z M22,11h1v1h-1z M23,11h1v1h-1z M24,11h1v1h-1z M25,11h1v1h-1z M2,12h1v1h-1z M3,12h1v1h-1z M5,12h1v1h-1z M6,12h1v1h-1z M7,12h1v1h-1z M8,12h1v1h-1z M11,12h1v1h-1z M12,12h1v1h-1z M14,12h1v1h-1z M17,12h1v1h-1z M18,12h1v1h-1z M19,12h1v1h-1z M22,12h1v1h-1z M23,12h1v1h-1z M26,12h1v1h-1z M3,13h1v1h-1z M4,13h1v1h-1z M5,13h1v1h-1z M7,13h1v1h-1z M10,13h1v1h-1z M14,13h1v1h-1z M16,13h1v1h-1z M18,13h1v1h-1z M19,13h1v1h-1z M20,13h1v1h-1z M21,13h1v1h-1z M23,13h1v1h-1z M24,13h1v1h-1z M25,13h1v1h-1z M26,13h1v1h-1z M2,14h1v1h-1z M3,14h1v1h-1z M6,14h1v1h-1z M7,14h1v1h-1z M8,14h1v1h-1z M9,14h1v1h-1z M10,14h1v1h-1z M12,14h1v1h-1z M13,14h1v1h-1z M14,14h1v1h-1z M18,14h1v1h-1z M20,14h1v1h-1z M26,14h1v1h-1z M2,15h1v1h-1z M3,15h1v1h-1z M4,15h1v1h-1z M5,15h1v1h-1z M6,15h1v1h-1z M11,15h1v1h-1z M12,15h1v1h-1z M15,15h1v1h-1z M17,15h1v1h-1z M18,15h1v1h-1z M22,15h1v1h-1z M25,15h1v1h-1z M2,16h1v1h-1z M3,16h1v1h-1z M4,16h1v1h-1z M6,16h1v1h-1z M7,16h1v1h-1z M8,16h1v1h-1z M10,16h1v1h-1z M12,16h1v1h-1z M13,16h1v1h-1z M14,16h1v1h-1z M16,16h1v1h-1z M17,16h1v1h-1z M20,16h1v1h-1z M22,16h1v1h-1z M23,16h1v1h-1z M24,16h1v1h-1z M25,16h1v1h-1z M26,16h1v1h-1z M2,17h1v1h-1z M6,17h1v1h-1z M11,17h1v1h-1z M13,17h1v1h-1z M16,17h1v1h-1z M17,17h1v1h-1z M18,17h1v1h-1z M19,17h1v1h-1z M21,17h1v1h-1z M23,17h1v1h-1z M24,17h1v1h-1z M26,17h1v1h-1z M2,18h1v1h-1z M4,18h1v1h-1z M7,18h1v1h-1z M8,18h1v1h-1z M11,18h1v1h-1z M12,18h1v1h-1z M16,18h1v1h-1z M18,18h1v1h-1z M19,18h1v1h-1z M20,18h1v1h-1z M21,18h1v1h-1z M22,18h1v1h-1z M24,18h1v1h-1z M25,18h1v1h-1z M10,19h1v1h-1z M12,19h1v1h-1z M13,19h1v1h-1z M14,19h1v1h-1z M15,19h1v1h-1z M18,19h1v1h-1z M22,19h1v1h-1z M24,19h1v1h-1z M25,19h1v1h-1z M2,20h1v1h-1z M3,20h1v1h-1z M4,20h1v1h-1z M5,20h1v1h-1z M6,20h1v1h-1z M7,20h1v1h-1z M8,20h1v1h-1z M10,20h1v1h-1z M12,20h1v1h-1z M13,20h1v1h-1z M18,20h1v1h-1z M20,20h1v1h-1z M22,20h1v1h-1z M26,20h1v1h-1z M2,21h1v1h-1z M8,21h1v1h-1z M10,21h1v1h-1z M11,21h1v1h-1z M14,21h1v1h-1z M16,21h1v1h-1z M17,21h1v1h-1z M18,21h1v1h-1z M22,21h1v1h-1z M25,21h1v1h-1z M26,21h1v1h-1z M2,22h1v1h-1z M4,22h1v1h-1z M5,22h1v1h-1z M6,22h1v1h-1z M8,22h1v1h-1z M10,22h1v1h-1z M12,22h1v1h-1z M14,22h1v1h-1z M15,22h1v1h-1z M16,22h1v1h-1z M17,22h1v1h-1z M18,22h1v1h-1z M19,22h1v1h-1z M20,22h1v1h-1z M21,22h1v1h-1z M22,22h1v1h-1z M25,22h1v1h-1z M26,22h1v1h-1z M2,23h1v1h-1z M4,23h1v1h-1z M5,23h1v1h-1z M6,23h1v1h-1z M8,23h1v1h-1z M10,23h1v1h-1z M11,23h1v1h-1z M12,23h1v1h-1z M16,23h1v1h-1z M17,23h1v1h-1z M19,23h1v1h-1z M20,23h1v1h-1z M25,23h1v1h-1z M26,23h1v1h-1z M2,24h1v1h-1z M4,24h1v1h-1z M5,24h1v1h-1z M6,24h1v1h-1z M8,24h1v1h-1z M11,24h1v1h-1z M14,24h1v1h-1z M16,24h1v1h-1z M18,24h1v1h-1z M19,24h1v1h-1z M22,24h1v1h-1z M23,24h1v1h-1z M24,24h1v1h-1z M25,24h1v1h-1z M26,24h1v1h-1z M2,25h1v1h-1z M8,25h1v1h-1z M16,25h1v1h-1z M21,25h1v1h-1z M22,25h1v1h-1z M24,25h1v1h-1z M25,25h1v1h-1z M26,25h1v1h-1z M2,26h1v1h-1z M3,26h1v1h-1z M4,26h1v1h-1z M5,26h1v1h-1z M6,26h1v1h-1z M7,26h1v1h-1z M8,26h1v1h-1z M10,26h1v1h-1z M11,26h1v1h-1z M12,26h1v1h-1z M15,26h1v1h-1z M16,26h1v1h-1z M18,26h1v1h-1z M23,26h1v1h-1z M26,26h1v1h-1z"/></svg>
+            <div>
+              <div class="text-xs font-bold" style="color:#34d399">👤 Mi CV / Portafolio</div>
+              <div class="text-[10.5px] font-mono text-[var(--muted-foreground)] mt-0.5">thcookieh.dev ↗</div>
+              <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">Proyectos y contacto</div>
+            </div>
+          </a>
+        </div>
+
+        <p class="text-[11px] text-[var(--muted-foreground)] text-center">
+          QR vectoriales integrados (funcionan <strong>sin internet</strong>). En Hugging Face están: <code>qwen35-9b</code> · <code>gemma4-e4b</code> · <code>llama31-8b</code> · <code>deepseek-v2-16b-moe</code>.
+        </p>
+      </section>
+
+      <!-- SLIDE 16: CIERRE -->
+      <section class="slide flex-col justify-center gap-6 text-center items-center" data-slide="15">
+        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Conclusión</div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-2xl leading-tight">
+          Mezcla. Decide. Gira. Responde.
+        </h2>
+        <p class="text-sm sm:text-lg text-[var(--muted-foreground)] max-w-xl leading-relaxed">
+          Una IA no es magia negra: es un proceso observable estación por estación. No todas piensan igual, pero casi todas deciden antes de hablar. Y mientras sepamos mirar adentro, yo duermo tranquilo.
+        </p>
+        <div class="pt-3 flex flex-wrap justify-center gap-2 text-xs">
+          <span class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] font-mono">4 arquitecturas · 6 tareas · 24 barridos</span>
+          <a href="https://github.com/christopherorea/local-decision-probe" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)] font-mono">github.com/christopherorea/local-decision-probe ↗</a>
+          <a href="https://huggingface.co/GalletaFeliz" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)] font-mono">huggingface.co/GalletaFeliz ↗</a>
+          <a href="https://thcookieh.dev" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] hover:border-[#34d399] font-mono">thcookieh.dev ↗</a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- CONTROLES DE NAVEGACIÓN INFERIORES -->
+    <footer class="flex items-center justify-between gap-3 px-1">
+      <button id="prevBtn" type="button" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] disabled:opacity-40">
+        ← Anterior
+      </button>
+      <div id="dots" class="flex items-center gap-1.5"></div>
+      <button id="nextBtn" type="button" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40">
+        Siguiente →
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const total = slides.length;
+    let current = 0;
+
+    const dotsEl = document.getElementById("dots");
+    dotsEl.innerHTML = slides.map((_, i) =>
+      `<button type="button" data-go="${i}" aria-label="Ir a diapositiva ${i + 1}" class="w-2.5 h-2.5 rounded-full transition-all" style="background:${i === 0 ? "var(--primary)" : "var(--border)"}"></button>`
+    ).join("");
+
+    function goTo(idx) {
+      current = Math.max(0, Math.min(total - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("active", i === current));
+      document.getElementById("slideCounter").textContent = `${current + 1} / ${total}`;
+      document.getElementById("progressBar").style.width = `${((current + 1) / total) * 100}%`;
+      document.getElementById("prevBtn").disabled = current === 0;
+      document.getElementById("nextBtn").disabled = current === total - 1;
+      dotsEl.querySelectorAll("button").forEach((b, i) => {
+        b.style.background = i === current ? "var(--primary)" : "var(--border)";
+        b.style.transform = i === current ? "scale(1.25)" : "scale(1)";
+      });
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => goTo(current - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => goTo(current + 1));
+    dotsEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => goTo(Number(b.dataset.go))));
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goTo(current + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1); }
+      if (e.key.toLowerCase() === "f") toggleFs();
+    });
+
+    function toggleFs() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+    document.getElementById("fsBtn").addEventListener("click", toggleFs);
+
+    // Demo interactiva de la slide 7
+    document.querySelectorAll(".word-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("blankWord").textContent = btn.dataset.word;
+        document.querySelectorAll(".word-btn").forEach(b => {
+          b.style.borderColor = b === btn ? "var(--primary)" : "var(--border)";
+          b.style.fontWeight = b === btn ? "700" : "400";
+        });
+      });
+    });
+
+    goTo(0);
+  </script>
+</body>
+</html>
