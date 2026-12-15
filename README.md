@@ -54,3 +54,9 @@ python generar_diagrama_simple.py
 ```
 
 Para solo explorar los resultados sin volver a correr el modelo, abre `explorador_interactivo_gguf.html` en tu navegador.
+
+---
+
+## Proyecto hermano (aplicación práctica en GPU)
+
+- **[`local-decision-probe`](https://github.com/christopherorea/local-decision-probe)** — toma este hallazgo y lo pone a prueba como un clasificador tipado estilo *mini-Jev* en **RTX 5050 (PyTorch CUDA)**, comparando `L0, L4, L8, L12, L16, L20, L24, L28 y L32` en 3 tareas reales (`routing`, `domain_hard_ood`, `risk_binary`). Resultado clave: **`L20`** supera a `L24` y `L32` en robustez de decisión (`~106 ms/texto`), mientras **`L16`** lidera detección OOD (`AUROC 0.954`).
