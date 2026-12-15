@@ -474,71 +474,116 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <!-- Llama SVG: explosión de norma -->
           <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
-            <div class="text-sm font-bold" style="color:#34d399">Llama 3.1 · Fuerza del vector (norma)</div>
-            <svg viewBox="0 0 300 135" class="w-full h-auto" role="img" aria-label="Crecimiento de la norma en Llama 3.1">
-              <rect x="20" y="102" width="42" height="6" rx="3" fill="#34d399" fill-opacity="0.5"/>
-              <rect x="88" y="96" width="42" height="12" rx="3" fill="#34d399" fill-opacity="0.65"/>
-              <rect x="156" y="83" width="42" height="25" rx="3" fill="#34d399" fill-opacity="0.8"/>
-              <rect x="224" y="14" width="42" height="94" rx="4" fill="#f43f5e"/>
-              <text x="41" y="96" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">2.3</text>
-              <text x="109" y="90" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">11.3</text>
-              <text x="177" y="77" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">26.7</text>
-              <text x="245" y="10" font-size="10.5" font-weight="800" fill="#f43f5e" text-anchor="middle">134.8 (~60×)</text>
-              <text x="41" y="124" font-size="10" fill="currentColor" fill-opacity="0.65" text-anchor="middle">L4</text>
-              <text x="109" y="124" font-size="10" fill="currentColor" fill-opacity="0.65" text-anchor="middle">L16</text>
-              <text x="177" y="124" font-size="10" fill="currentColor" fill-opacity="0.65" text-anchor="middle">L24</text>
-              <text x="245" y="124" font-size="10" fill="#f43f5e" font-weight="700" text-anchor="middle">L32</text>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="text-sm font-bold" style="color:#34d399">Llama 3.1 · Volumen de la señal</div>
+              <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" style="background:rgba(244,63,94,0.16);color:#f43f5e;border:1px solid rgba(244,63,94,0.4)">Más alto = más ruido</span>
+            </div>
+            <svg viewBox="0 0 300 145" class="w-full h-auto" role="img" aria-label="Crecimiento del volumen de señal (norma L2) en Llama 3.1">
+              <text x="150" y="11" font-size="9.2" fill="currentColor" fill-opacity="0.6" text-anchor="middle">Estas barras NO son acierto: son la fuerza del vector</text>
+              <line x1="14" y1="112" x2="286" y2="112" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+              <rect x="22" y="106" width="44" height="6" rx="2" fill="#34d399"/>
+              <rect x="92" y="99" width="44" height="13" rx="3" fill="#2dd4bf" fill-opacity="0.85"/>
+              <rect x="162" y="87" width="44" height="25" rx="3" fill="#fbbf24" fill-opacity="0.9"/>
+              <rect x="232" y="28" width="44" height="84" rx="4" fill="#f43f5e"/>
+              <text x="44" y="100" font-size="10" font-weight="700" fill="#34d399" text-anchor="middle">2.3</text>
+              <text x="114" y="93" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">11.3</text>
+              <text x="184" y="81" font-size="10" font-weight="700" fill="#fbbf24" text-anchor="middle">26.7</text>
+              <text x="254" y="23" font-size="9.8" font-weight="800" fill="#f43f5e" text-anchor="middle">134.8 (60×)</text>
+              <text x="44" y="129" font-size="9.8" fill="#34d399" font-weight="700" text-anchor="middle">L4 (77%) ✓</text>
+              <text x="114" y="129" font-size="9.8" fill="currentColor" fill-opacity="0.65" text-anchor="middle">L16</text>
+              <text x="184" y="129" font-size="9.8" fill="currentColor" fill-opacity="0.65" text-anchor="middle">L24</text>
+              <text x="254" y="129" font-size="9.8" fill="#f43f5e" font-weight="700" text-anchor="middle">L32 (66%) ↓</text>
             </svg>
-            <p class="text-xs text-[var(--muted-foreground)]">Entiende todo en <strong>L4–L12</strong> (14,336 neuronas siempre activas). Luego el vector crece <strong>~60×</strong> para elegir la palabra final y aplasta las clases.</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Con señal <strong>baja</strong> (L4–L12) las ideas están limpias y acierta <strong>77%</strong>. Al final el vector grita <strong>~60× más fuerte</strong> para elegir la palabra y tapa las categorías (<strong>66%</strong>).</p>
           </div>
 
-          <!-- DeepSeek SVG: grilla 64 expertos, 6 activos -->
+          <!-- DeepSeek SVG: grilla real 8×8 = 64 expertos, 6 activos -->
           <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
-            <div class="text-sm font-bold" style="color:#f97316">DeepSeek MoE · 6 activos de 64 expertos</div>
-            <svg viewBox="0 0 300 135" class="w-full h-auto" role="img" aria-label="6 expertos activos de 64 en cada capa de DeepSeek V2">
-              <!-- 8×8 grid of experts (6 highlighted in orange) -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="text-sm font-bold" style="color:#f97316">DeepSeek MoE · 64 especialistas</div>
+              <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" style="background:rgba(249,115,22,0.16);color:#f97316;border:1px solid rgba(249,115,22,0.4)">Más pasos = mejor</span>
+            </div>
+            <svg viewBox="0 0 300 145" class="w-full h-auto" role="img" aria-label="Grilla real de 8 por 8 igual a 64 expertos en DeepSeek V2, con 6 naranjas activos y 2 fijos">
+              <!-- 8×8 grid of 64 experts (6 highlighted in orange) -->
               <g>
-                <rect x="34" y="10" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="64" y="10" width="22" height="12" rx="3" fill="#f97316"/>
-                <rect x="94" y="10" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="124" y="10" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="154" y="10" width="22" height="12" rx="3" fill="#f97316"/>
-                <rect x="184" y="10" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="214" y="10" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="244" y="10" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-
-                <rect x="34" y="28" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="64" y="28" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="94" y="28" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="124" y="28" width="22" height="12" rx="3" fill="#f97316"/>
-                <rect x="154" y="28" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="184" y="28" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="214" y="28" width="22" height="12" rx="3" fill="#f97316"/>
-                <rect x="244" y="28" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-
-                <rect x="34" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="64" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="94" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="124" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="154" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="184" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="214" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="244" y="46" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-
-                <rect x="34" y="64" width="22" height="12" rx="3" fill="#f97316"/>
-                <rect x="64" y="64" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="94" y="64" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="124" y="64" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="154" y="64" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="184" y="64" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
-                <rect x="214" y="64" width="22" height="12" rx="3" fill="#f97316"/>
-                <rect x="244" y="64" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+                <!-- Row 0 -->
+                <rect x="41" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="69" y="6" width="22" height="7" rx="2" fill="#f97316"/>
+                <rect x="97" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="125" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="181" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="209" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="237" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <!-- Row 1 -->
+                <rect x="41" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="69" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="97" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="125" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="181" y="17" width="22" height="7" rx="2" fill="#f97316"/>
+                <rect x="209" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="237" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <!-- Row 2 -->
+                <rect x="41" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="69" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="97" y="28" width="22" height="7" rx="2" fill="#f97316"/>
+                <rect x="125" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="181" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="209" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="237" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <!-- Row 3 -->
+                <rect x="41" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="69" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="97" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="125" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="181" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="209" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="237" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <!-- Row 4 -->
+                <rect x="41" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="69" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="97" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="125" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="181" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="209" y="50" width="22" height="7" rx="2" fill="#f97316"/>
+                <rect x="237" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <!-- Row 5 -->
+                <rect x="41" y="61" width="22" height="7" rx="2" fill="#f97316"/>
+                <rect x="69" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="97" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="125" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="181" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="209" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="237" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <!-- Row 6 -->
+                <rect x="41" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="69" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="97" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="125" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="72" width="22" height="7" rx="2" fill="#f97316"/>
+                <rect x="181" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="209" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="237" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <!-- Row 7 -->
+                <rect x="41" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="69" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="97" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="125" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="153" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="181" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="209" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="237" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
               </g>
-              <rect x="34" y="92" width="232" height="18" rx="4" fill="#f97316" fill-opacity="0.22" stroke="#f97316"/>
-              <text x="150" y="105" font-size="10.5" font-weight="700" fill="#f97316" text-anchor="middle">+ 2 expertos compartidos siempre activos</text>
-              <text x="150" y="126" font-size="10" fill="currentColor" fill-opacity="0.65" text-anchor="middle">48.9% → 60.8% → 67.8% → 70.0% (L27: 72.2%)</text>
+              <rect x="41" y="97" width="218" height="18" rx="4" fill="#f97316" fill-opacity="0.2" stroke="#f97316"/>
+              <text x="150" y="109.5" font-size="9.5" font-weight="700" fill="#f97316" text-anchor="middle">6 naranjas activos de 64 + 2 fijos</text>
+              <text x="150" y="131" font-size="9.8" font-weight="700" fill="currentColor" fill-opacity="0.85" text-anchor="middle">Acierto: 48.9% → 60.8% → 67.8% → 72.2% ✓</text>
             </svg>
-            <p class="text-xs text-[var(--muted-foreground)]">La capa 1 acomoda la entrada. Luego cada capa llama a <strong>otros 6 especialistas chicos</strong>: la idea mejora paso a paso hasta el final.</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Cada cajita es un especialista chico (<strong>8×8 = 64</strong>). En cada capa solo despiertan <strong>6 naranjas + 2 fijos</strong>, así que la idea mejora paso a paso hasta el final.</p>
           </div>
         </div>
       </section>
