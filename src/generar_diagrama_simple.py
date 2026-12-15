@@ -1,4 +1,4 @@
-﻿"""Genera una versiÃ³n limpia, simÃ©trica y fÃ¡cil de leer del hallazgo interno del GGUF."""
+"""Genera una versiÃ³n limpia, simÃ©trica y fÃ¡cil de leer del hallazgo interno del GGUF."""
 
 from __future__ import annotations
 
