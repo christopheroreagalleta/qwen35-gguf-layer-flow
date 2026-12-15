@@ -441,6 +441,76 @@
         </div>
       </section>
 
+      <!-- SLIDE 9B: ANÁLISIS DE LA CAPA 0 (EMBEDDING) -->
+      <section class="slide flex-col justify-center gap-4" data-slide="layer0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest" style="color:#f43f5e">Parte 2 · La llaga que nadie mira</div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              En la Capa 0 (embedding), todos empatan en azar
+            </h2>
+          </div>
+          <span class="text-[11px] font-bold px-3 py-1 rounded-full" style="background:rgba(244,63,94,0.14);color:#f43f5e;border:1px solid rgba(244,63,94,0.35)">
+            Sólido = Capa 0 · Punteado = mejor etapa
+          </span>
+        </div>
+
+        <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)]">
+          <svg viewBox="0 0 640 168" class="w-full h-auto" role="img" aria-label="Comparación de Capa 0 de embedding contra la mejor etapa en los 4 modelos">
+            <!-- Ejes de referencia -->
+            <line x1="150" y1="14" x2="150" y2="140" stroke="currentColor" stroke-opacity="0.18"/>
+            <line x1="360" y1="10" x2="360" y2="140" stroke="#f43f5e" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="570" y1="14" x2="570" y2="140" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4"/>
+            <text x="150" y="156" font-size="9.5" fill="currentColor" fill-opacity="0.55" text-anchor="middle">0%</text>
+            <text x="360" y="156" font-size="9.5" font-weight="800" fill="#f43f5e" text-anchor="middle">50% (azar)</text>
+            <text x="570" y="156" font-size="9.5" fill="currentColor" fill-opacity="0.55" text-anchor="middle">100%</text>
+
+            <!-- Qwen: 48.9% -> 89.4% -->
+            <text x="140" y="34" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="end">Qwen 3.5</text>
+            <rect x="150" y="20" width="375" height="20" rx="5" fill="#38bdf8" fill-opacity="0.15" stroke="#38bdf8" stroke-dasharray="4 3"/>
+            <rect x="150" y="20" width="205" height="20" rx="5" fill="#38bdf8"/>
+            <text x="348" y="34" font-size="9.8" font-weight="800" fill="#0b0f19" text-anchor="end">48.9%</text>
+            <text x="532" y="34" font-size="10.2" font-weight="800" fill="#38bdf8">→ 89.4%</text>
+
+            <!-- Gemma: 47.8% -> 86.6% -->
+            <text x="140" y="66" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="end">Gemma 4</text>
+            <rect x="150" y="52" width="364" height="20" rx="5" fill="#a78bfa" fill-opacity="0.15" stroke="#a78bfa" stroke-dasharray="4 3"/>
+            <rect x="150" y="52" width="201" height="20" rx="5" fill="#a78bfa"/>
+            <text x="344" y="66" font-size="9.8" font-weight="800" fill="#0b0f19" text-anchor="end">47.8%</text>
+            <text x="521" y="66" font-size="10.2" font-weight="800" fill="#a78bfa">→ 86.6%</text>
+
+            <!-- Llama: 48.8% -> 77.2% -->
+            <text x="140" y="98" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="end">Llama 3.1</text>
+            <rect x="150" y="84" width="324" height="20" rx="5" fill="#34d399" fill-opacity="0.15" stroke="#34d399" stroke-dasharray="4 3"/>
+            <rect x="150" y="84" width="205" height="20" rx="5" fill="#34d399"/>
+            <text x="348" y="98" font-size="9.8" font-weight="800" fill="#0b0f19" text-anchor="end">48.8%</text>
+            <text x="481" y="98" font-size="10.2" font-weight="800" fill="#34d399">→ 77.2%</text>
+
+            <!-- DeepSeek: 48.9% -> 70.0% -->
+            <text x="140" y="130" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="end">DeepSeek MoE</text>
+            <rect x="150" y="116" width="294" height="20" rx="5" fill="#f97316" fill-opacity="0.15" stroke="#f97316" stroke-dasharray="4 3"/>
+            <rect x="150" y="116" width="205" height="20" rx="5" fill="#f97316"/>
+            <text x="348" y="130" font-size="9.8" font-weight="800" fill="#0b0f19" text-anchor="end">48.9%</text>
+            <text x="451" y="130" font-size="10.2" font-weight="800" fill="#f97316">→ 70.0%</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-2xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="text-xs font-bold">📖 Por qué empatan (~48–49%)</div>
+            <p class="text-[11.5px] text-[var(--muted-foreground)] leading-relaxed">
+              La Capa 0 es solo un diccionario: convierte cada palabra suelta a números, <strong>sin cruzar contexto</strong>. Todavía no sabe quién hace qué.
+            </p>
+          </div>
+          <div class="rounded-2xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="text-xs font-bold">⚠️ Por qué es una llaga en la industria</div>
+            <p class="text-[11.5px] text-[var(--muted-foreground)] leading-relaxed">
+              Confiar solo en embeddings crudos deja ciego a un filtro de seguridad o enrutador. La capacidad de decidir <strong>nace después</strong>, al mezclar contexto.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <!-- SLIDE 10: REPLICACIÓN EN 4 ARQUITECTURAS (GRÁFICA DE BARRAS SVG) -->
       <section class="slide flex-col justify-center gap-4" data-slide="9">
         <div class="flex flex-wrap items-center justify-between gap-2">
