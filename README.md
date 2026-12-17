@@ -59,7 +59,7 @@ Para solo explorar los resultados sin volver a correr el modelo, abre `docs/expl
 
 ## Proyecto hermano (suite multi-modelo y benchmarks públicos)
 
-- **[`local-decision-probe`](https://github.com/christopherorea/local-decision-probe)** — suite reproducible (`n` arquitecturas × `m` benchmarks públicos e internos) en **RTX 5050 (PyTorch CUDA)**. Ver el **[Leaderboard completo (`6` tareas × `2` arquitecturas)](https://github.com/christopherorea/local-decision-probe/blob/main/results/comparison/LEADERBOARD.md)**.
+- **[`local-decision-probe`](https://github.com/christopheroreagalleta/local-decision-probe)** — suite reproducible (`n` arquitecturas × `m` benchmarks públicos e internos) en **RTX 5050 (PyTorch CUDA)**. Ver el **[Leaderboard completo (`6` tareas × `2` arquitecturas)](https://github.com/christopheroreagalleta/local-decision-probe/blob/main/results/comparison/LEADERBOARD.md)**.
 - **Resultados destacados en `Qwen 3.5 9B` (`32L`) vs `Gemma 4 E4B` (`42L`):**
   - `deepset/prompt-injections`: Qwen **`L20` `98.3%`** (`L32`: `95.7%`) · Gemma **`L24` `95.7%`** (`L42`: `80.2%`, **`-15.5 pts`**)
   - `sst2` (sentimiento): Qwen **`L16` `89.5%`** (`L32`: `85.0%`) · Gemma **`L24` `87.0%`** (`L42`: `56.5%`, **`-30.5 pts`**)
