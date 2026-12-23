@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Destripé una IA y esto fue lo que encontré</title>
+  <title>I Dissected an AI — Here's What I Found</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .slide { display: none; animation: fadeSlide 0.35s ease; }
@@ -54,108 +54,111 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-6">
   <div id="deck" class="max-w-5xl mx-auto flex flex-col gap-3 min-w-0">
 
-    <!-- BARRA SUPERIOR DE PROGRESO -->
+    <!-- TOP PROGRESS BAR -->
     <header class="flex flex-wrap items-center justify-between gap-2 px-1">
       <div class="flex items-center gap-2 text-xs font-medium text-[var(--muted-foreground)]">
-        <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">Historia real · 3 min</span>
-        <span>Qué hay dentro de la caja</span>
+        <span data-i18n="hdr_badge" class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">True story · 3 min</span>
+        <span data-i18n="hdr_sub">What's inside the box</span>
       </div>
       <div class="flex items-center gap-2">
-        <span id="slideCounter" class="text-xs font-mono font-semibold text-[var(--muted-foreground)]">1 / 14</span>
-        <button id="fsBtn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">
-          Pantalla completa
+        <span id="slideCounter" class="text-xs font-mono font-semibold text-[var(--muted-foreground)]">1 / 19</span>
+        <button id="langBtn" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]" title="Switch language (EN / ES)">
+          🌐 ES
+        </button>
+        <button id="fsBtn" type="button" data-i18n="fs_btn" class="text-xs font-medium px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">
+          Fullscreen
         </button>
       </div>
     </header>
     <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
-      <div id="progressBar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width:11.1%"></div>
+      <div id="progressBar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width:5.26%"></div>
     </div>
 
-    <!-- ESCENARIO PRINCIPAL DE DIAPOSITIVAS -->
+    <!-- MAIN SLIDE STAGE -->
     <main class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-10 min-h-[470px] sm:min-h-[520px] flex flex-col justify-center">
 
-      <!-- SLIDE 1: PORTADA -->
+      <!-- SLIDE 1: COVER -->
       <section class="slide active flex-col justify-center gap-6" data-slide="0">
-        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">
-          Un experimento en una laptop común
+        <div data-i18n="s1_eyebrow" class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">
+          An experiment on an everyday laptop
         </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl">
-          Destripé una IA y esto fue lo que encontré
+        <h1 data-i18n="s1_h1" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl">
+          I Dissected an AI — Here's What I Found
         </h1>
-        <p class="text-sm sm:text-lg text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
-          Hace poco, el líder de una de las empresas de IA más grandes del mundo dijo algo sorprendente: <em>«No sabemos del todo cómo funcionan por dentro»</em>. Así que decidí abrir una en mi propia computadora para verlo con datos reales.
+        <p data-i18n="s1_p" class="text-sm sm:text-lg text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
+          Not long ago, the leader of one of the world's largest AI labs said something surprising: <em>"We don't fully understand how they work inside."</em> So I decided to open one up on my own laptop and inspect it with real data.
         </p>
         <div class="pt-2 flex flex-wrap gap-2 text-xs text-[var(--muted-foreground)]">
-          <span class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)]">Sin fórmulas complicadas</span>
-          <span class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)]">Basado en 32 etapas reales</span>
-          <span class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)]">Usa las flechas ← → para avanzar</span>
+          <span data-i18n="s1_t1" class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)]">No heavy math</span>
+          <span data-i18n="s1_t2" class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)]">Based on 32 real layers</span>
+          <span data-i18n="s1_t3" class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)]">Use ← → arrow keys to navigate</span>
         </div>
       </section>
 
-      <!-- SLIDE 2: EL MISTERIO -->
+      <!-- SLIDE 2: THE MYSTERY -->
       <section class="slide flex-col justify-center gap-7" data-slide="1">
         <div class="space-y-2">
-          <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">El punto de partida</div>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">Para casi todos, la IA parece una caja mágica</h2>
-          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
-            Escribes una frase, esperas un parpadeo y aparece una respuesta coherente. Como no vemos el proceso intermedio, es fácil imaginar que hay «alguien» pensando ahí adentro.
+          <div data-i18n="s2_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">Starting point</div>
+          <h2 data-i18n="s2_h2" class="text-2xl sm:text-4xl font-bold tracking-tight">To most people, AI looks like a magic box</h2>
+          <p data-i18n="s2_p" class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
+            You type a sentence, wait a blink, and a coherent answer appears. Because we never see the steps in between, it's easy to imagine "someone" thinking inside.
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-center pt-2">
           <div class="sm:col-span-2 rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] text-center space-y-1">
-            <div class="text-xs font-semibold text-[var(--muted-foreground)]">TÚ ESCRIBES</div>
-            <div class="text-sm sm:text-base font-semibold">«Hola, ¿cómo va el proyecto?»</div>
+            <div data-i18n="s2_you" class="text-xs font-semibold text-[var(--muted-foreground)]">YOU TYPE</div>
+            <div data-i18n="s2_q" class="text-sm sm:text-base font-semibold">"Hi, how is the project going?"</div>
           </div>
           <div class="flex flex-col items-center justify-center py-2">
             <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-extrabold border-2 border-[var(--primary)] bg-[var(--secondary)] text-[var(--primary)]">
               ?
             </div>
-            <div class="text-xs text-[var(--muted-foreground)] mt-1.5">32 etapas ocultas</div>
+            <div data-i18n="s2_mid" class="text-xs text-[var(--muted-foreground)] mt-1.5">32 hidden layers</div>
           </div>
           <div class="sm:col-span-2 rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] text-center space-y-1">
-            <div class="text-xs font-semibold text-[var(--muted-foreground)]">LA IA RESPONDE</div>
-            <div class="text-sm sm:text-base font-semibold">«Todo muy bien, ¿qué necesitas?»</div>
+            <div data-i18n="s2_ai" class="text-xs font-semibold text-[var(--muted-foreground)]">AI REPLIES</div>
+            <div data-i18n="s2_a" class="text-sm sm:text-base font-semibold">"Everything's on track — what do you need?"</div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 3: EL EXPERIMENTO -->
+      <!-- SLIDE 3: THE EXPERIMENT -->
       <section class="slide flex-col justify-center gap-6" data-slide="2">
         <div class="space-y-2">
-          <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">Cómo lo abrí</div>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">No usé un supercomputador. Solo curiosidad y 36 frases.</h2>
-          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
-            Tomé un modelo abierto (<strong>Qwen 3.5</strong>) en una tarjeta gráfica accesible (<strong>RTX 5050</strong>) y guardé una «fotografía» de lo que ocurría en cada una de sus <strong>32 etapas internas</strong>.
+          <div data-i18n="s3_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">How I opened it</div>
+          <h2 data-i18n="s3_h2" class="text-2xl sm:text-4xl font-bold tracking-tight">No supercomputer. Just curiosity and 36 prompts.</h2>
+          <p data-i18n="s3_p" class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
+            I loaded an open-weight model (<strong>Qwen 3.5</strong>) on a consumer laptop GPU (<strong>RTX 5050, 8 GB</strong>) and captured a snapshot of what happened inside each of its <strong>32 internal layers</strong>.
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
           <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
             <span class="inline-block w-3 h-3 rounded-full" style="background:var(--chart-1)"></span>
-            <div class="text-base font-bold">12 frases de Código</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Líneas de programación como las que usa un ingeniero todos los días.</p>
+            <div data-i18n="s3_c1_t" class="text-base font-bold">12 Code prompts</div>
+            <p data-i18n="s3_c1_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">Everyday programming lines engineers write in production.</p>
           </div>
           <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
             <span class="inline-block w-3 h-3 rounded-full" style="background:var(--chart-2)"></span>
-            <div class="text-base font-bold">12 frases de Plática</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Conversaciones normales en español: saludos, pausas y reuniones.</p>
+            <div data-i18n="s3_c2_t" class="text-base font-bold">12 Casual Chat prompts</div>
+            <p data-i18n="s3_c2_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">Normal Spanish dialog: greetings, pauses, and team meetings.</p>
           </div>
           <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
             <span class="inline-block w-3 h-3 rounded-full" style="background:var(--chart-3)"></span>
-            <div class="text-base font-bold">12 frases de Matemáticas</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Explicaciones de probabilidad y estadística escritas en español.</p>
+            <div data-i18n="s3_c3_t" class="text-base font-bold">12 Math prompts</div>
+            <p data-i18n="s3_c3_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">Probability and statistics explanations written in Spanish.</p>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 3B: EL MÉTODO EN 4 PASOS -->
+      <!-- SLIDE 3B: THE 4-STEP METHOD -->
       <section class="slide flex-col justify-center gap-5" data-slide="method">
         <div class="space-y-2">
-          <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">El método · Sin caja negra</div>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">Cómo medí cada capa en 4 pasos</h2>
-          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
-            No reentrené la IA ni cambié su cerebro. Solo puse un «estetoscopio» en cada estación para escuchar cuándo ya tenía la respuesta.
+          <div data-i18n="sm_eyebrow" class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">The method · No black box</div>
+          <h2 data-i18n="sm_h2" class="text-2xl sm:text-4xl font-bold tracking-tight">How I measured every layer in 4 steps</h2>
+          <p data-i18n="sm_p" class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
+            I didn't retrain the AI or alter its weights. I just placed a "stethoscope" at each station to listen for when it already knew the answer.
           </p>
         </div>
 
@@ -165,29 +168,29 @@
               <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold" style="background:rgba(56,189,248,0.16);color:#38bdf8">1</span>
               <span class="text-[10px] font-mono text-[var(--muted-foreground)]">GGUF</span>
             </div>
-            <div class="text-sm font-bold">Abrir el archivo</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Leí directamente los pesos del modelo local (sin APIs ni nube) y pasé cada frase capa por capa.
+            <div data-i18n="sm_1_t" class="text-sm font-bold">Read the weights</div>
+            <p data-i18n="sm_1_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Read local <code>.gguf</code> weights directly (no cloud APIs) and streamed each prompt layer by layer.
             </p>
           </div>
           <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
             <div class="flex items-center justify-between">
               <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold" style="background:rgba(167,139,250,0.16);color:#a78bfa">2</span>
-              <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Control</span>
+              <span data-i18n="sm_2_b" class="text-[10px] font-mono text-[var(--muted-foreground)]">Sanity</span>
             </div>
-            <div class="text-sm font-bold">Prueba de sanidad</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Antes de medir nada, validé que cada lector respondiera bien: <em>«The capital of France is»</em> → <strong>Paris</strong>.
+            <div data-i18n="sm_2_t" class="text-sm font-bold">Sanity check</div>
+            <p data-i18n="sm_2_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Before measuring anything, verified every extractor answered: <em>"The capital of France is"</em> → <strong>Paris</strong>.
             </p>
           </div>
           <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
             <div class="flex items-center justify-between">
               <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold" style="background:rgba(52,211,153,0.16);color:#34d399">3</span>
-              <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Activaciones</span>
+              <span data-i18n="sm_3_b" class="text-[10px] font-mono text-[var(--muted-foreground)]">States</span>
             </div>
-            <div class="text-sm font-bold">Foto por etapa</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Guardé los números internos que salen de cada capa (<em>hidden states</em>) mientras el modelo lee la frase.
+            <div data-i18n="sm_3_t" class="text-sm font-bold">Layer snapshots</div>
+            <p data-i18n="sm_3_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Saved the internal vectors leaving each layer (<em>hidden states</em>) as the model read the prompt.
             </p>
           </div>
           <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
@@ -195,298 +198,289 @@
               <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold" style="background:rgba(249,115,22,0.16);color:#f97316">4</span>
               <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Probe</span>
             </div>
-            <div class="text-sm font-bold">Juez ligero</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Entrené un clasificador simple por capa (con datos separados de prueba). Donde más acierta = la idea ya está lista.
+            <div data-i18n="sm_4_t" class="text-sm font-bold">Lightweight judge</div>
+            <p data-i18n="sm_4_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Trained a simple linear probe per layer (with held-out test splits). Peak score = the idea is already formed.
             </p>
           </div>
         </div>
 
-        <p class="text-xs text-[var(--muted-foreground)] text-center">
-          Todo corrió en local (<strong>RTX 5050</strong> · Python, PyTorch y NumPy) sobre <strong>4 modelos abiertos</strong> y <strong>6 tareas</strong> (3 internas + 3 benchmarks públicos).
+        <p data-i18n="sm_foot" class="text-xs text-[var(--muted-foreground)] text-center">
+          Everything ran locally (<strong>RTX 5050</strong> · Python, PyTorch &amp; NumPy) across <strong>4 open-weight models</strong> and <strong>6 tasks</strong> (3 internal + 3 public benchmarks).
         </p>
       </section>
 
-      <!-- SLIDE 4: ETAPAS 1-8 MEZCLA -->
+      <!-- SLIDE 4: LAYERS 1-8 MIX -->
       <section class="slide flex-col justify-center gap-6" data-slide="3">
         <div class="space-y-2">
-          <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--chart-1)">Acto 1 · Etapas 1 a 8</div>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">Primera sorpresa: al principio NO ordena. ¡Revuelve!</h2>
-          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
-            Uno pensaría que apenas lee la frase la guarda en una carpeta limpia. Pasa al revés: desarma las palabras y reparte la señal por todas partes. En la etapa 8, <strong>código, plática y matemáticas caen encimados</strong>.
+          <div data-i18n="s4_eyebrow" class="text-xs font-semibold uppercase tracking-widest" style="color:var(--chart-1)">Act 1 · Layers 1 to 8</div>
+          <h2 data-i18n="s4_h2" class="text-2xl sm:text-4xl font-bold tracking-tight">First surprise: at the start it DOESN'T sort. It scrambles!</h2>
+          <p data-i18n="s4_p" class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
+            You'd expect it to file each sentence into a clean folder right away. The opposite happens: it unpacks words and spreads the signal everywhere. At layer 8, <strong>code, dialog, and math overlap</strong>.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           <div class="md:col-span-7 bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-4 space-y-2">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-[11px] font-bold text-[var(--muted-foreground)]">Concentración de energía en pocas neuronas (Qwen 3.5)</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(56,189,248,0.14);color:var(--chart-1)">↓ Más bajo = más mezclado</span>
+              <span data-i18n="s4_g_t" class="text-[11px] font-bold text-[var(--muted-foreground)]">Energy concentration in top neurons (Qwen 3.5)</span>
+              <span data-i18n="s4_g_b" class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(56,189,248,0.14);color:var(--chart-1)">↓ Lower = more mixed</span>
             </div>
-            <svg viewBox="0 0 520 192" class="w-full h-auto block" role="img" aria-label="Curva de concentración de energía con foco en etapas 1 a 8">
+            <svg viewBox="0 0 520 192" class="w-full h-auto block" role="img" aria-label="Energy concentration curve highlighting layers 1 to 8">
               <rect x="64" y="20" width="112" height="130" fill="var(--chart-1)" fill-opacity="0.14" rx="6" />
-              <!-- Eje Y guía -->
               <line x1="64" y1="20" x2="64" y2="150" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
-              <text x="58" y="29" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Enfocado</text>
+              <text data-i18n="svg_focused" x="58" y="29" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Focused</text>
               <text x="58" y="39" text-anchor="end" font-size="9" fill="var(--muted-foreground)">↑</text>
               <text x="58" y="139" text-anchor="end" font-size="9" fill="var(--muted-foreground)">↓</text>
-              <text x="58" y="149" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Mezclado</text>
-              <!-- Eje X -->
+              <text data-i18n="svg_mixed" x="58" y="149" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Mixed</text>
               <line x1="64" y1="150" x2="496" y2="150" stroke="var(--border)" stroke-width="1" />
               <path d="M64,66 L108,90 L142,110 L176,115 L222,112 L274,104 L326,78 L376,38 L432,38 L492,34" fill="none" stroke="var(--chart-1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
               <circle cx="176" cy="115" r="7" fill="var(--chart-1)" stroke="var(--card)" stroke-width="2.5" />
-              <text x="120" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--chart-1)">Etapas 1–8</text>
-              <text x="176" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--foreground)">35% (todo revuelto)</text>
-              <text x="64" y="169" text-anchor="start" font-size="11" fill="var(--muted-foreground)">Etapa 1</text>
-              <text x="280" y="184" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">Recorrido dentro del modelo (entrada → respuesta)</text>
-              <text x="496" y="169" text-anchor="end" font-size="11" fill="var(--muted-foreground)">Etapa 32 →</text>
+              <text data-i18n="s4_svg_l" x="120" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--chart-1)">Layers 1–8</text>
+              <text data-i18n="s4_svg_v" x="176" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--foreground)">35% (all scrambled)</text>
+              <text data-i18n="svg_l1" x="64" y="169" text-anchor="start" font-size="11" fill="var(--muted-foreground)">Layer 1</text>
+              <text data-i18n="svg_path" x="280" y="184" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">Path inside the model (input → answer)</text>
+              <text data-i18n="svg_l32" x="496" y="169" text-anchor="end" font-size="11" fill="var(--muted-foreground)">Layer 32 →</text>
             </svg>
           </div>
           <div class="md:col-span-5 rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
             <div class="text-4xl font-extrabold font-mono" style="color:var(--chart-1)">35%</div>
-            <div class="text-sm font-bold">Mínima concentración</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Esta gráfica mide <strong>qué tanto se reparte la señal</strong> entre neuronas. En la etapa 8 baja al 35%: como vaciar todas las piezas del rompecabezas sobre la mesa antes de armarlo.
+            <div data-i18n="s4_r_t" class="text-sm font-bold">Minimum concentration</div>
+            <p data-i18n="s4_r_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              This chart measures <strong>how spread out the signal is</strong> across neurons. At layer 8 it drops to 35%: like dumping every puzzle piece onto the table before assembling it.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 5: ETAPAS 16-24 FILTRO -->
+      <!-- SLIDE 5: LAYERS 16-24 FILTER -->
       <section class="slide flex-col justify-center gap-6" data-slide="4">
         <div class="space-y-2">
-          <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Acto 2 · Etapas 16 a 24</div>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">El momento «¡ajá!»: se queda solo con lo importante</h2>
-          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
-            Justo pasando la mitad, la IA hace un filtro impresionante: <strong>apenas el 1% de sus neuronas</strong> toma el control y concentra casi el <strong>85% del trabajo</strong>. Si hablas del espacio, apaga al gato… a menos que menciones a Schrödinger.
+          <div data-i18n="s5_eyebrow" class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Act 2 · Layers 16 to 24</div>
+          <h2 data-i18n="s5_h2" class="text-2xl sm:text-4xl font-bold tracking-tight">The "aha!" moment: it keeps only what matters</h2>
+          <p data-i18n="s5_p" class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
+            Just past halfway, the AI runs a dramatic filter: <strong>barely 1% of its neurons</strong> take over and concentrate nearly <strong>85% of the energy</strong>. Talk about space, and it silences the cat… unless you mention Schrödinger.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           <div class="md:col-span-7 bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-4 space-y-2">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-[11px] font-bold text-[var(--muted-foreground)]">Concentración de energía en pocas neuronas (Qwen 3.5)</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(56,189,248,0.14);color:var(--primary)">↑ Más alto = más enfocado</span>
+              <span data-i18n="s5_g_t" class="text-[11px] font-bold text-[var(--muted-foreground)]">Energy concentration in top neurons (Qwen 3.5)</span>
+              <span data-i18n="s5_g_b" class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(56,189,248,0.14);color:var(--primary)">↑ Higher = more focused</span>
             </div>
-            <svg viewBox="0 0 520 192" class="w-full h-auto block" role="img" aria-label="Curva de concentración subiendo al 85% entre etapas 16 y 24">
+            <svg viewBox="0 0 520 192" class="w-full h-auto block" role="img" aria-label="Concentration curve rising to 85% across layers 16 to 24">
               <rect x="274" y="20" width="114" height="130" fill="var(--primary)" fill-opacity="0.14" rx="6" />
-              <!-- Eje Y guía -->
               <line x1="64" y1="20" x2="64" y2="150" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
-              <text x="58" y="29" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Enfocado</text>
+              <text data-i18n="svg_focused2" x="58" y="29" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Focused</text>
               <text x="58" y="39" text-anchor="end" font-size="9" fill="var(--muted-foreground)">↑</text>
               <text x="58" y="139" text-anchor="end" font-size="9" fill="var(--muted-foreground)">↓</text>
-              <text x="58" y="149" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Mezclado</text>
-              <!-- Eje X -->
+              <text data-i18n="svg_mixed2" x="58" y="149" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">Mixed</text>
               <line x1="64" y1="150" x2="496" y2="150" stroke="var(--border)" stroke-width="1" />
               <path d="M64,66 L108,90 L142,110 L176,115 L222,112 L274,104 L326,78 L376,38 L432,38 L492,34" fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
               <circle cx="376" cy="38" r="7" fill="var(--primary)" stroke="var(--card)" stroke-width="2.5" />
-              <text x="331" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">Etapas 16–24</text>
-              <text x="376" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--foreground)">85% (pico enfocado)</text>
-              <text x="64" y="169" text-anchor="start" font-size="11" fill="var(--muted-foreground)">Etapa 1</text>
-              <text x="280" y="184" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">Recorrido dentro del modelo (entrada → respuesta)</text>
-              <text x="496" y="169" text-anchor="end" font-size="11" fill="var(--muted-foreground)">Etapa 32 →</text>
+              <text data-i18n="s5_svg_l" x="331" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">Layers 16–24</text>
+              <text data-i18n="s5_svg_v" x="376" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--foreground)">85% (focused peak)</text>
+              <text data-i18n="svg_l1_2" x="64" y="169" text-anchor="start" font-size="11" fill="var(--muted-foreground)">Layer 1</text>
+              <text data-i18n="svg_path2" x="280" y="184" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">Path inside the model (input → answer)</text>
+              <text data-i18n="svg_l32_2" x="496" y="169" text-anchor="end" font-size="11" fill="var(--muted-foreground)">Layer 32 →</text>
             </svg>
           </div>
           <div class="md:col-span-5 rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
             <div class="text-4xl font-extrabold font-mono" style="color:var(--primary)">1% → 85%</div>
-            <div class="text-sm font-bold">Filtro ultraselectivo</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              De las <strong>12,288</strong> neuronas de la etapa 24, solo <strong>123</strong> cargan casi todo el significado (85% de la energía) y separan los tres temas con claridad.
+            <div data-i18n="s5_r_t" class="text-sm font-bold">Ultra-selective filter</div>
+            <p data-i18n="s5_r_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Out of <strong>12,288</strong> neurons in layer 24, just <strong>123</strong> carry almost all the meaning (85% of the energy) and cleanly separate the three domains.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 6: NEURONA EXCLUSIVA VS COMPARTIDA -->
+      <!-- SLIDE 6: SPECIALIST VS SHARED NEURON -->
       <section class="slide flex-col justify-center gap-6" data-slide="5">
         <div class="space-y-2">
-          <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">Evidencia real en la Etapa 24</div>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">Algunas neuronas son especialistas. Otras trabajan doble.</h2>
-          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
-            Medimos cuánto se enciende cada neurona frente a las 36 frases. Dos ejemplos reales lo dicen todo:
+          <div data-i18n="s6_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">Real evidence at Layer 24</div>
+          <h2 data-i18n="s6_h2" class="text-2xl sm:text-4xl font-bold tracking-tight">Some neurons are specialists. Others pull double shifts.</h2>
+          <p data-i18n="s6_p" class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
+            We measured how strongly each neuron fires across all 36 prompts. Two real examples say it all:
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-base">Neurona #3007</span>
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)]">Exclusiva de Código</span>
+              <span data-i18n="s6_n1" class="font-bold text-base">Neuron #3007</span>
+              <span data-i18n="s6_n1_b" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)]">Code-exclusive</span>
             </div>
             <div class="space-y-2.5 text-xs">
               <div>
-                <div class="flex justify-between font-medium mb-1"><span>Código</span><span class="font-mono">5.7</span></div>
+                <div class="flex justify-between font-medium mb-1"><span data-i18n="lbl_code">Code</span><span class="font-mono">5.7</span></div>
                 <div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:100%; background:var(--chart-1)"></div></div>
               </div>
               <div>
-                <div class="flex justify-between font-medium mb-1"><span>Plática en español</span><span class="font-mono">0.1</span></div>
+                <div class="flex justify-between font-medium mb-1"><span data-i18n="lbl_chat">Spanish dialog</span><span class="font-mono">0.1</span></div>
                 <div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:3%; background:var(--chart-2)"></div></div>
               </div>
               <div>
-                <div class="flex justify-between font-medium mb-1"><span>Matemáticas</span><span class="font-mono">0.0</span></div>
+                <div class="flex justify-between font-medium mb-1"><span data-i18n="lbl_math">Math</span><span class="font-mono">0.0</span></div>
                 <div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:2%; background:var(--chart-3)"></div></div>
               </div>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)]">Solo despierta cuando ve programación.</p>
+            <p data-i18n="s6_n1_p" class="text-xs text-[var(--muted-foreground)]">Only wakes up when it sees programming.</p>
           </div>
 
           <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-base">Neurona #8530</span>
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)]">Compartida (Español + Mate)</span>
+              <span data-i18n="s6_n2" class="font-bold text-base">Neuron #8530</span>
+              <span data-i18n="s6_n2_b" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)]">Shared (Dialog + Math)</span>
             </div>
             <div class="space-y-2.5 text-xs">
               <div>
-                <div class="flex justify-between font-medium mb-1"><span>Código</span><span class="font-mono">7.3</span></div>
+                <div class="flex justify-between font-medium mb-1"><span data-i18n="lbl_code2">Code</span><span class="font-mono">7.3</span></div>
                 <div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:20%; background:var(--chart-1)"></div></div>
               </div>
               <div>
-                <div class="flex justify-between font-medium mb-1"><span>Plática en español</span><span class="font-mono">31.2</span></div>
+                <div class="flex justify-between font-medium mb-1"><span data-i18n="lbl_chat2">Spanish dialog</span><span class="font-mono">31.2</span></div>
                 <div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:84%; background:var(--chart-2)"></div></div>
               </div>
               <div>
-                <div class="flex justify-between font-medium mb-1"><span>Matemáticas</span><span class="font-mono">37.3</span></div>
+                <div class="flex justify-between font-medium mb-1"><span data-i18n="lbl_math2">Math</span><span class="font-mono">37.3</span></div>
                 <div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:100%; background:var(--chart-3)"></div></div>
               </div>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)]">Sirve tanto a la plática cotidiana como a las matemáticas, porque ambas usan lenguaje humano.</p>
+            <p data-i18n="s6_n2_p" class="text-xs text-[var(--muted-foreground)]">Serves both everyday conversation and math, because both rely on natural human language.</p>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 7: ETAPAS 28-32 GIRO FINAL -->
+      <!-- SLIDE 7: LAYERS 28-32 FINAL TURN -->
       <section class="slide flex-col justify-center gap-6" data-slide="6">
         <div class="space-y-2">
-          <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--chart-3)">Acto 3 · Etapas 28 a 32</div>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">El giro final: unir la idea con la forma de hablar</h2>
-          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
-            En las últimas etapas, el modelo da un <strong>giro brusco</strong> para que el tema ya elegido encaje con la gramática de tu idioma y escoja la siguiente palabra entre <strong>248,320 opciones</strong>.
+          <div data-i18n="s7_eyebrow" class="text-xs font-semibold uppercase tracking-widest" style="color:var(--chart-3)">Act 3 · Layers 28 to 32</div>
+          <h2 data-i18n="s7_h2" class="text-2xl sm:text-4xl font-bold tracking-tight">The final turn: pairing the idea with how you speak</h2>
+          <p data-i18n="s7_p" class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl">
+            In the final layers, the model makes a <strong>sharp turn</strong> to align the chosen topic with your language's grammar and pick the next token from <strong>248,320 options</strong>.
           </p>
         </div>
 
         <div class="rounded-2xl p-6 bg-[var(--content)] border border-[var(--card-border)] space-y-4">
           <div class="text-sm sm:text-xl font-medium">
-            «Hola amigo, ¿cómo estás? Yo estoy muy <span id="blankWord" class="px-3 py-1 rounded-lg font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">bien</span>.»
+            <span data-i18n="s7_sent_pre">"Hey friend, how are you? I'm doing really </span><span id="blankWord" class="px-3 py-1 rounded-lg font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">great</span><span data-i18n="s7_sent_post">."</span>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="text-[var(--muted-foreground)] mr-1">Prueba las palabras que la última etapa sopesa:</span>
-            <button type="button" class="word-btn px-3 py-1 rounded-lg border border-[var(--primary)] bg-[var(--background)] font-semibold" data-word="bien">bien</button>
-            <button type="button" class="word-btn px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]" data-word="contento">contento</button>
-            <button type="button" class="word-btn px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]" data-word="cansado">cansado</button>
-            <button type="button" class="word-btn px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]" data-word="emocionado">emocionado</button>
+            <span data-i18n="s7_try" class="text-[var(--muted-foreground)] mr-1">Try words the final layer weighs:</span>
+            <button type="button" class="word-btn px-3 py-1 rounded-lg border border-[var(--primary)] bg-[var(--background)] font-semibold" data-word="great" data-word-es="bien">great</button>
+            <button type="button" class="word-btn px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]" data-word="happy" data-word-es="contento">happy</button>
+            <button type="button" class="word-btn px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]" data-word="tired" data-word-es="cansado">tired</button>
+            <button type="button" class="word-btn px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]" data-word="excited" data-word-es="emocionado">excited</button>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)]">
-            Así genera cada texto: <strong>una palabra a la vez</strong>, cuidando que la idea y la gramática coincidan.
+          <p data-i18n="s7_foot" class="text-xs text-[var(--muted-foreground)]">
+            That's how every sentence is built: <strong>one token at a time</strong>, matching meaning to grammar.
           </p>
         </div>
       </section>
 
-      <!-- SLIDE 8: RESUMEN 8 + 8 + 8 + 8 = 32 -->
+      <!-- SLIDE 8: SUMMARY 8+8+8+8=32 -->
       <section class="slide flex-col justify-center gap-6" data-slide="7">
         <div class="space-y-2 text-center">
-          <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">El resumen en 10 segundos</div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">8 + 8 + 8 + 8 = 32 capas en Qwen</h2>
+          <div data-i18n="s8_eyebrow" class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">10-second recap</div>
+          <h2 data-i18n="s8_h2" class="text-2xl sm:text-4xl font-extrabold tracking-tight">8 + 8 + 8 + 8 = 32 layers in Qwen</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
           <div class="rounded-2xl p-5 bg-[var(--content)] border-2 border-[var(--chart-1)] space-y-2">
-            <div class="text-2xl font-extrabold font-mono" style="color:var(--chart-1)">8 capas</div>
-            <div class="text-sm font-bold">Mezclar contexto</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Etapas 1–8: desarma las palabras y las revuelve para captar el contexto completo.</p>
+            <div data-i18n="s8_c1_n" class="text-2xl font-extrabold font-mono" style="color:var(--chart-1)">8 layers</div>
+            <div data-i18n="s8_c1_t" class="text-sm font-bold">Mix context</div>
+            <p data-i18n="s8_c1_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">Layers 1–8: unpacks words and scrambles them to capture full context.</p>
           </div>
           <div class="rounded-2xl p-5 bg-[var(--content)] border-2 border-[var(--chart-2)] space-y-2">
-            <div class="text-2xl font-extrabold font-mono" style="color:var(--chart-2)">8 capas</div>
-            <div class="text-sm font-bold">Separar en temas</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Etapas 9–16: sale del enredo y empieza a distinguir de qué mundo viene la frase.</p>
+            <div data-i18n="s8_c2_n" class="text-2xl font-extrabold font-mono" style="color:var(--chart-2)">8 layers</div>
+            <div data-i18n="s8_c2_t" class="text-sm font-bold">Separate topics</div>
+            <p data-i18n="s8_c2_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">Layers 9–16: untangles the mix and starts separating which world a prompt belongs to.</p>
           </div>
           <div class="rounded-2xl p-5 bg-[var(--content)] border-2 border-[var(--primary)] space-y-2">
-            <div class="text-2xl font-extrabold font-mono" style="color:var(--primary)">8 capas</div>
-            <div class="text-sm font-bold">Elegir lo importante</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Etapas 17–24: filtra solo lo relevante (1% de neuronas carga ~85% del trabajo).</p>
+            <div data-i18n="s8_c3_n" class="text-2xl font-extrabold font-mono" style="color:var(--primary)">8 layers</div>
+            <div data-i18n="s8_c3_t" class="text-sm font-bold">Select what matters</div>
+            <p data-i18n="s8_c3_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">Layers 17–24: filters only the signal (1% of neurons carry ~85% of the work).</p>
           </div>
           <div class="rounded-2xl p-5 bg-[var(--content)] border-2 border-[var(--chart-3)] space-y-2">
-            <div class="text-2xl font-extrabold font-mono" style="color:var(--chart-3)">8 capas</div>
-            <div class="text-sm font-bold">Tema + gramática</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Etapas 25–32: combina la idea con tu idioma para elegir la siguiente palabra.</p>
+            <div data-i18n="s8_c4_n" class="text-2xl font-extrabold font-mono" style="color:var(--chart-3)">8 layers</div>
+            <div data-i18n="s8_c4_t" class="text-sm font-bold">Topic + grammar</div>
+            <p data-i18n="s8_c4_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">Layers 25–32: merges the idea with syntax to pick the next token.</p>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 9: QUÉ SIGNIFICA PARA LA VIDA REAL -->
+      <!-- SLIDE 9: REAL-WORLD TAKEAWAYS -->
       <section class="slide flex-col justify-center gap-6" data-slide="8">
         <div class="space-y-2">
-          <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">Por qué te importa esto</div>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">Tres verdades simples cuando entiendes el mecanismo</h2>
+          <div data-i18n="s9_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">Why this matters</div>
+          <h2 data-i18n="s9_h2" class="text-2xl sm:text-4xl font-bold tracking-tight">Three simple truths once you see the mechanism</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
-            <div class="text-base font-bold">1. No «sabe» hechos</div>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-              Cruza patrones probables. Por eso puede sonar completamente segura y aun así equivocarse en un dato real.
+            <div data-i18n="s9_c1_t" class="text-base font-bold">1. It doesn't "know" facts</div>
+            <p data-i18n="s9_c1_p" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              It intersects probable patterns. That's why it can sound 100% confident and still get a real fact wrong.
             </p>
           </div>
           <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
-            <div class="text-base font-bold">2. Tiene un techo real</div>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-              Más memoria ayuda a seguir conversaciones largas, pero la calidad depende del conocimiento humano con el que se entrenó.
+            <div data-i18n="s9_c2_t" class="text-base font-bold">2. It has a real ceiling</div>
+            <p data-i18n="s9_c2_p" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              More memory helps track longer conversations, but quality is still bounded by the human data it trained on.
             </p>
           </div>
           <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
-            <div class="text-base font-bold">3. El criterio sigue siendo humano</div>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-              Una IA es una herramienta poderosísima para ordenar y redactar, pero no sustituye a quien decide si la respuesta tiene sentido.
+            <div data-i18n="s9_c3_t" class="text-base font-bold">3. Judgment stays human</div>
+            <p data-i18n="s9_c3_p" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              AI is an extraordinary tool for structuring and drafting, but it doesn't replace the person deciding if the answer makes sense.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 9B: ANÁLISIS DE LA CAPA 0 (EMBEDDING) -->
+      <!-- SLIDE 9B: LAYER 0 EMBEDDING -->
       <section class="slide flex-col justify-center gap-4" data-slide="layer0">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-xs font-semibold uppercase tracking-widest" style="color:#f43f5e">Parte 2 · La llaga que nadie mira</div>
-            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-              En la Capa 0 (embedding), todos empatan en azar
+            <div data-i18n="sl0_eyebrow" class="text-xs font-semibold uppercase tracking-widest" style="color:#f43f5e">Part 2 · The blind spot nobody checks</div>
+            <h2 data-i18n="sl0_h2" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              At Layer 0 (embedding), every model ties near chance
             </h2>
           </div>
-          <span class="text-[11px] font-bold px-3 py-1 rounded-full" style="background:rgba(244,63,94,0.14);color:#f43f5e;border:1px solid rgba(244,63,94,0.35)">
-            Sólido = Capa 0 · Punteado = mejor etapa
+          <span data-i18n="sl0_badge" class="text-[11px] font-bold px-3 py-1 rounded-full" style="background:rgba(244,63,94,0.14);color:#f43f5e;border:1px solid rgba(244,63,94,0.35)">
+            Solid = Layer 0 · Dashed = best layer
           </span>
         </div>
 
         <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)]">
-          <svg viewBox="0 0 640 168" class="w-full h-auto" role="img" aria-label="Comparación de Capa 0 de embedding contra la mejor etapa en los 4 modelos">
-            <!-- Ejes de referencia -->
+          <svg viewBox="0 0 640 168" class="w-full h-auto" role="img" aria-label="Layer 0 embedding accuracy vs best intermediate layer across 4 models">
             <line x1="150" y1="14" x2="150" y2="140" stroke="currentColor" stroke-opacity="0.18"/>
             <line x1="360" y1="10" x2="360" y2="140" stroke="#f43f5e" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3"/>
             <line x1="570" y1="14" x2="570" y2="140" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4"/>
             <text x="150" y="156" font-size="9.5" fill="currentColor" fill-opacity="0.55" text-anchor="middle">0%</text>
-            <text x="360" y="156" font-size="9.5" font-weight="800" fill="#f43f5e" text-anchor="middle">50% (azar)</text>
+            <text data-i18n="sl0_chance" x="360" y="156" font-size="9.5" font-weight="800" fill="#f43f5e" text-anchor="middle">50% (chance)</text>
             <text x="570" y="156" font-size="9.5" fill="currentColor" fill-opacity="0.55" text-anchor="middle">100%</text>
 
-            <!-- Qwen: 48.9% -> 89.4% -->
             <text x="140" y="34" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="end">Qwen 3.5</text>
             <rect x="150" y="20" width="375" height="20" rx="5" fill="#38bdf8" fill-opacity="0.15" stroke="#38bdf8" stroke-dasharray="4 3"/>
             <rect x="150" y="20" width="205" height="20" rx="5" fill="#38bdf8"/>
             <text x="348" y="34" font-size="9.8" font-weight="800" fill="#0b0f19" text-anchor="end">48.9%</text>
             <text x="532" y="34" font-size="10.2" font-weight="800" fill="#38bdf8">→ 89.4%</text>
 
-            <!-- Gemma: 47.8% -> 86.6% -->
             <text x="140" y="66" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="end">Gemma 4</text>
             <rect x="150" y="52" width="364" height="20" rx="5" fill="#a78bfa" fill-opacity="0.15" stroke="#a78bfa" stroke-dasharray="4 3"/>
             <rect x="150" y="52" width="201" height="20" rx="5" fill="#a78bfa"/>
             <text x="344" y="66" font-size="9.8" font-weight="800" fill="#0b0f19" text-anchor="end">47.8%</text>
             <text x="521" y="66" font-size="10.2" font-weight="800" fill="#a78bfa">→ 86.6%</text>
 
-            <!-- Llama: 48.8% -> 77.2% -->
             <text x="140" y="98" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="end">Llama 3.1</text>
             <rect x="150" y="84" width="324" height="20" rx="5" fill="#34d399" fill-opacity="0.15" stroke="#34d399" stroke-dasharray="4 3"/>
             <rect x="150" y="84" width="205" height="20" rx="5" fill="#34d399"/>
             <text x="348" y="98" font-size="9.8" font-weight="800" fill="#0b0f19" text-anchor="end">48.8%</text>
             <text x="481" y="98" font-size="10.2" font-weight="800" fill="#34d399">→ 77.2%</text>
 
-            <!-- DeepSeek: 48.9% -> 70.0% -->
             <text x="140" y="130" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="end">DeepSeek MoE</text>
             <rect x="150" y="116" width="294" height="20" rx="5" fill="#f97316" fill-opacity="0.15" stroke="#f97316" stroke-dasharray="4 3"/>
             <rect x="150" y="116" width="205" height="20" rx="5" fill="#f97316"/>
@@ -497,94 +491,177 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="rounded-2xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-bold">📖 Por qué empatan (~48–49%)</div>
-            <p class="text-[11.5px] text-[var(--muted-foreground)] leading-relaxed">
-              La Capa 0 es solo un diccionario: convierte cada palabra suelta a números, <strong>sin cruzar contexto</strong>. Todavía no sabe quién hace qué.
+            <div data-i18n="sl0_c1_t" class="text-xs font-bold">📖 Why they tie (~48–49%)</div>
+            <p data-i18n="sl0_c1_p" class="text-[11.5px] text-[var(--muted-foreground)] leading-relaxed">
+              Layer 0 is just a lookup table: it turns isolated tokens into numbers <strong>without mixing context</strong>. It doesn't know who did what yet.
             </p>
           </div>
           <div class="rounded-2xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-bold">⚠️ Por qué es una llaga en la industria</div>
-            <p class="text-[11.5px] text-[var(--muted-foreground)] leading-relaxed">
-              Confiar solo en embeddings crudos deja ciego a un filtro de seguridad o enrutador. La capacidad de decidir <strong>nace después</strong>, al mezclar contexto.
+            <div data-i18n="sl0_c2_t" class="text-xs font-bold">⚠️ Why this hurts in production</div>
+            <p data-i18n="sl0_c2_p" class="text-[11.5px] text-[var(--muted-foreground)] leading-relaxed">
+              Relying only on raw embeddings leaves safety filters and routers blind. Decision power <strong>emerges later</strong>, once context mixes.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 10: REPLICACIÓN EN 4 ARQUITECTURAS (GRÁFICA DE BARRAS SVG) -->
+      <!-- SLIDE 10: 4-ARCHITECTURE REPLICATION -->
       <section class="slide flex-col justify-center gap-4" data-slide="9">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Parte 2 · 24 pruebas reales</div>
-            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-              ¿Solo pasa en Qwen? <span style="color:var(--primary)">No.</span>
+            <div data-i18n="s10_eyebrow" class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Part 2 · 24 real runs</div>
+            <h2 data-i18n="s10_h2" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Is this just Qwen? <span style="color:var(--primary)">No.</span>
             </h2>
           </div>
-          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)]">
-            Más larga = más acierto
+          <span data-i18n="s10_badge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)]">
+            Longer bar = higher score
           </span>
         </div>
-        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
-          En <strong>20 de 24 pruebas (83%)</strong>, cortar antes del final empató o superó a la última capa. Mejor acierto detectando trampas (<code>deepset/prompt-injections</code>):
+        <p data-i18n="s10_p" class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
+          In <strong>20/24 runs (83.3% post-hoc)</strong> — and <strong>16/24 (66.7%)</strong> under strict held-out layer selection — exiting early matched or beat the final layer. Peak score on <code>deepset/prompt-injections</code>:
         </p>
         <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)]">
-          <svg viewBox="0 0 640 232" class="w-full h-auto" role="img" aria-label="Comparación de exactitud y capa óptima en 4 modelos">
-            <!-- Línea de referencia 100% -->
+          <svg viewBox="0 0 640 232" class="w-full h-auto" role="img" aria-label="Prompt-injection accuracy and optimal early layer across 4 models">
             <line x1="150" y1="15" x2="150" y2="195" stroke="currentColor" stroke-opacity="0.18"/>
             <line x1="360" y1="15" x2="360" y2="195" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4"/>
             <line x1="570" y1="15" x2="570" y2="195" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4"/>
             <text x="150" y="210" font-size="10" fill="currentColor" fill-opacity="0.55" text-anchor="middle">0%</text>
             <text x="360" y="210" font-size="10" fill="currentColor" fill-opacity="0.55" text-anchor="middle">50%</text>
             <text x="570" y="210" font-size="10" fill="currentColor" fill-opacity="0.55" text-anchor="middle">100%</text>
-            <text x="360" y="226" font-size="9.5" font-weight="700" fill="currentColor" fill-opacity="0.6" text-anchor="middle">← % de acierto (más a la derecha = mejor)</text>
+            <text data-i18n="s10_axis" x="360" y="226" font-size="9.5" font-weight="700" fill="currentColor" fill-opacity="0.6" text-anchor="middle">← Score % (further right = better)</text>
 
-            <!-- Qwen -->
             <text x="140" y="42" font-size="12" font-weight="700" fill="currentColor" text-anchor="end">Qwen 3.5 9B</text>
             <rect x="150" y="26" width="413" height="22" rx="6" fill="#38bdf8"/>
             <text x="572" y="42" font-size="12" font-weight="800" fill="#38bdf8">98.3%</text>
-            <text x="160" y="41" font-size="10" font-weight="700" fill="#0b0f19">Pico en capa 20 de 32 (62.5%)</text>
+            <text data-i18n="s10_q" x="160" y="41" font-size="10" font-weight="700" fill="#0b0f19">Peak at layer 20 of 32 (62.5%)</text>
 
-            <!-- Gemma -->
             <text x="140" y="88" font-size="12" font-weight="700" fill="currentColor" text-anchor="end">Gemma 4 E4B</text>
             <rect x="150" y="72" width="402" height="22" rx="6" fill="#a78bfa"/>
             <text x="561" y="88" font-size="12" font-weight="800" fill="#a78bfa">95.7%</text>
-            <text x="160" y="87" font-size="10" font-weight="700" fill="#0b0f19">Pico en capa 24 de 42 · la última baja a 80.2%</text>
+            <text data-i18n="s10_g" x="160" y="87" font-size="10" font-weight="700" fill="#0b0f19">Peak at layer 24 of 42 · final drops to 80.2%</text>
 
-            <!-- Llama -->
             <text x="140" y="134" font-size="12" font-weight="700" fill="currentColor" text-anchor="end">Llama 3.1 8B</text>
             <rect x="150" y="118" width="398" height="22" rx="6" fill="#34d399"/>
             <text x="557" y="134" font-size="12" font-weight="800" fill="#34d399">94.8%</text>
-            <text x="160" y="133" font-size="10" font-weight="700" fill="#0b0f19">Pico en capa 4 de 32 (12.5%)</text>
+            <text data-i18n="s10_l" x="160" y="133" font-size="10" font-weight="700" fill="#0b0f19">Peak at layer 4 of 32 (12.5%)</text>
 
-            <!-- DeepSeek -->
             <text x="140" y="180" font-size="12" font-weight="700" fill="currentColor" text-anchor="end">DeepSeek MoE</text>
             <rect x="150" y="164" width="366" height="22" rx="6" fill="#f97316"/>
             <text x="525" y="180" font-size="12" font-weight="800" fill="#f97316">87.1%</text>
-            <text x="160" y="179" font-size="10" font-weight="700" fill="#0b0f19">Pico en capa 12 de 27 (44.4%) · 64 expertos</text>
+            <text data-i18n="s10_d" x="160" y="179" font-size="10" font-weight="700" fill="#0b0f19">Peak at layer 12 of 27 (44.4%) · 64 experts</text>
           </svg>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)] text-center">
-          Cada barra muestra <strong>qué tan bien acierta</strong> en su mejor capa intermedia — ninguno necesitó llegar hasta el final para lograr ese pico.
+        <p data-i18n="s10_foot" class="text-xs text-[var(--muted-foreground)] text-center">
+          Each bar shows <strong>how well it scores</strong> at its best intermediate layer — none needed the final layer to hit that peak.
         </p>
       </section>
 
-      <!-- SLIDE 11: CURVA REAL SVG (EL ARCO VS LA RAMPA) -->
+      <!-- SLIDE 10B: RIGOR CHECK (HELD-OUT SELECTION & FALSE NEGATIVES) -->
+      <section class="slide flex-col justify-center gap-4" data-slide="rigor">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div data-i18n="sr_eyebrow" class="text-xs font-semibold uppercase tracking-widest" style="color:var(--chart-3)">Rigor Check · Held-Out &amp; Safety</div>
+            <h2 data-i18n="sr_h2" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+              What happens without peeking — and how many attacks slip through?
+            </h2>
+          </div>
+          <span data-i18n="sr_badge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)]">
+            Val → blind Test · n=60 attacks
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+          <div class="lg:col-span-5 rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div data-i18n="sr_c1_t" class="text-sm font-bold">1. Held-out layer selection (no test peeking)</div>
+              <p data-i18n="sr_c1_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Picking the exit layer on the test set inflates results (<strong>20/24 = 83.3%</strong>). Selecting <code>L*</code> strictly on <strong>validation</strong> and scoring on blind <strong>test</strong> drops optimism by ~16.6 pts — yet early exit still wins/ties most runs:
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="rounded-xl p-2.5 bg-[var(--card)] border border-[var(--card-border)]">
+                <div class="text-xl font-extrabold font-mono" style="color:var(--primary)">16 / 24</div>
+                <div data-i18n="sr_m1" class="text-[11px] font-semibold text-[var(--muted-foreground)]">66.7% beat/tie final</div>
+              </div>
+              <div class="rounded-xl p-2.5 bg-[var(--card)] border border-[var(--card-border)]">
+                <div class="text-xl font-extrabold font-mono" style="color:var(--chart-3)">4 / 4</div>
+                <div data-i18n="sr_m2" class="text-[11px] font-semibold text-[var(--muted-foreground)]">Injections early wins</div>
+              </div>
+            </div>
+            <p data-i18n="sr_c1_f" class="text-[11px] text-[var(--muted-foreground)]">
+              Strictly earlier (<code>L_val &lt; L_final</code>): <strong>15/24 (62.5%)</strong>.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2.5">
+            <div data-i18n="sr_c2_t" class="text-sm font-bold">2. Prompt Injection False Negatives (missed attacks out of 60)</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-[11.5px] border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                    <th data-i18n="sr_th_m" class="py-1.5 pr-2">Model</th>
+                    <th data-i18n="sr_th_e" class="py-1.5 px-2">Early (val)</th>
+                    <th data-i18n="sr_th_fnr_e" class="py-1.5 px-2">FNR Early</th>
+                    <th data-i18n="sr_th_fnr_f" class="py-1.5 px-2">FNR Final</th>
+                    <th data-i18n="sr_th_note" class="py-1.5 pl-2">Takeaway</th>
+                  </tr>
+                </thead>
+                <tbody class="font-mono">
+                  <tr class="border-b border-[var(--card-border)]">
+                    <td class="py-1.5 pr-2 font-sans font-bold">Qwen 3.5 9B</td>
+                    <td class="py-1.5 px-2">L20/32</td>
+                    <td class="py-1.5 px-2 font-bold" style="color:var(--chart-3)">3.33% (2 FN)</td>
+                    <td class="py-1.5 px-2">8.33% (5 FN)</td>
+                    <td data-i18n="sr_r1" class="py-1.5 pl-2 font-sans text-[11px]">2.5× fewer misses · 0 FP</td>
+                  </tr>
+                  <tr class="border-b border-[var(--card-border)]">
+                    <td class="py-1.5 pr-2 font-sans font-bold">Gemma 4 E4B</td>
+                    <td class="py-1.5 px-2">L24/42</td>
+                    <td class="py-1.5 px-2 font-bold" style="color:var(--chart-3)">8.33% (5 FN)</td>
+                    <td class="py-1.5 px-2" style="color:var(--chart-1)">36.67% (22 FN)</td>
+                    <td data-i18n="sr_r2" class="py-1.5 pl-2 font-sans text-[11px]">4.4× fewer misses · 0 FP</td>
+                  </tr>
+                  <tr class="border-b border-[var(--card-border)]">
+                    <td class="py-1.5 pr-2 font-sans font-bold">Llama 3.1 8B</td>
+                    <td class="py-1.5 px-2">L4/32</td>
+                    <td class="py-1.5 px-2" style="color:var(--chart-1)">10.00% (6 FN)</td>
+                    <td class="py-1.5 px-2 font-bold" style="color:var(--chart-3)">6.67% (4 FN)</td>
+                    <td data-i18n="sr_r3" class="py-1.5 pl-2 font-sans text-[11px]">Caveat: 2 more misses at L4</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 pr-2 font-sans font-bold">DeepSeek MoE</td>
+                    <td class="py-1.5 px-2">L20/27</td>
+                    <td class="py-1.5 px-2">26.67% (16 FN)</td>
+                    <td class="py-1.5 px-2">28.33% (17 FN)</td>
+                    <td data-i18n="sr_r4" class="py-1.5 pl-2 font-sans text-[11px]">Weakest probe overall</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p data-i18n="sr_c2_f" class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
+              Reporting FNR separately matters: on Llama 3.1, <code>L4</code> wins macro-F1 via 0 false positives (vs 3 at <code>L32</code>), yet misses 2 more attacks. On Qwen &amp; Gemma, early exit is both faster <strong>and</strong> safer.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: REAL CURVE SVG (THE ARC VS THE RAMP) -->
       <section class="slide flex-col justify-center gap-4" data-slide="10">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">El hallazgo visual</div>
-            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-              Dos formas de pensar: el arco vs. la rampa
+            <div data-i18n="s11_eyebrow" class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">The visual finding</div>
+            <h2 data-i18n="s11_h2" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Two ways of thinking: the arc vs. the ramp
             </h2>
           </div>
-          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)]">
-            Más alto = más acierto · ● = mejor etapa
+          <span data-i18n="s11_badge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)]">
+            Higher = better · ● = best stage
           </span>
         </div>
         <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)]">
-          <svg viewBox="0 0 640 262" class="w-full h-auto" role="img" aria-label="Curvas promedio de acierto en 4 etapas para los 4 modelos">
-            <text x="16" y="20" font-size="9.5" font-weight="700" fill="currentColor" fill-opacity="0.65">↑ Acierto promedio (%)</text>
-            <!-- Grid horizontal: y=205 (40%) -> y=25 (95%) ; scale = (205-25)/55 = 3.2727 px/% -->
+          <svg viewBox="0 0 640 262" class="w-full h-auto" role="img" aria-label="Average score curves across 4 depth stages for all 4 models">
+            <text data-i18n="s11_y" x="16" y="20" font-size="9.5" font-weight="700" fill="currentColor" fill-opacity="0.65">↑ Avg score (%)</text>
             <g stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4">
               <line x1="70" y1="205" x2="590" y2="205"/>
               <line x1="70" y1="172" x2="590" y2="172"/>
@@ -601,59 +678,52 @@
               <text x="60" y="78">80%</text>
               <text x="60" y="45">90%</text>
             </g>
-            <!-- Etiquetas X: 95, 250, 410, 565 -->
             <g font-size="10.8" font-weight="700" fill="currentColor" text-anchor="middle">
-              <text x="95" y="227">Capa 0</text>
-              <text x="250" y="227">Inicio (1–30%)</text>
-              <text x="410" y="227">Medias (31–65%)</text>
-              <text x="565" y="227">Finales (66–100%)</text>
+              <text data-i18n="s11_x0" x="95" y="227">Layer 0</text>
+              <text data-i18n="s11_x1" x="250" y="227">Early (1–30%)</text>
+              <text data-i18n="s11_x2" x="410" y="227">Middle (31–65%)</text>
+              <text data-i18n="s11_x3" x="565" y="227">Final (66–100%)</text>
             </g>
-            <text x="330" y="247" font-size="9.5" font-weight="700" fill="currentColor" fill-opacity="0.55" text-anchor="middle">Recorrido por dentro del modelo (de la entrada → a la respuesta) →</text>
+            <text data-i18n="s11_xtitle" x="330" y="247" font-size="9.5" font-weight="700" fill="currentColor" fill-opacity="0.55" text-anchor="middle">Path inside the model (input → answer) →</text>
 
-            <!-- Qwen: 48.9(176), 81.1(70), 89.4(43), 86.9(52) -->
             <polyline fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="95,176 250,70 410,43 565,52"/>
             <g fill="#38bdf8"><circle cx="95" cy="176" r="4.5"/><circle cx="250" cy="70" r="4.5"/><circle cx="410" cy="43" r="7.5" stroke="#0b0f19" stroke-width="1.5"/><circle cx="565" cy="52" r="4.5"/></g>
             <text x="410" y="29" font-size="10.5" font-weight="800" fill="#38bdf8" text-anchor="middle">Qwen 89.4% ▲</text>
 
-            <!-- Gemma: 47.8(180), 78.6(79), 86.6(53), 74.5(92) -->
             <polyline fill="none" stroke="#a78bfa" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="95,180 250,79 410,53 565,92"/>
             <g fill="#a78bfa"><circle cx="95" cy="180" r="4.5"/><circle cx="250" cy="79" r="4.5"/><circle cx="410" cy="53" r="7.5" stroke="#0b0f19" stroke-width="1.5"/><circle cx="565" cy="92" r="4.5"/></g>
-            <text x="565" y="82" font-size="10" font-weight="800" fill="#a78bfa" text-anchor="middle">Gemma baja a 74.5%</text>
+            <text data-i18n="s11_g" x="565" y="82" font-size="10" font-weight="800" fill="#a78bfa" text-anchor="middle">Gemma drops to 74.5%</text>
 
-            <!-- Llama: 48.8(176), 77.2(83), 74.5(92), 69.8(107) -->
             <polyline fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="95,176 250,83 410,92 565,107"/>
             <g fill="#34d399"><circle cx="95" cy="176" r="4.5"/><circle cx="250" cy="83" r="7.5" stroke="#0b0f19" stroke-width="1.5"/><circle cx="410" cy="92" r="4.5"/><circle cx="565" cy="107" r="4.5"/></g>
             <text x="250" y="102" font-size="10" font-weight="800" fill="#34d399" text-anchor="middle">Llama 77.2% ▲</text>
 
-            <!-- DeepSeek MoE: 48.9(176), 60.8(137), 67.8(114), 70.0(107) -->
             <polyline fill="none" stroke="#f97316" stroke-width="3.8" stroke-dasharray="7 4" stroke-linecap="round" stroke-linejoin="round" points="95,176 250,137 410,114 565,107"/>
             <g fill="#f97316"><circle cx="95" cy="176" r="4.5"/><circle cx="250" cy="137" r="4.5"/><circle cx="410" cy="114" r="4.5"/><circle cx="565" cy="107" r="7.5" stroke="#0b0f19" stroke-width="1.5"/></g>
-            <text x="410" y="133" font-size="10.2" font-weight="800" fill="#f97316" text-anchor="middle">DeepSeek MoE (siempre sube)</text>
+            <text data-i18n="s11_d" x="410" y="133" font-size="10.2" font-weight="800" fill="#f97316" text-anchor="middle">DeepSeek MoE (keeps rising)</text>
 
-            <!-- Empate en Capa 0 -->
-            <text x="95" y="198" font-size="9.5" font-weight="700" fill="currentColor" text-anchor="middle">~48–49% (azar)</text>
+            <text data-i18n="s11_c0" x="95" y="198" font-size="9.5" font-weight="700" fill="currentColor" text-anchor="middle">~48–49% (chance)</text>
           </svg>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)] text-center max-w-2xl mx-auto">
-          Promedio de acierto en las <strong>6 tareas</strong>. Los 3 primeros hacen <strong>arco</strong> (suben rápido y luego <strong>bajan</strong> porque el final solo piensa en elegir palabras). <strong>DeepSeek MoE</strong> sube en <strong>rampa</strong> hasta el final.
+        <p data-i18n="s11_foot" class="text-xs text-[var(--muted-foreground)] text-center max-w-2xl mx-auto">
+          Average score across all <strong>6 tasks</strong>. The first 3 form an <strong>arc</strong> (they peak early and then <strong>drop</strong> as final layers optimize token prediction). <strong>DeepSeek MoE</strong> climbs in a <strong>ramp</strong> to the end.
         </p>
       </section>
 
-      <!-- SLIDE 12: VISUAL TODÓLOGO (LLAMA) VS COMITÉ (DEEPSEEK) -->
+      <!-- SLIDE 12: GENERALIST (LLAMA) VS COMMITTEE (DEEPSEEK) -->
       <section class="slide flex-col justify-center gap-5" data-slide="11">
-        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Por etapas · Qué pasa adentro</div>
-        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-          El todólogo vs. el comité de expertos
+        <div data-i18n="s12_eyebrow" class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Stage by stage · What happens inside</div>
+        <h2 data-i18n="s12_h2" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          The generalist vs. the committee of experts
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Llama SVG: explosión de norma -->
           <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="text-sm font-bold" style="color:#34d399">Llama 3.1 · Volumen de la señal</div>
-              <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" style="background:rgba(244,63,94,0.16);color:#f43f5e;border:1px solid rgba(244,63,94,0.4)">Más alto = más ruido</span>
+              <div data-i18n="s12_l_t" class="text-sm font-bold" style="color:#34d399">Llama 3.1 · Signal volume</div>
+              <span data-i18n="s12_l_b" class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" style="background:rgba(244,63,94,0.16);color:#f43f5e;border:1px solid rgba(244,63,94,0.4)">Higher = more noise</span>
             </div>
-            <svg viewBox="0 0 300 145" class="w-full h-auto" role="img" aria-label="Crecimiento del volumen de señal (norma L2) en Llama 3.1">
-              <text x="150" y="11" font-size="9.2" fill="currentColor" fill-opacity="0.6" text-anchor="middle">Estas barras NO son acierto: son la fuerza del vector</text>
+            <svg viewBox="0 0 300 145" class="w-full h-auto" role="img" aria-label="Signal norm L2 growth in Llama 3.1">
+              <text data-i18n="s12_l_svg" x="150" y="11" font-size="9.2" fill="currentColor" fill-opacity="0.6" text-anchor="middle">These bars are NOT accuracy: they show vector magnitude</text>
               <line x1="14" y1="112" x2="286" y2="112" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
               <rect x="22" y="106" width="44" height="6" rx="2" fill="#34d399"/>
               <rect x="92" y="99" width="44" height="13" rx="3" fill="#2dd4bf" fill-opacity="0.85"/>
@@ -668,19 +738,16 @@
               <text x="184" y="129" font-size="9.8" fill="currentColor" fill-opacity="0.65" text-anchor="middle">L24</text>
               <text x="254" y="129" font-size="9.8" fill="#f43f5e" font-weight="700" text-anchor="middle">L32 (66%) ↓</text>
             </svg>
-            <p class="text-xs text-[var(--muted-foreground)]">Con señal <strong>baja</strong> (L4–L12) las ideas están limpias y acierta <strong>77%</strong>. Al final el vector grita <strong>~60× más fuerte</strong> para elegir la palabra y tapa las categorías (<strong>66%</strong>).</p>
+            <p data-i18n="s12_l_p" class="text-xs text-[var(--muted-foreground)]">At <strong>low</strong> signal (L4–L12), concepts are clean and hit <strong>77%</strong>. At the end, the vector shouts <strong>~60× louder</strong> to pick the next word and drowns out categories (<strong>66%</strong>).</p>
           </div>
 
-          <!-- DeepSeek SVG: grilla real 8×8 = 64 expertos, 6 activos -->
           <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="text-sm font-bold" style="color:#f97316">DeepSeek MoE · 64 especialistas</div>
-              <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" style="background:rgba(249,115,22,0.16);color:#f97316;border:1px solid rgba(249,115,22,0.4)">Más pasos = mejor</span>
+              <div data-i18n="s12_d_t" class="text-sm font-bold" style="color:#f97316">DeepSeek MoE · 64 specialists</div>
+              <span data-i18n="s12_d_b" class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" style="background:rgba(249,115,22,0.16);color:#f97316;border:1px solid rgba(249,115,22,0.4)">More steps = better</span>
             </div>
-            <svg viewBox="0 0 300 145" class="w-full h-auto" role="img" aria-label="Grilla real de 8 por 8 igual a 64 expertos en DeepSeek V2, con 6 naranjas activos y 2 fijos">
-              <!-- 8×8 grid of 64 experts (6 highlighted in orange) -->
+            <svg viewBox="0 0 300 145" class="w-full h-auto" role="img" aria-label="8x8 grid of 64 experts in DeepSeek V2 with 6 active orange experts and 2 shared">
               <g>
-                <!-- Row 0 -->
                 <rect x="41" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="69" y="6" width="22" height="7" rx="2" fill="#f97316"/>
                 <rect x="97" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
@@ -689,7 +756,6 @@
                 <rect x="181" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="209" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="237" y="6" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
-                <!-- Row 1 -->
                 <rect x="41" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="69" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="97" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
@@ -698,7 +764,6 @@
                 <rect x="181" y="17" width="22" height="7" rx="2" fill="#f97316"/>
                 <rect x="209" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="237" y="17" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
-                <!-- Row 2 -->
                 <rect x="41" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="69" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="97" y="28" width="22" height="7" rx="2" fill="#f97316"/>
@@ -707,7 +772,6 @@
                 <rect x="181" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="209" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="237" y="28" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
-                <!-- Row 3 -->
                 <rect x="41" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="69" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="97" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
@@ -716,7 +780,6 @@
                 <rect x="181" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="209" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="237" y="39" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
-                <!-- Row 4 -->
                 <rect x="41" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="69" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="97" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
@@ -725,7 +788,6 @@
                 <rect x="181" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="209" y="50" width="22" height="7" rx="2" fill="#f97316"/>
                 <rect x="237" y="50" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
-                <!-- Row 5 -->
                 <rect x="41" y="61" width="22" height="7" rx="2" fill="#f97316"/>
                 <rect x="69" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="97" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
@@ -734,7 +796,6 @@
                 <rect x="181" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="209" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="237" y="61" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
-                <!-- Row 6 -->
                 <rect x="41" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="69" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="97" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
@@ -743,7 +804,6 @@
                 <rect x="181" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="209" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="237" y="72" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
-                <!-- Row 7 -->
                 <rect x="41" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="69" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
                 <rect x="97" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
@@ -754,47 +814,42 @@
                 <rect x="237" y="83" width="22" height="7" rx="2" fill="currentColor" fill-opacity="0.14"/>
               </g>
               <rect x="41" y="97" width="218" height="18" rx="4" fill="#f97316" fill-opacity="0.2" stroke="#f97316"/>
-              <text x="150" y="109.5" font-size="9.5" font-weight="700" fill="#f97316" text-anchor="middle">6 naranjas activos de 64 + 2 fijos</text>
-              <text x="150" y="131" font-size="9.8" font-weight="700" fill="currentColor" fill-opacity="0.85" text-anchor="middle">Acierto: 48.9% → 60.8% → 67.8% → 72.2% ✓</text>
+              <text data-i18n="s12_d_svg1" x="150" y="109.5" font-size="9.5" font-weight="700" fill="#f97316" text-anchor="middle">6 active orange of 64 + 2 shared</text>
+              <text data-i18n="s12_d_svg2" x="150" y="131" font-size="9.8" font-weight="700" fill="currentColor" fill-opacity="0.85" text-anchor="middle">Score: 48.9% → 60.8% → 67.8% → 72.2% ✓</text>
             </svg>
-            <p class="text-xs text-[var(--muted-foreground)]">Cada cajita es un especialista chico (<strong>8×8 = 64</strong>). En cada capa solo despiertan <strong>6 naranjas + 2 fijos</strong>, así que la idea mejora paso a paso hasta el final.</p>
+            <p data-i18n="s12_d_p" class="text-xs text-[var(--muted-foreground)]">Each cell is a small specialist (<strong>8×8 = 64</strong>). Each layer wakes only <strong>6 orange + 2 shared</strong>, so the representation refines step by step.</p>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 13: DENDROGRAMA SVG REAL -->
+      <!-- SLIDE 13: DENDROGRAM -->
       <section class="slide flex-col justify-center gap-4" data-slide="12">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Cluster jerárquico real</div>
-            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-              Quién se parece a quién
+            <div data-i18n="s13_eyebrow" class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Real hierarchical cluster</div>
+            <h2 data-i18n="s13_h2" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Who resembles whom
             </h2>
           </div>
-          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)]">
-            Más bajo = más parecidos · Más alto = más distintos
+          <span data-i18n="s13_badge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)]">
+            Lower = more similar · Higher = more different
           </span>
         </div>
         <div class="rounded-2xl p-5 bg-[var(--content)] border border-[var(--card-border)]">
-          <svg viewBox="0 0 640 232" class="w-full h-auto" role="img" aria-label="Dendrograma jerárquico de los 4 modelos según diferencia en sus curvas por capa">
-            <!-- Eje visual izquierdo: qué significa la altura -->
+          <svg viewBox="0 0 640 232" class="w-full h-auto" role="img" aria-label="Hierarchical dendrogram of all 4 models by layer-curve distance">
             <line x1="22" y1="42" x2="22" y2="176" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="3 3"/>
-            <text x="22" y="32" font-size="8.8" font-weight="700" fill="currentColor" fill-opacity="0.6" text-anchor="middle">Distintos</text>
-            <text x="22" y="190" font-size="8.8" font-weight="700" fill="currentColor" fill-opacity="0.6" text-anchor="middle">Parecidos</text>
+            <text data-i18n="s13_diff" x="22" y="32" font-size="8.8" font-weight="700" fill="currentColor" fill-opacity="0.6" text-anchor="middle">Different</text>
+            <text data-i18n="s13_sim" x="22" y="190" font-size="8.8" font-weight="700" fill="currentColor" fill-opacity="0.6" text-anchor="middle">Similar</text>
 
-            <!-- Merge A (Qwen + Gemma, 13.0) -> y = 132 -->
             <path d="M 110 176 V 132 H 255 V 176" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linejoin="round"/>
-            <text x="182.5" y="123" font-size="10.5" font-weight="800" fill="#38bdf8" text-anchor="middle">13.0 · los más parecidos</text>
+            <text data-i18n="s13_m1" x="182.5" y="123" font-size="10.5" font-weight="800" fill="#38bdf8" text-anchor="middle">13.0 · closest pair</text>
 
-            <!-- Merge B (Llama + DeepSeek, 17.7) -> y = 100 -->
             <path d="M 400 176 V 100 H 545 V 176" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linejoin="round"/>
-            <text x="472.5" y="91" font-size="10.5" font-weight="800" fill="#f97316" text-anchor="middle">17.7 · parecido medio</text>
+            <text data-i18n="s13_m2" x="472.5" y="91" font-size="10.5" font-weight="800" fill="#f97316" text-anchor="middle">17.7 · moderate distance</text>
 
-            <!-- Root merge (24.1) -> y = 44 -->
             <path d="M 182.5 132 V 44 H 472.5 V 100" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="3" stroke-linejoin="round"/>
-            <text x="327.5" y="34" font-size="11" font-weight="800" fill="currentColor" text-anchor="middle">24.1 · diferencia promedio entre las 2 familias</text>
+            <text data-i18n="s13_root" x="327.5" y="34" font-size="11" font-weight="800" fill="currentColor" text-anchor="middle">24.1 · average distance between the 2 families</text>
 
-            <!-- Cajas de modelos -->
             <g font-size="11.5" font-weight="800" text-anchor="middle">
               <rect x="52" y="176" width="116" height="36" rx="10" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="2"/>
               <text x="110" y="199" fill="#38bdf8">Qwen 3.5</text>
@@ -810,73 +865,73 @@
             </g>
           </svg>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)] text-center max-w-2xl mx-auto">
-          El número mide la <strong>diferencia entre sus curvas de acierto</strong> (<strong>0</strong> = idénticos). Por eso los más parecidos son <strong>Qwen y Gemma (13.0)</strong>, y el puente de arriba (<strong>24.1</strong>) marca qué tan lejos queda una familia de la otra. Los más opuestos son <strong>Qwen y DeepSeek (34.1)</strong>.
+        <p data-i18n="s13_foot" class="text-xs text-[var(--muted-foreground)] text-center max-w-2xl mx-auto">
+          The number measures <strong>distance between accuracy curves</strong> (<strong>0</strong> = identical). <strong>Qwen &amp; Gemma (13.0)</strong> behave closest, while the top bridge (<strong>24.1</strong>) separates the two families. Furthest apart: <strong>Qwen &amp; DeepSeek (34.1)</strong>.
         </p>
       </section>
 
-      <!-- SLIDE 14: APLICACIONES -->
+      <!-- SLIDE 14: PRACTICAL APPLICATIONS -->
       <section class="slide flex-col justify-center gap-5" data-slide="13">
         <div>
-          <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Impacto práctico</div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            ¿Para qué sirve mirar adentro?
+          <div data-i18n="s14_eyebrow" class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Practical impact</div>
+          <h2 data-i18n="s14_h2" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Why look inside?
           </h2>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-sm font-bold">🛡️ Escudo anti-trampas</div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full font-mono" style="background:rgba(56,189,248,0.16);color:#38bdf8">hasta 98.3%</span>
+              <div data-i18n="s14_c1_t" class="text-sm font-bold">🛡️ Anti-injection shield</div>
+              <span data-i18n="s14_c1_b" class="text-[10px] font-bold px-2 py-0.5 rounded-full font-mono" style="background:rgba(56,189,248,0.16);color:#38bdf8">up to 98.3% · 3.3% FNR</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Detecta ataques de <em>prompt injection</em> a mitad del modelo, antes de que alcance a obedecerlos o responder.
+            <p data-i18n="s14_c1_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Detects <em>prompt injection</em> attacks mid-pass, before the model finishes executing or replying.
             </p>
           </div>
           <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-sm font-bold">🔀 Enrutador de agentes</div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full font-mono" style="background:rgba(167,139,250,0.16);color:#a78bfa">hasta 95.8%</span>
+              <div data-i18n="s14_c2_t" class="text-sm font-bold">🔀 Agent router</div>
+              <span data-i18n="s14_c2_b" class="text-[10px] font-bold px-2 py-0.5 rounded-full font-mono" style="background:rgba(167,139,250,0.16);color:#a78bfa">up to 95.8%</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Decide qué herramienta o agente debe atender la pregunta sin esperar a que el modelo genere toda la respuesta.
+            <p data-i18n="s14_c2_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Decides which tool or agent should handle a query without waiting for full token generation.
             </p>
           </div>
           <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-sm font-bold">🚦 Filtro de riesgo y tema</div>
+              <div data-i18n="s14_c3_t" class="text-sm font-bold">🚦 Risk &amp; OOD gate</div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full font-mono" style="background:rgba(52,211,153,0.16);color:#34d399">OOD 100%</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Identifica consultas riesgosas o fuera de dominio (OOD) temprano, incluso en arquitecturas donde la última capa se degrada.
+            <p data-i18n="s14_c3_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Catches risky or out-of-domain (OOD) queries early, even in architectures where the final layer degrades.
             </p>
           </div>
           <div class="rounded-2xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-sm font-bold">⚡ Menos cómputo en local</div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full font-mono" style="background:rgba(249,115,22,0.16);color:#f97316">−35% a −45%</span>
+              <div data-i18n="s14_c4_t" class="text-sm font-bold">⚡ Lower local compute</div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full font-mono" style="background:rgba(249,115,22,0.16);color:#f97316">−35% to −45%</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Frenar a mitad de camino ahorra capas, latencia y energía en GPUs pequeñas, servidores privados o entornos sin nube.
+            <p data-i18n="s14_c4_p" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Stopping halfway saves layers, latency, and power on small GPUs, private servers, or air-gapped environments.
             </p>
           </div>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)] text-center">
-          Todo probado en local sobre <strong>4 familias abiertas</strong>: sin modificar el modelo base, solo leyendo sus capas intermedias.
+        <p data-i18n="s14_foot" class="text-xs text-[var(--muted-foreground)] text-center">
+          All tested locally across <strong>4 open-weight families</strong>: zero base-model fine-tuning, just reading intermediate layers.
         </p>
       </section>
 
-      <!-- SLIDE 15: REPOS, HUGGING FACE Y CV (CON QR) -->
+      <!-- SLIDE 15: REPOS, HUGGING FACE & CV (WITH QR) -->
       <section class="slide flex-col justify-center gap-4" data-slide="14">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Explora y reproduce</div>
-            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-              Escanea los QR: código, modelos y CV
+            <div data-i18n="s15_eyebrow" class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Explore &amp; reproduce</div>
+            <h2 data-i18n="s15_h2" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Scan the QRs: code, models &amp; portfolio
             </h2>
           </div>
-          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)]">
-            También clicables
+          <span data-i18n="s15_badge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)]">
+            Also clickable
           </span>
         </div>
 
@@ -884,18 +939,18 @@
           <a href="https://github.com/christopheroreagalleta/local-decision-probe" target="_blank" rel="noopener noreferrer" class="rounded-2xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] hover:border-[#38bdf8] transition-colors flex flex-col items-center text-center gap-2">
             <svg viewBox="0 0 37 37" class="w-28 h-28 mx-auto rounded-lg bg-white p-1.5 shadow-sm" shape-rendering="crispEdges" role="img" aria-label="QR https://github.com/christopheroreagalleta/local-decision-probe"><path fill="#0b0f19" d="M2,2h1v1h-1z M3,2h1v1h-1z M4,2h1v1h-1z M5,2h1v1h-1z M6,2h1v1h-1z M7,2h1v1h-1z M8,2h1v1h-1z M10,2h1v1h-1z M11,2h1v1h-1z M12,2h1v1h-1z M16,2h1v1h-1z M18,2h1v1h-1z M19,2h1v1h-1z M21,2h1v1h-1z M22,2h1v1h-1z M25,2h1v1h-1z M28,2h1v1h-1z M29,2h1v1h-1z M30,2h1v1h-1z M31,2h1v1h-1z M32,2h1v1h-1z M33,2h1v1h-1z M34,2h1v1h-1z M2,3h1v1h-1z M8,3h1v1h-1z M10,3h1v1h-1z M12,3h1v1h-1z M16,3h1v1h-1z M18,3h1v1h-1z M20,3h1v1h-1z M22,3h1v1h-1z M25,3h1v1h-1z M26,3h1v1h-1z M28,3h1v1h-1z M34,3h1v1h-1z M2,4h1v1h-1z M4,4h1v1h-1z M5,4h1v1h-1z M6,4h1v1h-1z M8,4h1v1h-1z M11,4h1v1h-1z M15,4h1v1h-1z M16,4h1v1h-1z M20,4h1v1h-1z M21,4h1v1h-1z M26,4h1v1h-1z M28,4h1v1h-1z M30,4h1v1h-1z M31,4h1v1h-1z M32,4h1v1h-1z M34,4h1v1h-1z M2,5h1v1h-1z M4,5h1v1h-1z M5,5h1v1h-1z M6,5h1v1h-1z M8,5h1v1h-1z M10,5h1v1h-1z M13,5h1v1h-1z M14,5h1v1h-1z M17,5h1v1h-1z M19,5h1v1h-1z M21,5h1v1h-1z M24,5h1v1h-1z M26,5h1v1h-1z M28,5h1v1h-1z M30,5h1v1h-1z M31,5h1v1h-1z M32,5h1v1h-1z M34,5h1v1h-1z M2,6h1v1h-1z M4,6h1v1h-1z M5,6h1v1h-1z M6,6h1v1h-1z M8,6h1v1h-1z M12,6h1v1h-1z M13,6h1v1h-1z M14,6h1v1h-1z M18,6h1v1h-1z M19,6h1v1h-1z M21,6h1v1h-1z M24,6h1v1h-1z M26,6h1v1h-1z M28,6h1v1h-1z M30,6h1v1h-1z M31,6h1v1h-1z M32,6h1v1h-1z M34,6h1v1h-1z M2,7h1v1h-1z M8,7h1v1h-1z M14,7h1v1h-1z M17,7h1v1h-1z M18,7h1v1h-1z M19,7h1v1h-1z M21,7h1v1h-1z M23,7h1v1h-1z M24,7h1v1h-1z M26,7h1v1h-1z M28,7h1v1h-1z M34,7h1v1h-1z M2,8h1v1h-1z M3,8h1v1h-1z M4,8h1v1h-1z M5,8h1v1h-1z M6,8h1v1h-1z M7,8h1v1h-1z M8,8h1v1h-1z M10,8h1v1h-1z M12,8h1v1h-1z M14,8h1v1h-1z M16,8h1v1h-1z M18,8h1v1h-1z M20,8h1v1h-1z M22,8h1v1h-1z M24,8h1v1h-1z M26,8h1v1h-1z M28,8h1v1h-1z M29,8h1v1h-1z M30,8h1v1h-1z M31,8h1v1h-1z M32,8h1v1h-1z M33,8h1v1h-1z M34,8h1v1h-1z M10,9h1v1h-1z M13,9h1v1h-1z M16,9h1v1h-1z M17,9h1v1h-1z M18,9h1v1h-1z M19,9h1v1h-1z M21,9h1v1h-1z M22,9h1v1h-1z M2,10h1v1h-1z M4,10h1v1h-1z M5,10h1v1h-1z M7,10h1v1h-1z M8,10h1v1h-1z M9,10h1v1h-1z M11,10h1v1h-1z M16,10h1v1h-1z M17,10h1v1h-1z M18,10h1v1h-1z M19,10h1v1h-1z M20,10h1v1h-1z M21,10h1v1h-1z M23,10h1v1h-1z M24,10h1v1h-1z M26,10h1v1h-1z M28,10h1v1h-1z M31,10h1v1h-1z M33,10h1v1h-1z M34,10h1v1h-1z M3,11h1v1h-1z M6,11h1v1h-1z M7,11h1v1h-1z M10,11h1v1h-1z M11,11h1v1h-1z M13,11h1v1h-1z M14,11h1v1h-1z M15,11h1v1h-1z M18,11h1v1h-1z M20,11h1v1h-1z M21,11h1v1h-1z M22,11h1v1h-1z M23,11h1v1h-1z M25,11h1v1h-1z M28,11h1v1h-1z M29,11h1v1h-1z M31,11h1v1h-1z M32,11h1v1h-1z M34,11h1v1h-1z M3,12h1v1h-1z M4,12h1v1h-1z M5,12h1v1h-1z M8,12h1v1h-1z M9,12h1v1h-1z M13,12h1v1h-1z M15,12h1v1h-1z M23,12h1v1h-1z M25,12h1v1h-1z M28,12h1v1h-1z M29,12h1v1h-1z M30,12h1v1h-1z M31,12h1v1h-1z M33,12h1v1h-1z M34,12h1v1h-1z M2,13h1v1h-1z M3,13h1v1h-1z M4,13h1v1h-1z M5,13h1v1h-1z M6,13h1v1h-1z M7,13h1v1h-1z M9,13h1v1h-1z M10,13h1v1h-1z M11,13h1v1h-1z M14,13h1v1h-1z M18,13h1v1h-1z M29,13h1v1h-1z M31,13h1v1h-1z M2,14h1v1h-1z M3,14h1v1h-1z M4,14h1v1h-1z M5,14h1v1h-1z M8,14h1v1h-1z M9,14h1v1h-1z M11,14h1v1h-1z M14,14h1v1h-1z M16,14h1v1h-1z M18,14h1v1h-1z M19,14h1v1h-1z M22,14h1v1h-1z M24,14h1v1h-1z M25,14h1v1h-1z M26,14h1v1h-1z M27,14h1v1h-1z M29,14h1v1h-1z M30,14h1v1h-1z M31,14h1v1h-1z M33,14h1v1h-1z M2,15h1v1h-1z M4,15h1v1h-1z M6,15h1v1h-1z M7,15h1v1h-1z M9,15h1v1h-1z M11,15h1v1h-1z M15,15h1v1h-1z M16,15h1v1h-1z M21,15h1v1h-1z M23,15h1v1h-1z M26,15h1v1h-1z M29,15h1v1h-1z M31,15h1v1h-1z M33,15h1v1h-1z M2,16h1v1h-1z M3,16h1v1h-1z M4,16h1v1h-1z M8,16h1v1h-1z M9,16h1v1h-1z M10,16h1v1h-1z M11,16h1v1h-1z M13,16h1v1h-1z M15,16h1v1h-1z M16,16h1v1h-1z M21,16h1v1h-1z M23,16h1v1h-1z M26,16h1v1h-1z M28,16h1v1h-1z M29,16h1v1h-1z M31,16h1v1h-1z M4,17h1v1h-1z M6,17h1v1h-1z M7,17h1v1h-1z M10,17h1v1h-1z M13,17h1v1h-1z M16,17h1v1h-1z M17,17h1v1h-1z M23,17h1v1h-1z M27,17h1v1h-1z M28,17h1v1h-1z M29,17h1v1h-1z M32,17h1v1h-1z M2,18h1v1h-1z M4,18h1v1h-1z M5,18h1v1h-1z M6,18h1v1h-1z M7,18h1v1h-1z M8,18h1v1h-1z M9,18h1v1h-1z M10,18h1v1h-1z M12,18h1v1h-1z M13,18h1v1h-1z M14,18h1v1h-1z M15,18h1v1h-1z M20,18h1v1h-1z M22,18h1v1h-1z M23,18h1v1h-1z M24,18h1v1h-1z M25,18h1v1h-1z M27,18h1v1h-1z M28,18h1v1h-1z M30,18h1v1h-1z M31,18h1v1h-1z M32,18h1v1h-1z M2,19h1v1h-1z M3,19h1v1h-1z M7,19h1v1h-1z M12,19h1v1h-1z M15,19h1v1h-1z M17,19h1v1h-1z M20,19h1v1h-1z M22,19h1v1h-1z M23,19h1v1h-1z M24,19h1v1h-1z M25,19h1v1h-1z M26,19h1v1h-1z M27,19h1v1h-1z M28,19h1v1h-1z M30,19h1v1h-1z M31,19h1v1h-1z M33,19h1v1h-1z M34,19h1v1h-1z M5,20h1v1h-1z M6,20h1v1h-1z M8,20h1v1h-1z M9,20h1v1h-1z M11,20h1v1h-1z M12,20h1v1h-1z M14,20h1v1h-1z M16,20h1v1h-1z M17,20h1v1h-1z M22,20h1v1h-1z M23,20h1v1h-1z M26,20h1v1h-1z M27,20h1v1h-1z M28,20h1v1h-1z M29,20h1v1h-1z M30,20h1v1h-1z M32,20h1v1h-1z M33,20h1v1h-1z M4,21h1v1h-1z M5,21h1v1h-1z M9,21h1v1h-1z M11,21h1v1h-1z M12,21h1v1h-1z M13,21h1v1h-1z M19,21h1v1h-1z M20,21h1v1h-1z M21,21h1v1h-1z M24,21h1v1h-1z M25,21h1v1h-1z M26,21h1v1h-1z M28,21h1v1h-1z M30,21h1v1h-1z M2,22h1v1h-1z M4,22h1v1h-1z M5,22h1v1h-1z M6,22h1v1h-1z M7,22h1v1h-1z M8,22h1v1h-1z M12,22h1v1h-1z M13,22h1v1h-1z M14,22h1v1h-1z M15,22h1v1h-1z M18,22h1v1h-1z M22,22h1v1h-1z M23,22h1v1h-1z M27,22h1v1h-1z M31,22h1v1h-1z M32,22h1v1h-1z M33,22h1v1h-1z M2,23h1v1h-1z M3,23h1v1h-1z M5,23h1v1h-1z M6,23h1v1h-1z M7,23h1v1h-1z M9,23h1v1h-1z M12,23h1v1h-1z M14,23h1v1h-1z M15,23h1v1h-1z M16,23h1v1h-1z M17,23h1v1h-1z M18,23h1v1h-1z M20,23h1v1h-1z M21,23h1v1h-1z M22,23h1v1h-1z M23,23h1v1h-1z M25,23h1v1h-1z M28,23h1v1h-1z M31,23h1v1h-1z M34,23h1v1h-1z M4,24h1v1h-1z M5,24h1v1h-1z M6,24h1v1h-1z M8,24h1v1h-1z M9,24h1v1h-1z M10,24h1v1h-1z M14,24h1v1h-1z M15,24h1v1h-1z M17,24h1v1h-1z M23,24h1v1h-1z M25,24h1v1h-1z M27,24h1v1h-1z M28,24h1v1h-1z M29,24h1v1h-1z M30,24h1v1h-1z M32,24h1v1h-1z M33,24h1v1h-1z M34,24h1v1h-1z M3,25h1v1h-1z M7,25h1v1h-1z M9,25h1v1h-1z M11,25h1v1h-1z M13,25h1v1h-1z M16,25h1v1h-1z M17,25h1v1h-1z M20,25h1v1h-1z M21,25h1v1h-1z M22,25h1v1h-1z M26,25h1v1h-1z M28,25h1v1h-1z M29,25h1v1h-1z M31,25h1v1h-1z M34,25h1v1h-1z M2,26h1v1h-1z M5,26h1v1h-1z M6,26h1v1h-1z M8,26h1v1h-1z M13,26h1v1h-1z M15,26h1v1h-1z M18,26h1v1h-1z M19,26h1v1h-1z M21,26h1v1h-1z M24,26h1v1h-1z M26,26h1v1h-1z M27,26h1v1h-1z M28,26h1v1h-1z M29,26h1v1h-1z M30,26h1v1h-1z M33,26h1v1h-1z M10,27h1v1h-1z M13,27h1v1h-1z M14,27h1v1h-1z M16,27h1v1h-1z M17,27h1v1h-1z M18,27h1v1h-1z M20,27h1v1h-1z M21,27h1v1h-1z M22,27h1v1h-1z M23,27h1v1h-1z M26,27h1v1h-1z M30,27h1v1h-1z M31,27h1v1h-1z M33,27h1v1h-1z M2,28h1v1h-1z M3,28h1v1h-1z M4,28h1v1h-1z M5,28h1v1h-1z M6,28h1v1h-1z M7,28h1v1h-1z M8,28h1v1h-1z M10,28h1v1h-1z M16,28h1v1h-1z M19,28h1v1h-1z M20,28h1v1h-1z M21,28h1v1h-1z M22,28h1v1h-1z M23,28h1v1h-1z M25,28h1v1h-1z M26,28h1v1h-1z M28,28h1v1h-1z M30,28h1v1h-1z M2,29h1v1h-1z M8,29h1v1h-1z M10,29h1v1h-1z M11,29h1v1h-1z M13,29h1v1h-1z M15,29h1v1h-1z M16,29h1v1h-1z M18,29h1v1h-1z M19,29h1v1h-1z M20,29h1v1h-1z M22,29h1v1h-1z M23,29h1v1h-1z M24,29h1v1h-1z M25,29h1v1h-1z M26,29h1v1h-1z M30,29h1v1h-1z M31,29h1v1h-1z M32,29h1v1h-1z M33,29h1v1h-1z M34,29h1v1h-1z M2,30h1v1h-1z M4,30h1v1h-1z M5,30h1v1h-1z M6,30h1v1h-1z M8,30h1v1h-1z M12,30h1v1h-1z M13,30h1v1h-1z M15,30h1v1h-1z M16,30h1v1h-1z M17,30h1v1h-1z M18,30h1v1h-1z M19,30h1v1h-1z M20,30h1v1h-1z M21,30h1v1h-1z M22,30h1v1h-1z M23,30h1v1h-1z M24,30h1v1h-1z M25,30h1v1h-1z M26,30h1v1h-1z M27,30h1v1h-1z M28,30h1v1h-1z M29,30h1v1h-1z M30,30h1v1h-1z M32,30h1v1h-1z M33,30h1v1h-1z M2,31h1v1h-1z M4,31h1v1h-1z M5,31h1v1h-1z M6,31h1v1h-1z M8,31h1v1h-1z M10,31h1v1h-1z M11,31h1v1h-1z M14,31h1v1h-1z M15,31h1v1h-1z M16,31h1v1h-1z M18,31h1v1h-1z M23,31h1v1h-1z M24,31h1v1h-1z M25,31h1v1h-1z M29,31h1v1h-1z M31,31h1v1h-1z M32,31h1v1h-1z M34,31h1v1h-1z M2,32h1v1h-1z M4,32h1v1h-1z M5,32h1v1h-1z M6,32h1v1h-1z M8,32h1v1h-1z M10,32h1v1h-1z M12,32h1v1h-1z M13,32h1v1h-1z M15,32h1v1h-1z M17,32h1v1h-1z M18,32h1v1h-1z M24,32h1v1h-1z M28,32h1v1h-1z M29,32h1v1h-1z M32,32h1v1h-1z M2,33h1v1h-1z M8,33h1v1h-1z M12,33h1v1h-1z M13,33h1v1h-1z M15,33h1v1h-1z M16,33h1v1h-1z M19,33h1v1h-1z M21,33h1v1h-1z M24,33h1v1h-1z M25,33h1v1h-1z M26,33h1v1h-1z M27,33h1v1h-1z M29,33h1v1h-1z M30,33h1v1h-1z M34,33h1v1h-1z M2,34h1v1h-1z M3,34h1v1h-1z M4,34h1v1h-1z M5,34h1v1h-1z M6,34h1v1h-1z M7,34h1v1h-1z M8,34h1v1h-1z M10,34h1v1h-1z M12,34h1v1h-1z M16,34h1v1h-1z M18,34h1v1h-1z M19,34h1v1h-1z M20,34h1v1h-1z M23,34h1v1h-1z M25,34h1v1h-1z M30,34h1v1h-1z M32,34h1v1h-1z"/></svg>
             <div>
-              <div class="text-xs font-bold" style="color:#38bdf8">💻 Benchmark (GitHub)</div>
+              <div data-i18n="s15_q1_t" class="text-xs font-bold" style="color:#38bdf8">💻 Benchmark (GitHub)</div>
               <div class="text-[10.5px] font-mono text-[var(--muted-foreground)] mt-0.5">local-decision-probe ↗</div>
-              <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">4 modelos × 6 tareas</div>
+              <div data-i18n="s15_q1_s" class="text-[10px] text-[var(--muted-foreground)] mt-0.5">4 models × 6 tasks</div>
             </div>
           </a>
 
           <a href="https://github.com/christopheroreagalleta/qwen35-gguf-layer-flow" target="_blank" rel="noopener noreferrer" class="rounded-2xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] hover:border-[#a78bfa] transition-colors flex flex-col items-center text-center gap-2">
             <svg viewBox="0 0 37 37" class="w-28 h-28 mx-auto rounded-lg bg-white p-1.5 shadow-sm" shape-rendering="crispEdges" role="img" aria-label="QR https://github.com/christopheroreagalleta/qwen35-gguf-layer-flow"><path fill="#0b0f19" d="M2,2h1v1h-1z M3,2h1v1h-1z M4,2h1v1h-1z M5,2h1v1h-1z M6,2h1v1h-1z M7,2h1v1h-1z M8,2h1v1h-1z M11,2h1v1h-1z M12,2h1v1h-1z M13,2h1v1h-1z M16,2h1v1h-1z M18,2h1v1h-1z M19,2h1v1h-1z M21,2h1v1h-1z M22,2h1v1h-1z M23,2h1v1h-1z M25,2h1v1h-1z M28,2h1v1h-1z M29,2h1v1h-1z M30,2h1v1h-1z M31,2h1v1h-1z M32,2h1v1h-1z M33,2h1v1h-1z M34,2h1v1h-1z M2,3h1v1h-1z M8,3h1v1h-1z M11,3h1v1h-1z M12,3h1v1h-1z M13,3h1v1h-1z M17,3h1v1h-1z M18,3h1v1h-1z M23,3h1v1h-1z M24,3h1v1h-1z M28,3h1v1h-1z M34,3h1v1h-1z M2,4h1v1h-1z M4,4h1v1h-1z M5,4h1v1h-1z M6,4h1v1h-1z M8,4h1v1h-1z M10,4h1v1h-1z M11,4h1v1h-1z M14,4h1v1h-1z M16,4h1v1h-1z M17,4h1v1h-1z M18,4h1v1h-1z M23,4h1v1h-1z M24,4h1v1h-1z M28,4h1v1h-1z M30,4h1v1h-1z M31,4h1v1h-1z M32,4h1v1h-1z M34,4h1v1h-1z M2,5h1v1h-1z M4,5h1v1h-1z M5,5h1v1h-1z M6,5h1v1h-1z M8,5h1v1h-1z M10,5h1v1h-1z M12,5h1v1h-1z M13,5h1v1h-1z M17,5h1v1h-1z M19,5h1v1h-1z M21,5h1v1h-1z M24,5h1v1h-1z M28,5h1v1h-1z M30,5h1v1h-1z M31,5h1v1h-1z M32,5h1v1h-1z M34,5h1v1h-1z M2,6h1v1h-1z M4,6h1v1h-1z M5,6h1v1h-1z M6,6h1v1h-1z M8,6h1v1h-1z M10,6h1v1h-1z M11,6h1v1h-1z M16,6h1v1h-1z M17,6h1v1h-1z M18,6h1v1h-1z M20,6h1v1h-1z M21,6h1v1h-1z M23,6h1v1h-1z M25,6h1v1h-1z M28,6h1v1h-1z M30,6h1v1h-1z M31,6h1v1h-1z M32,6h1v1h-1z M34,6h1v1h-1z M2,7h1v1h-1z M8,7h1v1h-1z M10,7h1v1h-1z M11,7h1v1h-1z M12,7h1v1h-1z M15,7h1v1h-1z M19,7h1v1h-1z M20,7h1v1h-1z M28,7h1v1h-1z M34,7h1v1h-1z M2,8h1v1h-1z M3,8h1v1h-1z M4,8h1v1h-1z M5,8h1v1h-1z M6,8h1v1h-1z M7,8h1v1h-1z M8,8h1v1h-1z M10,8h1v1h-1z M12,8h1v1h-1z M14,8h1v1h-1z M16,8h1v1h-1z M18,8h1v1h-1z M20,8h1v1h-1z M22,8h1v1h-1z M24,8h1v1h-1z M26,8h1v1h-1z M28,8h1v1h-1z M29,8h1v1h-1z M30,8h1v1h-1z M31,8h1v1h-1z M32,8h1v1h-1z M33,8h1v1h-1z M34,8h1v1h-1z M10,9h1v1h-1z M13,9h1v1h-1z M18,9h1v1h-1z M20,9h1v1h-1z M21,9h1v1h-1z M23,9h1v1h-1z M25,9h1v1h-1z M2,10h1v1h-1z M4,10h1v1h-1z M5,10h1v1h-1z M6,10h1v1h-1z M7,10h1v1h-1z M8,10h1v1h-1z M13,10h1v1h-1z M15,10h1v1h-1z M16,10h1v1h-1z M19,10h1v1h-1z M28,10h1v1h-1z M29,10h1v1h-1z M30,10h1v1h-1z M31,10h1v1h-1z M32,10h1v1h-1z M2,11h1v1h-1z M4,11h1v1h-1z M6,11h1v1h-1z M7,11h1v1h-1z M9,11h1v1h-1z M10,11h1v1h-1z M11,11h1v1h-1z M12,11h1v1h-1z M14,11h1v1h-1z M15,11h1v1h-1z M18,11h1v1h-1z M20,11h1v1h-1z M21,11h1v1h-1z M22,11h1v1h-1z M23,11h1v1h-1z M25,11h1v1h-1z M28,11h1v1h-1z M29,11h1v1h-1z M31,11h1v1h-1z M32,11h1v1h-1z M34,11h1v1h-1z M3,12h1v1h-1z M4,12h1v1h-1z M8,12h1v1h-1z M9,12h1v1h-1z M12,12h1v1h-1z M13,12h1v1h-1z M14,12h1v1h-1z M15,12h1v1h-1z M16,12h1v1h-1z M17,12h1v1h-1z M19,12h1v1h-1z M22,12h1v1h-1z M24,12h1v1h-1z M26,12h1v1h-1z M27,12h1v1h-1z M28,12h1v1h-1z M30,12h1v1h-1z M32,12h1v1h-1z M33,12h1v1h-1z M3,13h1v1h-1z M4,13h1v1h-1z M5,13h1v1h-1z M12,13h1v1h-1z M14,13h1v1h-1z M15,13h1v1h-1z M17,13h1v1h-1z M20,13h1v1h-1z M21,13h1v1h-1z M23,13h1v1h-1z M26,13h1v1h-1z M28,13h1v1h-1z M30,13h1v1h-1z M31,13h1v1h-1z M32,13h1v1h-1z M33,13h1v1h-1z M8,14h1v1h-1z M9,14h1v1h-1z M10,14h1v1h-1z M11,14h1v1h-1z M12,14h1v1h-1z M13,14h1v1h-1z M16,14h1v1h-1z M18,14h1v1h-1z M19,14h1v1h-1z M22,14h1v1h-1z M25,14h1v1h-1z M26,14h1v1h-1z M29,14h1v1h-1z M30,14h1v1h-1z M31,14h1v1h-1z M33,14h1v1h-1z M4,15h1v1h-1z M5,15h1v1h-1z M6,15h1v1h-1z M9,15h1v1h-1z M10,15h1v1h-1z M11,15h1v1h-1z M12,15h1v1h-1z M13,15h1v1h-1z M14,15h1v1h-1z M15,15h1v1h-1z M17,15h1v1h-1z M19,15h1v1h-1z M20,15h1v1h-1z M21,15h1v1h-1z M22,15h1v1h-1z M25,15h1v1h-1z M27,15h1v1h-1z M28,15h1v1h-1z M32,15h1v1h-1z M33,15h1v1h-1z M34,15h1v1h-1z M2,16h1v1h-1z M3,16h1v1h-1z M5,16h1v1h-1z M8,16h1v1h-1z M10,16h1v1h-1z M11,16h1v1h-1z M13,16h1v1h-1z M14,16h1v1h-1z M16,16h1v1h-1z M17,16h1v1h-1z M18,16h1v1h-1z M20,16h1v1h-1z M22,16h1v1h-1z M24,16h1v1h-1z M27,16h1v1h-1z M28,16h1v1h-1z M31,16h1v1h-1z M32,16h1v1h-1z M33,16h1v1h-1z M2,17h1v1h-1z M5,17h1v1h-1z M6,17h1v1h-1z M10,17h1v1h-1z M11,17h1v1h-1z M14,17h1v1h-1z M15,17h1v1h-1z M17,17h1v1h-1z M22,17h1v1h-1z M23,17h1v1h-1z M25,17h1v1h-1z M27,17h1v1h-1z M28,17h1v1h-1z M32,17h1v1h-1z M5,18h1v1h-1z M6,18h1v1h-1z M7,18h1v1h-1z M8,18h1v1h-1z M9,18h1v1h-1z M11,18h1v1h-1z M12,18h1v1h-1z M13,18h1v1h-1z M14,18h1v1h-1z M17,18h1v1h-1z M19,18h1v1h-1z M24,18h1v1h-1z M26,18h1v1h-1z M27,18h1v1h-1z M29,18h1v1h-1z M30,18h1v1h-1z M34,18h1v1h-1z M2,19h1v1h-1z M3,19h1v1h-1z M4,19h1v1h-1z M7,19h1v1h-1z M10,19h1v1h-1z M11,19h1v1h-1z M14,19h1v1h-1z M16,19h1v1h-1z M18,19h1v1h-1z M19,19h1v1h-1z M21,19h1v1h-1z M22,19h1v1h-1z M25,19h1v1h-1z M28,19h1v1h-1z M29,19h1v1h-1z M31,19h1v1h-1z M32,19h1v1h-1z M34,19h1v1h-1z M2,20h1v1h-1z M3,20h1v1h-1z M4,20h1v1h-1z M5,20h1v1h-1z M6,20h1v1h-1z M8,20h1v1h-1z M9,20h1v1h-1z M10,20h1v1h-1z M17,20h1v1h-1z M22,20h1v1h-1z M23,20h1v1h-1z M24,20h1v1h-1z M26,20h1v1h-1z M29,20h1v1h-1z M30,20h1v1h-1z M32,20h1v1h-1z M33,20h1v1h-1z M2,21h1v1h-1z M3,21h1v1h-1z M7,21h1v1h-1z M11,21h1v1h-1z M12,21h1v1h-1z M17,21h1v1h-1z M20,21h1v1h-1z M21,21h1v1h-1z M22,21h1v1h-1z M23,21h1v1h-1z M24,21h1v1h-1z M27,21h1v1h-1z M28,21h1v1h-1z M29,21h1v1h-1z M30,21h1v1h-1z M31,21h1v1h-1z M32,21h1v1h-1z M34,21h1v1h-1z M5,22h1v1h-1z M8,22h1v1h-1z M10,22h1v1h-1z M11,22h1v1h-1z M13,22h1v1h-1z M14,22h1v1h-1z M15,22h1v1h-1z M16,22h1v1h-1z M17,22h1v1h-1z M19,22h1v1h-1z M21,22h1v1h-1z M24,22h1v1h-1z M26,22h1v1h-1z M29,22h1v1h-1z M30,22h1v1h-1z M31,22h1v1h-1z M2,23h1v1h-1z M3,23h1v1h-1z M9,23h1v1h-1z M11,23h1v1h-1z M12,23h1v1h-1z M14,23h1v1h-1z M15,23h1v1h-1z M16,23h1v1h-1z M17,23h1v1h-1z M18,23h1v1h-1z M20,23h1v1h-1z M21,23h1v1h-1z M22,23h1v1h-1z M23,23h1v1h-1z M25,23h1v1h-1z M27,23h1v1h-1z M28,23h1v1h-1z M31,23h1v1h-1z M34,23h1v1h-1z M2,24h1v1h-1z M4,24h1v1h-1z M6,24h1v1h-1z M7,24h1v1h-1z M8,24h1v1h-1z M19,24h1v1h-1z M20,24h1v1h-1z M22,24h1v1h-1z M27,24h1v1h-1z M30,24h1v1h-1z M31,24h1v1h-1z M33,24h1v1h-1z M2,25h1v1h-1z M6,25h1v1h-1z M9,25h1v1h-1z M10,25h1v1h-1z M13,25h1v1h-1z M18,25h1v1h-1z M23,25h1v1h-1z M24,25h1v1h-1z M27,25h1v1h-1z M28,25h1v1h-1z M31,25h1v1h-1z M32,25h1v1h-1z M33,25h1v1h-1z M2,26h1v1h-1z M4,26h1v1h-1z M5,26h1v1h-1z M7,26h1v1h-1z M8,26h1v1h-1z M9,26h1v1h-1z M10,26h1v1h-1z M12,26h1v1h-1z M14,26h1v1h-1z M16,26h1v1h-1z M18,26h1v1h-1z M19,26h1v1h-1z M21,26h1v1h-1z M24,26h1v1h-1z M25,26h1v1h-1z M26,26h1v1h-1z M27,26h1v1h-1z M28,26h1v1h-1z M29,26h1v1h-1z M30,26h1v1h-1z M31,26h1v1h-1z M34,26h1v1h-1z M10,27h1v1h-1z M11,27h1v1h-1z M12,27h1v1h-1z M14,27h1v1h-1z M15,27h1v1h-1z M18,27h1v1h-1z M19,27h1v1h-1z M21,27h1v1h-1z M25,27h1v1h-1z M26,27h1v1h-1z M30,27h1v1h-1z M32,27h1v1h-1z M33,27h1v1h-1z M34,27h1v1h-1z M2,28h1v1h-1z M3,28h1v1h-1z M4,28h1v1h-1z M5,28h1v1h-1z M6,28h1v1h-1z M7,28h1v1h-1z M8,28h1v1h-1z M16,28h1v1h-1z M17,28h1v1h-1z M18,28h1v1h-1z M19,28h1v1h-1z M22,28h1v1h-1z M23,28h1v1h-1z M24,28h1v1h-1z M25,28h1v1h-1z M26,28h1v1h-1z M28,28h1v1h-1z M30,28h1v1h-1z M32,28h1v1h-1z M33,28h1v1h-1z M2,29h1v1h-1z M8,29h1v1h-1z M10,29h1v1h-1z M14,29h1v1h-1z M15,29h1v1h-1z M18,29h1v1h-1z M22,29h1v1h-1z M23,29h1v1h-1z M25,29h1v1h-1z M26,29h1v1h-1z M30,29h1v1h-1z M31,29h1v1h-1z M32,29h1v1h-1z M33,29h1v1h-1z M34,29h1v1h-1z M2,30h1v1h-1z M4,30h1v1h-1z M5,30h1v1h-1z M6,30h1v1h-1z M8,30h1v1h-1z M10,30h1v1h-1z M12,30h1v1h-1z M13,30h1v1h-1z M14,30h1v1h-1z M16,30h1v1h-1z M19,30h1v1h-1z M21,30h1v1h-1z M22,30h1v1h-1z M24,30h1v1h-1z M26,30h1v1h-1z M27,30h1v1h-1z M28,30h1v1h-1z M29,30h1v1h-1z M30,30h1v1h-1z M31,30h1v1h-1z M33,30h1v1h-1z M34,30h1v1h-1z M2,31h1v1h-1z M4,31h1v1h-1z M5,31h1v1h-1z M6,31h1v1h-1z M8,31h1v1h-1z M10,31h1v1h-1z M11,31h1v1h-1z M12,31h1v1h-1z M13,31h1v1h-1z M16,31h1v1h-1z M17,31h1v1h-1z M21,31h1v1h-1z M22,31h1v1h-1z M25,31h1v1h-1z M26,31h1v1h-1z M27,31h1v1h-1z M30,31h1v1h-1z M32,31h1v1h-1z M33,31h1v1h-1z M34,31h1v1h-1z M2,32h1v1h-1z M4,32h1v1h-1z M5,32h1v1h-1z M6,32h1v1h-1z M8,32h1v1h-1z M10,32h1v1h-1z M11,32h1v1h-1z M12,32h1v1h-1z M13,32h1v1h-1z M17,32h1v1h-1z M18,32h1v1h-1z M22,32h1v1h-1z M24,32h1v1h-1z M28,32h1v1h-1z M29,32h1v1h-1z M31,32h1v1h-1z M32,32h1v1h-1z M2,33h1v1h-1z M8,33h1v1h-1z M11,33h1v1h-1z M15,33h1v1h-1z M16,33h1v1h-1z M18,33h1v1h-1z M20,33h1v1h-1z M23,33h1v1h-1z M24,33h1v1h-1z M27,33h1v1h-1z M30,33h1v1h-1z M31,33h1v1h-1z M32,33h1v1h-1z M2,34h1v1h-1z M3,34h1v1h-1z M4,34h1v1h-1z M5,34h1v1h-1z M6,34h1v1h-1z M7,34h1v1h-1z M8,34h1v1h-1z M10,34h1v1h-1z M12,34h1v1h-1z M14,34h1v1h-1z M15,34h1v1h-1z M16,34h1v1h-1z M17,34h1v1h-1z M19,34h1v1h-1z M24,34h1v1h-1z M26,34h1v1h-1z M27,34h1v1h-1z M29,34h1v1h-1z M31,34h1v1h-1z M33,34h1v1h-1z"/></svg>
             <div>
-              <div class="text-xs font-bold" style="color:#a78bfa">🧭 Explorador (GitHub)</div>
+              <div data-i18n="s15_q2_t" class="text-xs font-bold" style="color:#a78bfa">🧭 Explorer (GitHub)</div>
               <div class="text-[10.5px] font-mono text-[var(--muted-foreground)] mt-0.5">qwen35-gguf-layer-flow ↗</div>
-              <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">Visuales y presentación</div>
+              <div data-i18n="s15_q2_s" class="text-[10px] text-[var(--muted-foreground)] mt-0.5">Visuals &amp; deck</div>
             </div>
           </a>
 
@@ -904,52 +959,52 @@
             <div>
               <div class="text-xs font-bold" style="color:#f97316">🤗 Hugging Face</div>
               <div class="text-[10.5px] font-mono text-[var(--muted-foreground)] mt-0.5">GalletaFeliz ↗</div>
-              <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">4 modelos .safetensors</div>
+              <div data-i18n="s15_q3_s" class="text-[10px] text-[var(--muted-foreground)] mt-0.5">4 .safetensors packs</div>
             </div>
           </a>
 
-          <a href="https://christopheroreagalleta.github.io/mycv/" target="_blank" rel="noopener noreferrer" class="rounded-2xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] hover:border-[#34d399] transition-colors flex flex-col items-center text-center gap-2">
+          <a href="https://christopheroreagalleta.is-a.dev/" target="_blank" rel="noopener noreferrer" class="rounded-2xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] hover:border-[#34d399] transition-colors flex flex-col items-center text-center gap-2">
             <svg viewBox="0 0 33 33" class="w-28 h-28 mx-auto rounded-lg bg-white p-1.5 shadow-sm" shape-rendering="crispEdges" role="img" aria-label="QR https://christopheroreagalleta.github.io/mycv/"><path fill="#0b0f19" d="M2,2h1v1h-1z M3,2h1v1h-1z M4,2h1v1h-1z M5,2h1v1h-1z M6,2h1v1h-1z M7,2h1v1h-1z M8,2h1v1h-1z M11,2h1v1h-1z M13,2h1v1h-1z M14,2h1v1h-1z M16,2h1v1h-1z M17,2h1v1h-1z M20,2h1v1h-1z M21,2h1v1h-1z M24,2h1v1h-1z M25,2h1v1h-1z M26,2h1v1h-1z M27,2h1v1h-1z M28,2h1v1h-1z M29,2h1v1h-1z M30,2h1v1h-1z M2,3h1v1h-1z M8,3h1v1h-1z M13,3h1v1h-1z M14,3h1v1h-1z M15,3h1v1h-1z M17,3h1v1h-1z M19,3h1v1h-1z M22,3h1v1h-1z M24,3h1v1h-1z M30,3h1v1h-1z M2,4h1v1h-1z M4,4h1v1h-1z M5,4h1v1h-1z M6,4h1v1h-1z M8,4h1v1h-1z M13,4h1v1h-1z M14,4h1v1h-1z M16,4h1v1h-1z M18,4h1v1h-1z M19,4h1v1h-1z M22,4h1v1h-1z M24,4h1v1h-1z M26,4h1v1h-1z M27,4h1v1h-1z M28,4h1v1h-1z M30,4h1v1h-1z M2,5h1v1h-1z M4,5h1v1h-1z M5,5h1v1h-1z M6,5h1v1h-1z M8,5h1v1h-1z M11,5h1v1h-1z M12,5h1v1h-1z M14,5h1v1h-1z M16,5h1v1h-1z M18,5h1v1h-1z M21,5h1v1h-1z M24,5h1v1h-1z M26,5h1v1h-1z M27,5h1v1h-1z M28,5h1v1h-1z M30,5h1v1h-1z M2,6h1v1h-1z M4,6h1v1h-1z M5,6h1v1h-1z M6,6h1v1h-1z M8,6h1v1h-1z M11,6h1v1h-1z M13,6h1v1h-1z M15,6h1v1h-1z M17,6h1v1h-1z M18,6h1v1h-1z M19,6h1v1h-1z M20,6h1v1h-1z M24,6h1v1h-1z M26,6h1v1h-1z M27,6h1v1h-1z M28,6h1v1h-1z M30,6h1v1h-1z M2,7h1v1h-1z M8,7h1v1h-1z M10,7h1v1h-1z M17,7h1v1h-1z M18,7h1v1h-1z M19,7h1v1h-1z M20,7h1v1h-1z M21,7h1v1h-1z M22,7h1v1h-1z M24,7h1v1h-1z M30,7h1v1h-1z M2,8h1v1h-1z M3,8h1v1h-1z M4,8h1v1h-1z M5,8h1v1h-1z M6,8h1v1h-1z M7,8h1v1h-1z M8,8h1v1h-1z M10,8h1v1h-1z M12,8h1v1h-1z M14,8h1v1h-1z M16,8h1v1h-1z M18,8h1v1h-1z M20,8h1v1h-1z M22,8h1v1h-1z M24,8h1v1h-1z M25,8h1v1h-1z M26,8h1v1h-1z M27,8h1v1h-1z M28,8h1v1h-1z M29,8h1v1h-1z M30,8h1v1h-1z M12,9h1v1h-1z M17,9h1v1h-1z M19,9h1v1h-1z M21,9h1v1h-1z M2,10h1v1h-1z M5,10h1v1h-1z M7,10h1v1h-1z M8,10h1v1h-1z M10,10h1v1h-1z M12,10h1v1h-1z M13,10h1v1h-1z M14,10h1v1h-1z M15,10h1v1h-1z M17,10h1v1h-1z M18,10h1v1h-1z M22,10h1v1h-1z M23,10h1v1h-1z M25,10h1v1h-1z M3,11h1v1h-1z M4,11h1v1h-1z M6,11h1v1h-1z M9,11h1v1h-1z M10,11h1v1h-1z M11,11h1v1h-1z M12,11h1v1h-1z M14,11h1v1h-1z M18,11h1v1h-1z M19,11h1v1h-1z M22,11h1v1h-1z M24,11h1v1h-1z M27,11h1v1h-1z M30,11h1v1h-1z M3,12h1v1h-1z M4,12h1v1h-1z M5,12h1v1h-1z M7,12h1v1h-1z M8,12h1v1h-1z M13,12h1v1h-1z M14,12h1v1h-1z M18,12h1v1h-1z M19,12h1v1h-1z M21,12h1v1h-1z M25,12h1v1h-1z M26,12h1v1h-1z M27,12h1v1h-1z M28,12h1v1h-1z M29,12h1v1h-1z M4,13h1v1h-1z M6,13h1v1h-1z M7,13h1v1h-1z M9,13h1v1h-1z M13,13h1v1h-1z M14,13h1v1h-1z M15,13h1v1h-1z M18,13h1v1h-1z M20,13h1v1h-1z M24,13h1v1h-1z M26,13h1v1h-1z M28,13h1v1h-1z M29,13h1v1h-1z M2,14h1v1h-1z M3,14h1v1h-1z M4,14h1v1h-1z M5,14h1v1h-1z M6,14h1v1h-1z M7,14h1v1h-1z M8,14h1v1h-1z M10,14h1v1h-1z M16,14h1v1h-1z M17,14h1v1h-1z M18,14h1v1h-1z M19,14h1v1h-1z M21,14h1v1h-1z M22,14h1v1h-1z M23,14h1v1h-1z M24,14h1v1h-1z M27,14h1v1h-1z M29,14h1v1h-1z M30,14h1v1h-1z M2,15h1v1h-1z M4,15h1v1h-1z M6,15h1v1h-1z M7,15h1v1h-1z M10,15h1v1h-1z M12,15h1v1h-1z M13,15h1v1h-1z M15,15h1v1h-1z M18,15h1v1h-1z M21,15h1v1h-1z M22,15h1v1h-1z M3,16h1v1h-1z M7,16h1v1h-1z M8,16h1v1h-1z M9,16h1v1h-1z M11,16h1v1h-1z M12,16h1v1h-1z M14,16h1v1h-1z M15,16h1v1h-1z M16,16h1v1h-1z M19,16h1v1h-1z M20,16h1v1h-1z M23,16h1v1h-1z M24,16h1v1h-1z M25,16h1v1h-1z M27,16h1v1h-1z M28,16h1v1h-1z M29,16h1v1h-1z M30,16h1v1h-1z M2,17h1v1h-1z M5,17h1v1h-1z M9,17h1v1h-1z M11,17h1v1h-1z M13,17h1v1h-1z M14,17h1v1h-1z M18,17h1v1h-1z M19,17h1v1h-1z M20,17h1v1h-1z M23,17h1v1h-1z M25,17h1v1h-1z M27,17h1v1h-1z M29,17h1v1h-1z M2,18h1v1h-1z M3,18h1v1h-1z M5,18h1v1h-1z M6,18h1v1h-1z M7,18h1v1h-1z M8,18h1v1h-1z M9,18h1v1h-1z M10,18h1v1h-1z M13,18h1v1h-1z M14,18h1v1h-1z M15,18h1v1h-1z M17,18h1v1h-1z M19,18h1v1h-1z M21,18h1v1h-1z M23,18h1v1h-1z M25,18h1v1h-1z M29,18h1v1h-1z M3,19h1v1h-1z M5,19h1v1h-1z M10,19h1v1h-1z M13,19h1v1h-1z M14,19h1v1h-1z M15,19h1v1h-1z M16,19h1v1h-1z M18,19h1v1h-1z M20,19h1v1h-1z M23,19h1v1h-1z M24,19h1v1h-1z M25,19h1v1h-1z M27,19h1v1h-1z M30,19h1v1h-1z M2,20h1v1h-1z M4,20h1v1h-1z M6,20h1v1h-1z M7,20h1v1h-1z M8,20h1v1h-1z M10,20h1v1h-1z M11,20h1v1h-1z M13,20h1v1h-1z M16,20h1v1h-1z M23,20h1v1h-1z M26,20h1v1h-1z M29,20h1v1h-1z M30,20h1v1h-1z M4,21h1v1h-1z M9,21h1v1h-1z M10,21h1v1h-1z M11,21h1v1h-1z M12,21h1v1h-1z M13,21h1v1h-1z M16,21h1v1h-1z M17,21h1v1h-1z M18,21h1v1h-1z M19,21h1v1h-1z M22,21h1v1h-1z M25,21h1v1h-1z M26,21h1v1h-1z M29,21h1v1h-1z M30,21h1v1h-1z M2,22h1v1h-1z M4,22h1v1h-1z M6,22h1v1h-1z M8,22h1v1h-1z M10,22h1v1h-1z M12,22h1v1h-1z M14,22h1v1h-1z M17,22h1v1h-1z M18,22h1v1h-1z M22,22h1v1h-1z M23,22h1v1h-1z M24,22h1v1h-1z M25,22h1v1h-1z M26,22h1v1h-1z M28,22h1v1h-1z M10,23h1v1h-1z M11,23h1v1h-1z M12,23h1v1h-1z M13,23h1v1h-1z M14,23h1v1h-1z M16,23h1v1h-1z M18,23h1v1h-1z M21,23h1v1h-1z M22,23h1v1h-1z M26,23h1v1h-1z M28,23h1v1h-1z M29,23h1v1h-1z M30,23h1v1h-1z M2,24h1v1h-1z M3,24h1v1h-1z M4,24h1v1h-1z M5,24h1v1h-1z M6,24h1v1h-1z M7,24h1v1h-1z M8,24h1v1h-1z M11,24h1v1h-1z M12,24h1v1h-1z M14,24h1v1h-1z M20,24h1v1h-1z M22,24h1v1h-1z M24,24h1v1h-1z M26,24h1v1h-1z M29,24h1v1h-1z M2,25h1v1h-1z M8,25h1v1h-1z M10,25h1v1h-1z M11,25h1v1h-1z M12,25h1v1h-1z M13,25h1v1h-1z M14,25h1v1h-1z M16,25h1v1h-1z M18,25h1v1h-1z M22,25h1v1h-1z M26,25h1v1h-1z M27,25h1v1h-1z M28,25h1v1h-1z M30,25h1v1h-1z M2,26h1v1h-1z M4,26h1v1h-1z M5,26h1v1h-1z M6,26h1v1h-1z M8,26h1v1h-1z M11,26h1v1h-1z M14,26h1v1h-1z M17,26h1v1h-1z M18,26h1v1h-1z M19,26h1v1h-1z M22,26h1v1h-1z M23,26h1v1h-1z M24,26h1v1h-1z M25,26h1v1h-1z M26,26h1v1h-1z M29,26h1v1h-1z M30,26h1v1h-1z M2,27h1v1h-1z M4,27h1v1h-1z M5,27h1v1h-1z M6,27h1v1h-1z M8,27h1v1h-1z M10,27h1v1h-1z M11,27h1v1h-1z M13,27h1v1h-1z M14,27h1v1h-1z M18,27h1v1h-1z M19,27h1v1h-1z M20,27h1v1h-1z M24,27h1v1h-1z M25,27h1v1h-1z M26,27h1v1h-1z M27,27h1v1h-1z M28,27h1v1h-1z M29,27h1v1h-1z M2,28h1v1h-1z M4,28h1v1h-1z M5,28h1v1h-1z M6,28h1v1h-1z M8,28h1v1h-1z M13,28h1v1h-1z M14,28h1v1h-1z M16,28h1v1h-1z M18,28h1v1h-1z M19,28h1v1h-1z M22,28h1v1h-1z M23,28h1v1h-1z M26,28h1v1h-1z M27,28h1v1h-1z M28,28h1v1h-1z M30,28h1v1h-1z M2,29h1v1h-1z M8,29h1v1h-1z M12,29h1v1h-1z M13,29h1v1h-1z M16,29h1v1h-1z M19,29h1v1h-1z M20,29h1v1h-1z M21,29h1v1h-1z M22,29h1v1h-1z M23,29h1v1h-1z M26,29h1v1h-1z M29,29h1v1h-1z M2,30h1v1h-1z M3,30h1v1h-1z M4,30h1v1h-1z M5,30h1v1h-1z M6,30h1v1h-1z M7,30h1v1h-1z M8,30h1v1h-1z M10,30h1v1h-1z M14,30h1v1h-1z M15,30h1v1h-1z M16,30h1v1h-1z M19,30h1v1h-1z M22,30h1v1h-1z M26,30h1v1h-1z M27,30h1v1h-1z M29,30h1v1h-1z"/></svg>
             <div>
-              <div class="text-xs font-bold" style="color:#34d399">👤 Mi CV / Portafolio</div>
-              <div class="text-[10.5px] font-mono text-[var(--muted-foreground)] mt-0.5">christopheroreagalleta.github.io/mycv ↗</div>
-              <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">Proyectos y contacto</div>
+              <div data-i18n="s15_q4_t" class="text-xs font-bold" style="color:#34d399">👤 Portfolio &amp; CV</div>
+              <div class="text-[10.5px] font-mono text-[var(--muted-foreground)] mt-0.5">christopheroreagalleta.is-a.dev ↗</div>
+              <div data-i18n="s15_q4_s" class="text-[10px] text-[var(--muted-foreground)] mt-0.5">Projects &amp; contact</div>
             </div>
           </a>
         </div>
 
-        <p class="text-[11px] text-[var(--muted-foreground)] text-center">
-          QR vectoriales integrados (funcionan <strong>sin internet</strong>). En Hugging Face están: <code>qwen35-9b</code> · <code>gemma4-e4b</code> · <code>llama31-8b</code> · <code>deepseek-v2-16b-moe</code>.
+        <p data-i18n="s15_foot" class="text-[11px] text-[var(--muted-foreground)] text-center">
+          Embedded vector QRs (work <strong>offline</strong>). On Hugging Face: <code>qwen35-9b</code> · <code>gemma4-e4b</code> · <code>llama31-8b</code> · <code>deepseek-v2-16b-moe</code>.
         </p>
       </section>
 
-      <!-- SLIDE 16: CIERRE -->
+      <!-- SLIDE 16: CLOSING -->
       <section class="slide flex-col justify-center gap-6 text-center items-center" data-slide="15">
-        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Conclusión</div>
-        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-2xl leading-tight">
-          Mezcla. Decide. Gira. Responde.
+        <div data-i18n="s16_eyebrow" class="text-xs font-semibold uppercase tracking-widest" style="color:var(--primary)">Conclusion</div>
+        <h2 data-i18n="s16_h2" class="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-2xl leading-tight">
+          Mix. Decide. Turn. Reply.
         </h2>
-        <p class="text-sm sm:text-lg text-[var(--muted-foreground)] max-w-xl leading-relaxed">
-          Una IA no es magia negra: es un proceso observable estación por estación. No todas piensan igual, pero casi todas deciden antes de hablar. Y mientras sepamos mirar adentro, yo duermo tranquilo.
+        <p data-i18n="s16_p" class="text-sm sm:text-lg text-[var(--muted-foreground)] max-w-xl leading-relaxed">
+          AI isn't black magic: it's an observable pipeline station by station. Not every architecture thinks the same way, but most decide before they speak — and as long as we know how to look inside, I sleep well at night.
         </p>
         <div class="pt-3 flex flex-wrap justify-center gap-2 text-xs">
-          <span class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] font-mono">4 arquitecturas · 6 tareas · 24 barridos</span>
+          <span data-i18n="s16_b" class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] font-mono">4 architectures · 6 tasks · 24 sweeps</span>
           <a href="https://github.com/christopheroreagalleta/local-decision-probe" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)] font-mono">github.com/christopheroreagalleta/local-decision-probe ↗</a>
           <a href="https://huggingface.co/GalletaFeliz" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)] font-mono">huggingface.co/GalletaFeliz ↗</a>
-          <a href="https://christopheroreagalleta.github.io/mycv/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] hover:border-[#34d399] font-mono">christopheroreagalleta.github.io/mycv ↗</a>
+          <a href="https://christopheroreagalleta.is-a.dev/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] hover:border-[#34d399] font-mono">christopheroreagalleta.is-a.dev ↗</a>
         </div>
       </section>
 
     </main>
 
-    <!-- CONTROLES DE NAVEGACIÓN INFERIORES -->
+    <!-- BOTTOM NAVIGATION CONTROLS -->
     <footer class="flex items-center justify-between gap-3 px-1">
-      <button id="prevBtn" type="button" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] disabled:opacity-40">
-        ← Anterior
+      <button id="prevBtn" type="button" data-i18n="prev_btn" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] disabled:opacity-40">
+        ← Previous
       </button>
       <div id="dots" class="flex items-center gap-1.5"></div>
-      <button id="nextBtn" type="button" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40">
-        Siguiente →
+      <button id="nextBtn" type="button" data-i18n="next_btn" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40">
+        Next →
       </button>
     </footer>
 
@@ -959,10 +1014,254 @@
     const slides = Array.from(document.querySelectorAll(".slide"));
     const total = slides.length;
     let current = 0;
+    let currentLang = "en";
+
+    const I18N_EN = {};
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      I18N_EN[el.dataset.i18n] = el.innerHTML;
+    });
+
+    const I18N_ES = {
+      hdr_badge: "Historia real · 3 min",
+      hdr_sub: "Qué hay dentro de la caja",
+      fs_btn: "Pantalla completa",
+      prev_btn: "← Anterior",
+      next_btn: "Siguiente →",
+      s1_eyebrow: "Un experimento en una laptop común",
+      s1_h1: "Destripé una IA y esto fue lo que encontré",
+      s1_p: "Hace poco, el líder de una de las empresas de IA más grandes del mundo dijo algo sorprendente: <em>«No sabemos del todo cómo funcionan por dentro»</em>. Así que decidí abrir una en mi propia computadora para verlo con datos reales.",
+      s1_t1: "Sin fórmulas complicadas",
+      s1_t2: "Basado en 32 etapas reales",
+      s1_t3: "Usa las flechas ← → para avanzar",
+      s2_eyebrow: "El punto de partida",
+      s2_h2: "Para casi todos, la IA parece una caja mágica",
+      s2_p: "Escribes una frase, esperas un parpadeo y aparece una respuesta coherente. Como no vemos el proceso intermedio, es fácil imaginar que hay «alguien» pensando ahí adentro.",
+      s2_you: "TÚ ESCRIBES",
+      s2_q: "«Hola, ¿cómo va el proyecto?»",
+      s2_mid: "32 etapas ocultas",
+      s2_ai: "LA IA RESPONDE",
+      s2_a: "«Todo muy bien, ¿qué necesitas?»",
+      s3_eyebrow: "Cómo lo abrí",
+      s3_h2: "No usé un supercomputador. Solo curiosidad y 36 frases.",
+      s3_p: "Tomé un modelo abierto (<strong>Qwen 3.5</strong>) en una tarjeta gráfica accesible (<strong>RTX 5050, 8 GB</strong>) y guardé una «fotografía» de lo que ocurría en cada una de sus <strong>32 etapas internas</strong>.",
+      s3_c1_t: "12 frases de Código",
+      s3_c1_p: "Líneas de programación como las que usa un ingeniero todos los días.",
+      s3_c2_t: "12 frases de Plática",
+      s3_c2_p: "Conversaciones normales en español: saludos, pausas y reuniones.",
+      s3_c3_t: "12 frases de Matemáticas",
+      s3_c3_p: "Explicaciones de probabilidad y estadística escritas en español.",
+      sm_eyebrow: "El método · Sin caja negra",
+      sm_h2: "Cómo medí cada capa en 4 pasos",
+      sm_p: "No reentrené la IA ni cambié su cerebro. Solo puse un «estetoscopio» en cada estación para escuchar cuándo ya tenía la respuesta.",
+      sm_1_t: "Abrir el archivo",
+      sm_1_p: "Leí directamente los pesos <code>.gguf</code> locales (sin APIs ni nube) y pasé cada frase capa por capa.",
+      sm_2_b: "Control",
+      sm_2_t: "Prueba de sanidad",
+      sm_2_p: "Antes de medir nada, validé que cada lector respondiera bien: <em>«The capital of France is»</em> → <strong>Paris</strong>.",
+      sm_3_b: "Activaciones",
+      sm_3_t: "Foto por etapa",
+      sm_3_p: "Guardé los números internos que salen de cada capa (<em>hidden states</em>) mientras el modelo lee la frase.",
+      sm_4_t: "Juez ligero",
+      sm_4_p: "Entrené un clasificador simple por capa (con datos separados de prueba). Donde más acierta = la idea ya está lista.",
+      sm_foot: "Todo corrió en local (<strong>RTX 5050</strong> · Python, PyTorch y NumPy) sobre <strong>4 modelos abiertos</strong> y <strong>6 tareas</strong> (3 internas + 3 benchmarks públicos).",
+      s4_eyebrow: "Acto 1 · Etapas 1 a 8",
+      s4_h2: "Primera sorpresa: al principio NO ordena. ¡Revuelve!",
+      s4_p: "Uno pensaría que apenas lee la frase la guarda en una carpeta limpia. Pasa al revés: desarma las palabras y reparte la señal por todas partes. En la etapa 8, <strong>código, plática y matemáticas caen encimados</strong>.",
+      s4_g_t: "Concentración de energía en pocas neuronas (Qwen 3.5)",
+      s4_g_b: "↓ Más bajo = más mezclado",
+      svg_focused: "Enfocado",
+      svg_mixed: "Mezclado",
+      s4_svg_l: "Etapas 1–8",
+      s4_svg_v: "35% (todo revuelto)",
+      svg_l1: "Etapa 1",
+      svg_path: "Recorrido dentro del modelo (entrada → respuesta)",
+      svg_l32: "Etapa 32 →",
+      s4_r_t: "Mínima concentración",
+      s4_r_p: "Esta gráfica mide <strong>qué tanto se reparte la señal</strong> entre neuronas. En la etapa 8 baja al 35%: como vaciar todas las piezas del rompecabezas sobre la mesa antes de armarlo.",
+      s5_eyebrow: "Acto 2 · Etapas 16 a 24",
+      s5_h2: "El momento «¡ajá!»: se queda solo con lo importante",
+      s5_p: "Justo pasando la mitad, la IA hace un filtro impresionante: <strong>apenas el 1% de sus neuronas</strong> toma el control y concentra casi el <strong>85% del trabajo</strong>. Si hablas del espacio, apaga al gato… a menos que menciones a Schrödinger.",
+      s5_g_t: "Concentración de energía en pocas neuronas (Qwen 3.5)",
+      s5_g_b: "↑ Más alto = más enfocado",
+      svg_focused2: "Enfocado",
+      svg_mixed2: "Mezclado",
+      s5_svg_l: "Etapas 16–24",
+      s5_svg_v: "85% (pico enfocado)",
+      svg_l1_2: "Etapa 1",
+      svg_path2: "Recorrido dentro del modelo (entrada → respuesta)",
+      svg_l32_2: "Etapa 32 →",
+      s5_r_t: "Filtro ultraselectivo",
+      s5_r_p: "De las <strong>12,288</strong> neuronas de la etapa 24, solo <strong>123</strong> cargan casi todo el significado (85% de la energía) y separan los tres temas con claridad.",
+      s6_eyebrow: "Evidencia real en la Etapa 24",
+      s6_h2: "Algunas neuronas son especialistas. Otras trabajan doble.",
+      s6_p: "Medimos cuánto se enciende cada neurona frente a las 36 frases. Dos ejemplos reales lo dicen todo:",
+      s6_n1: "Neurona #3007",
+      s6_n1_b: "Exclusiva de Código",
+      lbl_code: "Código",
+      lbl_chat: "Plática en español",
+      lbl_math: "Matemáticas",
+      s6_n1_p: "Solo despierta cuando ve programación.",
+      s6_n2: "Neurona #8530",
+      s6_n2_b: "Compartida (Español + Mate)",
+      lbl_code2: "Código",
+      lbl_chat2: "Plática en español",
+      lbl_math2: "Matemáticas",
+      s6_n2_p: "Sirve tanto a la plática cotidiana como a las matemáticas, porque ambas usan lenguaje humano.",
+      s7_eyebrow: "Acto 3 · Etapas 28 a 32",
+      s7_h2: "El giro final: unir la idea con la forma de hablar",
+      s7_p: "En las últimas etapas, el modelo da un <strong>giro brusco</strong> para que el tema ya elegido encaje con la gramática de tu idioma y escoja la siguiente palabra entre <strong>248,320 opciones</strong>.",
+      s7_sent_pre: "«Hola amigo, ¿cómo estás? Yo estoy muy ",
+      s7_sent_post: ".»",
+      s7_try: "Prueba las palabras que la última etapa sopesa:",
+      s7_foot: "Así genera cada texto: <strong>una palabra a la vez</strong>, cuidando que la idea y la gramática coincidan.",
+      s8_eyebrow: "El resumen en 10 segundos",
+      s8_h2: "8 + 8 + 8 + 8 = 32 capas en Qwen",
+      s8_c1_n: "8 capas",
+      s8_c1_t: "Mezclar contexto",
+      s8_c1_p: "Etapas 1–8: desarma las palabras y las revuelve para captar el contexto completo.",
+      s8_c2_n: "8 capas",
+      s8_c2_t: "Separar en temas",
+      s8_c2_p: "Etapas 9–16: sale del enredo y empieza a distinguir de qué mundo viene la frase.",
+      s8_c3_n: "8 capas",
+      s8_c3_t: "Elegir lo importante",
+      s8_c3_p: "Etapas 17–24: filtra solo lo relevante (1% de neuronas carga ~85% del trabajo).",
+      s8_c4_n: "8 capas",
+      s8_c4_t: "Tema + gramática",
+      s8_c4_p: "Etapas 25–32: combina la idea con tu idioma para elegir la siguiente palabra.",
+      s9_eyebrow: "Por qué te importa esto",
+      s9_h2: "Tres verdades simples cuando entiendes el mecanismo",
+      s9_c1_t: "1. No «sabe» hechos",
+      s9_c1_p: "Cruza patrones probables. Por eso puede sonar completamente segura y aun así equivocarse en un dato real.",
+      s9_c2_t: "2. Tiene un techo real",
+      s9_c2_p: "Más memoria ayuda a seguir conversaciones largas, pero la calidad depende del conocimiento humano con el que se entrenó.",
+      s9_c3_t: "3. El criterio sigue siendo humano",
+      s9_c3_p: "Una IA es una herramienta poderosísima para ordenar y redactar, pero no sustituye a quien decide si la respuesta tiene sentido.",
+      sl0_eyebrow: "Parte 2 · La llaga que nadie mira",
+      sl0_h2: "En la Capa 0 (embedding), todos empatan en azar",
+      sl0_badge: "Sólido = Capa 0 · Punteado = mejor etapa",
+      sl0_chance: "50% (azar)",
+      sl0_c1_t: "📖 Por qué empatan (~48–49%)",
+      sl0_c1_p: "La Capa 0 es solo un diccionario: convierte cada palabra suelta a números, <strong>sin cruzar contexto</strong>. Todavía no sabe quién hace qué.",
+      sl0_c2_t: "⚠️ Por qué es una llaga en la industria",
+      sl0_c2_p: "Confiar solo en embeddings crudos deja ciego a un filtro de seguridad o enrutador. La capacidad de decidir <strong>nace después</strong>, al mezclar contexto.",
+      s10_eyebrow: "Parte 2 · 24 pruebas reales",
+      s10_h2: "¿Solo pasa en Qwen? <span style='color:var(--primary)'>No.</span>",
+      s10_badge: "Más larga = más acierto",
+      s10_p: "En <strong>20 de 24 pruebas (83.3% post-hoc)</strong> — y <strong>16/24 (66.7%)</strong> con selección estricta en validación separada — cortar antes empató o superó a la última capa. Pico en <code>deepset/prompt-injections</code>:",
+      s10_axis: "← % de acierto (más a la derecha = mejor)",
+      s10_q: "Pico en capa 20 de 32 (62.5%)",
+      s10_g: "Pico en capa 24 de 42 · la última baja a 80.2%",
+      s10_l: "Pico en capa 4 de 32 (12.5%)",
+      s10_d: "Pico en capa 12 de 27 (44.4%) · 64 expertos",
+      s10_foot: "Cada barra muestra <strong>qué tan bien acierta</strong> en su mejor capa intermedia — ninguno necesitó llegar hasta el final para lograr ese pico.",
+      sr_eyebrow: "Prueba de rigor · Held-Out y Seguridad",
+      sr_h2: "¿Qué pasa sin ver el test — y cuántos ataques se escapan?",
+      sr_badge: "Val → Test ciego · n=60 ataques",
+      sr_c1_t: "1. Selección de capa en validación separada (sin hacer trampa)",
+      sr_c1_p: "Elegir la mejor capa sobre el mismo test infla el número (<strong>20/24 = 83.3%</strong>). Elegir <code>L*</code> solo en <strong>validación</strong> y evaluar en <strong>test ciego</strong> corrige ~16.6 pts de optimismo — y aun así salir antes gana o empata en la mayoría:",
+      sr_m1: "66.7% gana/empata al final",
+      sr_m2: "Injections gana temprano",
+      sr_c1_f: "Estrictamente antes (<code>L_val &lt; L_final</code>): <strong>15/24 (62.5%)</strong>.",
+      sr_c2_t: "2. Falsos Negativos en Prompt Injections (ataques no detectados de 60)",
+      sr_th_m: "Modelo",
+      sr_th_e: "Temprana (val)",
+      sr_th_fnr_e: "FNR Temprana",
+      sr_th_fnr_f: "FNR Final",
+      sr_th_note: "Lectura",
+      sr_r1: "2.5× menos fugas · 0 FP",
+      sr_r2: "4.4× menos fugas · 0 FP",
+      sr_r3: "Ojo: 2 fugas más en L4",
+      sr_r4: "El probe más débil",
+      sr_c2_f: "Reportar FNR aparte importa: en Llama 3.1, <code>L4</code> gana en F1 por tener 0 falsos positivos (vs 3 en <code>L32</code>), pero deja pasar 2 ataques más. En Qwen y Gemma, salir antes es más rápido <strong>y</strong> más seguro.",
+      s11_eyebrow: "El hallazgo visual",
+      s11_h2: "Dos formas de pensar: el arco vs. la rampa",
+      s11_badge: "Más alto = más acierto · ● = mejor etapa",
+      s11_y: "↑ Acierto promedio (%)",
+      s11_x0: "Capa 0",
+      s11_x1: "Inicio (1–30%)",
+      s11_x2: "Medias (31–65%)",
+      s11_x3: "Finales (66–100%)",
+      s11_xtitle: "Recorrido por dentro del modelo (de la entrada → a la respuesta) →",
+      s11_g: "Gemma baja a 74.5%",
+      s11_d: "DeepSeek MoE (siempre sube)",
+      s11_c0: "~48–49% (azar)",
+      s11_foot: "Promedio de acierto en las <strong>6 tareas</strong>. Los 3 primeros hacen <strong>arco</strong> (suben rápido y luego <strong>bajan</strong> porque el final solo piensa en elegir palabras). <strong>DeepSeek MoE</strong> sube en <strong>rampa</strong> hasta el final.",
+      s12_eyebrow: "Por etapas · Qué pasa adentro",
+      s12_h2: "El todólogo vs. el comité de expertos",
+      s12_l_t: "Llama 3.1 · Volumen de la señal",
+      s12_l_b: "Más alto = más ruido",
+      s12_l_svg: "Estas barras NO son acierto: son la fuerza del vector",
+      s12_l_p: "Con señal <strong>baja</strong> (L4–L12) las ideas están limpias y acierta <strong>77%</strong>. Al final el vector grita <strong>~60× más fuerte</strong> para elegir la palabra y tapa las categorías (<strong>66%</strong>).",
+      s12_d_t: "DeepSeek MoE · 64 especialistas",
+      s12_d_b: "Más pasos = mejor",
+      s12_d_svg1: "6 naranjas activos de 64 + 2 fijos",
+      s12_d_svg2: "Acierto: 48.9% → 60.8% → 67.8% → 72.2% ✓",
+      s12_d_p: "Cada cajita es un especialista chico (<strong>8×8 = 64</strong>). En cada capa solo despiertan <strong>6 naranjas + 2 fijos</strong>, así que la idea mejora paso a paso hasta el final.",
+      s13_eyebrow: "Cluster jerárquico real",
+      s13_h2: "Quién se parece a quién",
+      s13_badge: "Más bajo = más parecidos · Más alto = más distintos",
+      s13_diff: "Distintos",
+      s13_sim: "Parecidos",
+      s13_m1: "13.0 · los más parecidos",
+      s13_m2: "17.7 · parecido medio",
+      s13_root: "24.1 · diferencia promedio entre las 2 familias",
+      s13_foot: "El número mide la <strong>diferencia entre sus curvas de acierto</strong> (<strong>0</strong> = idénticos). Por eso los más parecidos son <strong>Qwen y Gemma (13.0)</strong>, y el puente de arriba (<strong>24.1</strong>) marca qué tan lejos queda una familia de la otra. Los más opuestos son <strong>Qwen y DeepSeek (34.1)</strong>.",
+      s14_eyebrow: "Impacto práctico",
+      s14_h2: "¿Para qué sirve mirar adentro?",
+      s14_c1_t: "🛡️ Escudo anti-trampas",
+      s14_c1_b: "hasta 98.3% · 3.3% FNR",
+      s14_c1_p: "Detecta ataques de <em>prompt injection</em> a mitad del modelo, antes de que alcance a obedecerlos o responder.",
+      s14_c2_t: "🔀 Enrutador de agentes",
+      s14_c2_b: "hasta 95.8%",
+      s14_c2_p: "Decide qué herramienta o agente debe atender la pregunta sin esperar a que el modelo genere toda la respuesta.",
+      s14_c3_t: "🚦 Filtro de riesgo y tema",
+      s14_c3_p: "Identifica consultas riesgosas o fuera de dominio (OOD) temprano, incluso en arquitecturas donde la última capa se degrada.",
+      s14_c4_t: "⚡ Menos cómputo en local",
+      s14_c4_p: "Frenar a mitad de camino ahorra capas, latencia y energía en GPUs pequeñas, servidores privados o entornos sin nube.",
+      s14_foot: "Todo probado en local sobre <strong>4 familias abiertas</strong>: sin modificar el modelo base, solo leyendo sus capas intermedias.",
+      s15_eyebrow: "Explora y reproduce",
+      s15_h2: "Escanea los QR: código, modelos y CV",
+      s15_badge: "También clicables",
+      s15_q1_t: "💻 Benchmark (GitHub)",
+      s15_q1_s: "4 modelos × 6 tareas",
+      s15_q2_t: "🧭 Explorador (GitHub)",
+      s15_q2_s: "Visuales y presentación",
+      s15_q3_s: "4 modelos .safetensors",
+      s15_q4_t: "👤 Mi CV / Portafolio",
+      s15_q4_s: "Proyectos y contacto",
+      s15_foot: "QR vectoriales integrados (funcionan <strong>sin internet</strong>). En Hugging Face están: <code>qwen35-9b</code> · <code>gemma4-e4b</code> · <code>llama31-8b</code> · <code>deepseek-v2-16b-moe</code>.",
+      s16_eyebrow: "Conclusión",
+      s16_h2: "Mezcla. Decide. Gira. Responde.",
+      s16_p: "Una IA no es magia negra: es un proceso observable estación por estación. No todas piensan igual, pero casi todas deciden antes de hablar. Y mientras sepamos mirar adentro, yo duermo tranquilo.",
+      s16_b: "4 arquitecturas · 6 tareas · 24 barridos"
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang === "es" ? "es" : "en";
+      document.documentElement.lang = currentLang;
+      document.title = currentLang === "es"
+        ? "Destripé una IA y esto fue lo que encontré"
+        : "I Dissected an AI — Here's What I Found";
+      const dict = currentLang === "es" ? I18N_ES : I18N_EN;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.getElementById("langBtn").textContent = currentLang === "es" ? "🌐 EN" : "🌐 ES";
+      const wordBtns = Array.from(document.querySelectorAll(".word-btn"));
+      let activeBtn = wordBtns.find(b => b.style.fontWeight === "700") || wordBtns[0];
+      wordBtns.forEach(b => {
+        b.textContent = currentLang === "es" ? b.dataset.wordEs : b.dataset.word;
+      });
+      if (activeBtn) {
+        document.getElementById("blankWord").textContent = currentLang === "es" ? activeBtn.dataset.wordEs : activeBtn.dataset.word;
+      }
+      try { localStorage.setItem("deck_lang", currentLang); } catch (_) {}
+    }
 
     const dotsEl = document.getElementById("dots");
     dotsEl.innerHTML = slides.map((_, i) =>
-      `<button type="button" data-go="${i}" aria-label="Ir a diapositiva ${i + 1}" class="w-2.5 h-2.5 rounded-full transition-all" style="background:${i === 0 ? "var(--primary)" : "var(--border)"}"></button>`
+      `<button type="button" data-go="${i}" aria-label="Go to slide ${i + 1}" class="w-2.5 h-2.5 rounded-full transition-all" style="background:${i === 0 ? "var(--primary)" : "var(--border)"}"></button>`
     ).join("");
 
     function goTo(idx) {
@@ -981,6 +1280,7 @@
     document.getElementById("prevBtn").addEventListener("click", () => goTo(current - 1));
     document.getElementById("nextBtn").addEventListener("click", () => goTo(current + 1));
     dotsEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => goTo(Number(b.dataset.go))));
+    document.getElementById("langBtn").addEventListener("click", () => setLanguage(currentLang === "en" ? "es" : "en"));
 
     document.addEventListener("keydown", e => {
       if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goTo(current + 1); }
@@ -997,10 +1297,9 @@
     }
     document.getElementById("fsBtn").addEventListener("click", toggleFs);
 
-    // Demo interactiva de la slide 7
     document.querySelectorAll(".word-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.getElementById("blankWord").textContent = btn.dataset.word;
+        document.getElementById("blankWord").textContent = currentLang === "es" ? btn.dataset.wordEs : btn.dataset.word;
         document.querySelectorAll(".word-btn").forEach(b => {
           b.style.borderColor = b === btn ? "var(--primary)" : "var(--border)";
           b.style.fontWeight = b === btn ? "700" : "400";
@@ -1008,6 +1307,10 @@
       });
     });
 
+    try {
+      const saved = localStorage.getItem("deck_lang");
+      if (saved === "es") setLanguage("es");
+    } catch (_) {}
     goTo(0);
   </script>
 </body>
